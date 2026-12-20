@@ -1585,6 +1585,25 @@
             <div id="member-cert-preview-host" class="mx-auto shrink-0"></div>
           </div>
         </div>
+        <!-- Certificado de Apresentação (para quem foi apresentado na igreja) -->
+        <div id="doc-pres-section-card" class="hidden card p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <h3 class="text-base font-bold text-slate-800">👶 Certificado de Apresentação na Igreja</h3>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button type="button" onclick="printPresentationCertificate()"
+                class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">
+                🖨️ Imprimir
+              </button>
+              <button type="button" onclick="downloadPresentationCertificatePdf()"
+                class="px-3.5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold cursor-pointer">
+                📄 Baixar Apresentação (PDF)
+              </button>
+            </div>
+          </div>
+          <div class="w-full overflow-x-auto pb-2 flex justify-start lg:justify-center">
+            <div id="member-pres-preview-host" class="mx-auto shrink-0"></div>
+          </div>
+        </div>
       </div>
 
       <!-- Histórico de Emissões Vinculado ao Perfil -->
@@ -4403,6 +4422,12 @@
       }
       if (certHost && !docData.isChild) {
         certHost.innerHTML = CertificadoTemplate(docData);
+      }
+      const presSection = document.getElementById('doc-pres-section-card');
+      const presHost = document.getElementById('member-pres-preview-host');
+      if (presSection) presSection.classList.toggle('hidden', !docData.presentedInChurch);
+      if (presHost && docData.presentedInChurch) {
+        presHost.innerHTML = CertificadoApresentacaoTemplate(docData);
       }
 
       const histEl = document.getElementById('doc-history-list');
