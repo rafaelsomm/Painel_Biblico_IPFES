@@ -519,6 +519,10 @@
         <span>Agenda &amp; Hábitos</span>
         <span id="badge-agenda" class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-blue-100 text-blue-700">0 hoje</span>
       </button>
+      <button id="nav-tab-documents" data-tab="documents" onclick="switchTab('documents')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-slate-700 hover:text-[#EA580C] whitespace-nowrap transition cursor-pointer">
+        <i data-lucide="id-card" class="w-3.5 h-3.5"></i>
+        <span>Meus Documentos</span>
+      </button>
       <button data-tab="plan" onclick="switchTab('plan')" class="tab-btn flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-slate-600 hover:text-[#EA580C] whitespace-nowrap transition cursor-pointer">
         <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
         <span>Plano Diário</span>
@@ -528,10 +532,6 @@
         <i data-lucide="compass" class="w-3.5 h-3.5"></i>
         <span>Conselheiro</span>
         <span id="badge-counselor" class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-orange-100 text-[#EA580C]">30+</span>
-      </button>
-      <button id="nav-tab-documents" data-tab="documents" onclick="switchTab('documents')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-slate-700 hover:text-[#EA580C] whitespace-nowrap transition cursor-pointer">
-        <i data-lucide="id-card" class="w-3.5 h-3.5"></i>
-        <span>Meus Documentos</span>
       </button>
       <button id="nav-tab-members" data-tab="members" onclick="switchTab('members')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-[#EA580C] hover:text-[#C2410C] whitespace-nowrap transition cursor-pointer">
         <i data-lucide="users" class="w-3.5 h-3.5"></i>
@@ -4826,6 +4826,7 @@
         renderMembersDirectory();
         syncAllUsersDataForAdmin(false);
       }
+      if (tabId === 'documents') renderMyDocumentsTab();
       if (tabId === 'admin' && isAdmin()) {
         renderAdminPanel();
         syncAllUsersDataForAdmin(false);
