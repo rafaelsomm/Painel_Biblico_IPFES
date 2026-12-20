@@ -20,7 +20,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -550,6 +550,20 @@
   <main class="flex-1 w-full max-w-[1680px] mx-auto px-3 sm:px-5 lg:px-8 pt-4 sm:pt-5 pb-10 space-y-5 sm:space-y-6">
 
     <!-- ==================== TAB 1: VISÃO GERAL ==================== -->
+    <!-- Lembrete Persistente de Cadastro Incompleto -->
+    <div id="profile-incomplete-reminder-banner" class="hidden card p-3.5 sm:p-4 border-l-4 border-l-amber-500 bg-amber-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-amber-900">
+        <span class="text-base shrink-0">⚠️</span>
+        <div>
+          <strong>Cadastro incompleto:</strong> ainda faltam <span id="profile-incomplete-count" class="font-bold">8</span> dados obrigatórios da sua ficha cadastral (<span id="profile-incomplete-fields" class="text-amber-800"></span>).
+        </div>
+      </div>
+      <button type="button" onclick="checkMandatoryProfileCompletion(true)"
+        class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition cursor-pointer shrink-0">
+        Completar Cadastro Agora
+      </button>
+    </div>
+
     <section id="tab-overview" class="tab-panel space-y-6">
 
             <!-- Instagram Oficial da Igreja -->
@@ -1533,7 +1547,7 @@
 
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         <!-- Carteirinha Digital -->
-        <div class="card p-5 sm:p-6 xl:col-span-5 space-y-4">
+        <div id="doc-card-section-card" class="card p-5 sm:p-6 xl:col-span-12 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-base font-bold text-slate-800">🪪 Carteirinha Digital de Membro</h3>
             <div class="flex flex-wrap gap-1.5">
@@ -2349,7 +2363,7 @@
               <input id="edit-mem-name" type="text" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-600" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Matrícula</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Matrícula / Rol</label>
               <input id="edit-mem-matricula" type="text" class="w-full px-2.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-600" />
             </div>
           </div>
@@ -2376,6 +2390,8 @@
                 <option value="Líder de Ministério / Célula">Líder de Ministério / Célula</option>
                 <option value="Obreiro / Professor EBD">Obreiro / Professor EBD</option>
                 <option value="Membro">Membro</option>
+                <option value="Departamento Infantil">Departamento Infantil</option>
+                <option value="Visitante">Visitante</option>
               </select>
             </div>
             <div>
@@ -2540,9 +2556,14 @@
             Para acessar o Portal IPFES, atualize os <strong>8 dados obrigatórios</strong> da ficha cadastral abaixo.
           </p>
         </div>
-        <button type="button" onclick="logoutUser()" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-rose-50 hover:text-rose-700 text-xs font-semibold shrink-0 cursor-pointer">
-          Sair
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="skipMandatoryProfileForNow()" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold cursor-pointer">
+            Pular por agora
+          </button>
+          <button type="button" onclick="logoutUser()" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-rose-50 hover:text-rose-700 text-xs font-semibold cursor-pointer">
+            Sair
+          </button>
+        </div>
       </div>
 
       <div id="complete-profile-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
@@ -2634,9 +2655,14 @@
           </div>
         </div>
 
-        <button type="submit" class="w-full py-3 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold rounded-xl shadow-sm transition cursor-pointer">
-          Salvar Cadastro e Acessar o Portal
-        </button>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button type="submit" class="flex-1 py-3 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold rounded-xl shadow-sm transition cursor-pointer">
+            Salvar Cadastro e Acessar o Portal
+          </button>
+          <button type="button" onclick="skipMandatoryProfileForNow()" class="sm:w-auto px-5 py-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-semibold transition cursor-pointer">
+            Pular por agora
+          </button>
+        </div>
       </form>
     </div>
   </div>
@@ -3647,8 +3673,10 @@
     }
 
     // =========================================================================
-    // MODULAR TEMPLATES: CARTEIRINHA & CERTIFICADO (FÁCIL SUBSTITUIÇÃO FUTURA)
+    // MODULAR TEMPLATES: 3 MODELOS OFICIAIS IPFES (CERTIFICADO, ADULTO, INFANTIL)
     // =========================================================================
+    const IPFES_EMBLEM_URL = 'data:image/png;base64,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';
+    const IPFES_PASTOR_SIG_URL = 'data:image/png;base64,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';
     let activeDocumentTargetUsername = null;
 
     function isEligibleForDocuments(u) {
@@ -3657,6 +3685,14 @@
       if (u.memberType === 'visitor') return false;
       if (String(u.cargo || '').trim().toLowerCase() === 'visitante') return false;
       return true;
+    }
+
+    function isChildMember(u) {
+      if (!u) return false;
+      if (u.memberType === 'child') return true;
+      if (String(u.cargo || '').toLowerCase().includes('infantil')) return true;
+      const age = typeof getMemberAgeYears === 'function' ? getMemberAgeYears(u.birthDate) : null;
+      return age !== null && age < 12;
     }
 
     function generateDocumentValidationCode(username, matricula) {
@@ -3712,12 +3748,22 @@
       return changed;
     }
 
+    function formatDateLongPtBr(iso) {
+      if (!iso || typeof iso !== 'string' || !iso.includes('-')) return '____ de ____________ de ______';
+      const [y, m, d] = iso.split('-').map(Number);
+      const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+      const mesNome = meses[(m || 1) - 1] || '';
+      return ` de ${mesNome} de ${y}`;
+    }
+
     function buildSanitizedMemberDocData(u) {
       const fmtBr = d => (d && typeof d === 'string' && d.includes('-')) ? d.split('-').reverse().join('/') : 'Não informado';
-      const logoImg = document.querySelector('header img[alt="Logo IPFES"]');
-      const logoUrl = logoImg ? logoImg.src : '';
+      const fmtSpaced = d => (d && typeof d === 'string' && d.includes('-')) ? d.split('-').reverse().join('/ ') : 'Não informado';
       const initials = String(u.name || 'M').trim().split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();
       const docMeta = u.documents || {};
+      const numOnly = String(u.matricula || '0001').replace(/\D/g, '').padStart(4, '0');
+      const lastAnointing = Array.isArray(u.anointings) && u.anointings.length > 0 ? u.anointings[u.anointings.length - 1] : null;
+      const sepDateIso = (lastAnointing && lastAnointing.date) || u.baptismDate || u.joinedDate || u.createdAt || '';
       return {
         username: escapeHtml(u.username || ''),
         fullName: escapeHtml(u.name || 'Membro'),
@@ -3725,109 +3771,279 @@
         photoUrl: (u.photo && String(u.photo).startsWith('data:image/')) ? u.photo : '',
         cargo: escapeHtml(u.cargo || 'Membro'),
         matricula: escapeHtml(u.matricula || 'MAT-01'),
+        matriculaNum: escapeHtml(numOnly),
+        rolInfantil: escapeHtml(u.rolInfantil || numOnly),
+        rg: escapeHtml(u.rg || 'Não informado'),
+        cpf: escapeHtml(u.cpf || 'Não informado'),
+        motherName: escapeHtml(u.motherName || 'Não informado'),
+        fatherName: escapeHtml(u.fatherName || 'Não informado'),
         baptismDateBr: fmtBr(u.baptismDate),
-        joinedDateBr: fmtBr(u.joinedDate || u.createdAt),
-        birthDateBr: fmtBr(u.birthDate),
-        issuedAtBr: fmtBr(docMeta.updatedAt || docMeta.issuedAt || todayISO()),
+        joinedDateBr: fmtSpaced(u.joinedDate || u.createdAt),
+        birthDateBr: fmtSpaced(u.birthDate),
+        birthDateClean: fmtBr(u.birthDate),
+        issuedAtBr: fmtSpaced(docMeta.updatedAt || docMeta.issuedAt || todayISO()),
+        separationDateFull: escapeHtml(formatDateLongPtBr(sepDateIso)),
         validationCode: escapeHtml(docMeta.validationCode || 'IPFES-VALID'),
-        churchName: 'IPFES — Igreja Pentecostal Fogo do Espírito Santo',
-        churchSubtitle: 'Ministério Restauração da Família',
-        logoUrl
+        isChild: isChildMember(u),
+        emblemUrl: IPFES_EMBLEM_URL,
+        pastorSigUrl: IPFES_PASTOR_SIG_URL
       };
     }
 
-    // TEMPLATE ISOLADO 1: CARTEIRINHA DIGITAL (Substitua apenas esta função pelo modelo oficial futuro)
-    function CarteirinhaTemplate(data) {
-      const avatarHtml = data.photoUrl
-        ? `<img src="${data.photoUrl}" alt="Foto" style="width:76px;height:76px;border-radius:14px;object-fit:cover;border:2px solid #F59E0B;" />`
-        : `<div style="width:76px;height:76px;border-radius:14px;background:#EA580C;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;border:2px solid #F59E0B;">${data.initials}</div>`;
-      const logoHtml = data.logoUrl
-        ? `<img src="${data.logoUrl}" alt="Logo" style="width:42px;height:42px;border-radius:999px;object-fit:cover;border:1.5px solid rgba(255,255,255,0.4);" />`
-        : '';
+    function renderOfficialCardBackHtml(data, validityText) {
       return `
-        <div id="render-member-card-node" style="width:390px;min-height:235px;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#0B0E14 0%,#1F2937 58%,#7C2D12 100%);color:#FFFFFF;font-family:'Montserrat',sans-serif;box-shadow:0 18px 36px -12px rgba(11,14,20,0.45);border:1px solid rgba(245,158,11,0.35);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
-          <!-- Cabeçalho da Carteirinha -->
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;">
-              ${logoHtml}
-              <div>
-                <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#FDBA74;">IPFES • CARTEIRINHA OFICIAL</div>
-                <div style="font-size:9px;color:#E2E8F0;opacity:0.9;">${data.churchSubtitle}</div>
-              </div>
+        <div style="width:460px;height:286px;background:#FFFFFF;border:1.5px solid #94A3B8;padding:12px 14px;box-sizing:border-box;font-family:'Lora',Georgia,serif;color:#0F172A;display:flex;flex-direction:column;justify-content:space-between;position:relative;flex-shrink:0;">
+          <!-- Linha 1: RG e CPF -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:10px;padding:10px 12px 7px;text-align:center;">
+              <span style="position:absolute;top:-9px;left:16px;background:#FFFFFF;padding:0 6px;font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:#334155;">RG</span>
+              <span style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;color:#0F172A;">${data.rg}</span>
             </div>
-            <span style="font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(234,88,12,0.28);border:1px solid rgba(251,146,60,0.5);color:#FED7AA;">${data.matricula}</span>
-          </div>
-
-          <!-- Corpo: Foto + Dados do Membro -->
-          <div style="display:flex;align-items:center;gap:14px;padding:12px 0;">
-            ${avatarHtml}
-            <div style="min-width:0;flex:1;">
-              <div style="font-size:15px;font-weight:700;line-height:1.25;color:#FFFFFF;word-break:break-word;">${data.fullName}</div>
-              <div style="font-size:11px;font-weight:600;color:#FBBF24;margin-top:3px;">${data.cargo}</div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:9.5px;color:#CBD5E1;">
-                <div>Nasc.: <strong style="color:#fff;">${data.birthDateBr}</strong></div>
-                <div>Batismo: <strong style="color:#fff;">${data.baptismDateBr}</strong></div>
-                <div>Membro desde: <strong style="color:#fff;">${data.joinedDateBr}</strong></div>
-                <div>Emissão: <strong style="color:#fff;">${data.issuedAtBr}</strong></div>
-              </div>
+            <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:10px;padding:10px 12px 7px;text-align:center;">
+              <span style="position:absolute;top:-9px;left:16px;background:#FFFFFF;padding:0 6px;font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:#334155;">CPF</span>
+              <span style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;color:#0F172A;">${data.cpf}</span>
             </div>
           </div>
 
-          <!-- Rodapé: Código de Validação -->
-          <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.14);padding-top:8px;font-size:9px;color:#CBD5E1;">
-            <span>Validação: <strong style="color:#FDBA74;">${data.validationCode}</strong></span>
-            <span style="color:#34D399;font-weight:700;">● MEMBRO ATIVO</span>
+          <!-- Linha 2: Data Nasc. e Membro desde -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;">
+            <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:10px;padding:10px 12px 7px;text-align:center;">
+              <span style="position:absolute;top:-9px;left:14px;background:#FFFFFF;padding:0 6px;font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:#334155;">Data Nasc.</span>
+              <span style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;color:#0F172A;">${data.birthDateBr}</span>
+            </div>
+            <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:10px;padding:10px 12px 7px;text-align:center;">
+              <span style="position:absolute;top:-9px;left:14px;background:#FFFFFF;padding:0 6px;font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:#334155;">Membro desde</span>
+              <span style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;color:#0F172A;">${data.joinedDateBr}</span>
+            </div>
+          </div>
+
+          <!-- Linha 3: Filiação + Assinatura (Esquerda) e Validade (Direita) -->
+          <div style="display:grid;grid-template-columns:1.05fr 0.95fr;gap:10px;margin-top:4px;align-items:stretch;">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:12px;padding:14px 10px 10px;text-align:center;min-height:82px;display:flex;flex-direction:column;justify-content:center;gap:4px;">
+                <span style="position:absolute;top:-9px;left:14px;background:#FFFFFF;padding:0 6px;font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:#334155;">Filiação</span>
+                <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;color:#0F172A;line-height:1.25;">${data.motherName}</div>
+                <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;color:#0F172A;line-height:1.25;">${data.fatherName}</div>
+              </div>
+              <div style="text-align:center;margin-top:4px;">
+                <img src="${data.pastorSigUrl}" alt="Assinatura Pastor Presidente" style="height:28px;margin:0 auto;object-fit:contain;" />
+                <div style="border-top:1px solid #1E293B;width:88%;margin:0 auto;padding-top:2px;font-family:'Cormorant Garamond',serif;font-size:10px;font-weight:700;color:#3895B0;letter-spacing:0.04em;">ASS. DO PASTOR PRESIDENTE</div>
+              </div>
+            </div>
+            <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:12px;padding:14px 12px 10px;display:flex;align-items:center;justify-content:center;text-align:center;">
+              <span style="position:absolute;top:-9px;left:14px;background:#FFFFFF;padding:0 6px;font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:#334155;">Validade</span>
+              <p style="font-family:'Montserrat',sans-serif;font-size:11px;line-height:1.4;color:#1E293B;margin:0;">${validityText}</p>
+            </div>
           </div>
         </div>
       `;
     }
 
-    // TEMPLATE ISOLADO 2: CERTIFICADO DE MEMBRO (Substitua apenas esta função pelo modelo oficial futuro)
-    function CertificadoTemplate(data) {
-      const logoHtml = data.logoUrl
-        ? `<img src="${data.logoUrl}" alt="Logo IPFES" style="width:68px;height:68px;border-radius:999px;object-fit:cover;border:2px solid #EA580C;" />`
-        : '';
-      return `
-        <div id="render-member-cert-node" style="width:760px;min-height:500px;background:#FFFDF9;color:#1E293B;font-family:'Lora',Georgia,serif;border:8px double #EA580C;border-radius:12px;padding:34px 40px;box-sizing:border-box;position:relative;box-shadow:0 16px 36px -14px rgba(15,23,42,0.18);">
-          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #FED7AA;padding-bottom:16px;margin-bottom:22px;">
-            <div style="display:flex;align-items:center;gap:14px;">
-              ${logoHtml}
-              <div>
-                <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#EA580C;line-height:1.1;">${data.churchName}</div>
-                <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;color:#64748B;letter-spacing:0.06em;margin-top:3px;">${data.churchSubtitle.toUpperCase()}</div>
+    // MODELO OFICIAL 1: CARTÃO DE MEMBRO ADULTO (FRENTE E VERSO)
+    function CarteirinhaTemplate(data) {
+      const photoHtml = data.photoUrl
+        ? `<img src="${data.photoUrl}" alt="Foto" style="width:126px;height:166px;object-fit:cover;border:1px solid #CBD5E1;background:#F1F5F9;" />`
+        : `<div style="width:126px;height:166px;background:#E2E8F0;color:#334155;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:34px;border:1px solid #CBD5E1;">${data.initials}</div>`;
+
+      const frontHtml = `
+        <div style="width:460px;height:286px;background:#FFFFFF;border:1.5px solid #94A3B8;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;flex-shrink:0;">
+          <!-- Faixa Superior Azul-Gelo -->
+          <div style="background:#EBF6FA;padding:8px 14px 6px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #DCEEF5;">
+            <div style="text-align:center;flex:1;padding-right:10px;">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:#1E293B;line-height:1.05;">IPFES Igreja Pentecostal Fogo do Espirito Santo</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:#334155;margin-top:1px;">Ministério Restauração da família</div>
+            </div>
+            <img src="${data.emblemUrl}" alt="Chama e Pomba" style="height:54px;width:auto;object-fit:contain;flex-shrink:0;" />
+          </div>
+
+          <!-- Corpo: Foto à esquerda + Dados à direita -->
+          <div style="display:flex;align-items:stretch;gap:14px;padding:8px 14px 4px;flex:1;">
+            <div style="display:flex;align-items:center;">${photoHtml}</div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0;">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:700;color:#1E293B;text-align:center;line-height:1;margin-bottom:4px;">Cartão de Membro</div>
+
+              <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:10px;padding:10px 10px 6px;text-align:center;">
+                <span style="position:absolute;top:-9px;left:12px;background:#FFFFFF;padding:0 5px;font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:#334155;">Nome</span>
+                <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${data.fullName}</div>
+              </div>
+
+              <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:10px;padding:10px 10px 6px;text-align:center;">
+                <span style="position:absolute;top:-9px;left:12px;background:#FFFFFF;padding:0 5px;font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:#334155;">Função</span>
+                <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;color:#0F172A;">${data.cargo}</div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1.35fr 0.65fr;gap:8px;">
+                <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:10px;padding:9px 8px 5px;text-align:center;">
+                  <span style="position:absolute;top:-8px;left:10px;background:#FFFFFF;padding:0 4px;font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:700;color:#334155;">Data Emissão</span>
+                  <div style="font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:600;color:#0F172A;">${data.issuedAtBr}</div>
+                </div>
+                <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:10px;padding:9px 8px 5px;text-align:center;">
+                  <span style="position:absolute;top:-8px;left:10px;background:#FFFFFF;padding:0 4px;font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:700;color:#334155;">Número</span>
+                  <div style="font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:600;color:#0F172A;">${data.matriculaNum}</div>
+                </div>
               </div>
             </div>
-            <div style="text-align:right;font-family:'Montserrat',sans-serif;font-size:11px;color:#475569;">
-              <div>Matrícula: <strong style="color:#0F172A;">${data.matricula}</strong></div>
-              <div>Emissão: <strong style="color:#0F172A;">${data.issuedAtBr}</strong></div>
+          </div>
+
+          <!-- Rodapé Institucional -->
+          <div style="padding:3px 14px 5px;font-family:'Cormorant Garamond',serif;font-size:11.5px;font-weight:700;color:#1E293B;text-align:right;letter-spacing:0.02em;">
+            END: QNO 18/19 CONJUNTO C LOTE 01 &nbsp; CNPJ:01.652.212/0001-16
+          </div>
+        </div>
+      `;
+
+      const backHtml = renderOfficialCardBackHtml(
+        data,
+        'Está carteira será válida enquanto o membro obedecer aos princípios da palavra de Deus e estiver em total comunhão com a igreja.'
+      );
+
+      return `
+        <div id="render-member-card-node" style="display:inline-flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;padding:4px;background:#FFFFFF;">
+          ${frontHtml}
+          ${backHtml}
+        </div>
+      `;
+    }
+
+    // MODELO OFICIAL 2: CARTÃO DE MEMBRO INFANTIL (FRENTE E VERSO)
+    function CarteirinhaInfantilTemplate(data) {
+      const photoHtml = data.photoUrl
+        ? `<img src="${data.photoUrl}" alt="Foto" style="width:126px;height:166px;object-fit:cover;border:1px solid #CBD5E1;background:#F1F5F9;" />`
+        : `<div style="width:126px;height:166px;background:#E2E8F0;color:#334155;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:34px;border:1px solid #CBD5E1;">${data.initials}</div>`;
+
+      const colors = ['#F59E0B', '#EF4444', '#22C55E', '#38BDF8', '#EC4899', '#EAB308', '#9333EA', '#EA580C'];
+      const letters = ['I', 'N', 'F', 'A', 'N', 'T', 'I', 'L'];
+      const blocksHtml = letters.map((ch, idx) =>
+        `<span style="display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;background:${colors[idx]};color:#FFFFFF;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;border-radius:3px;">${ch}</span>`
+      ).join('');
+
+      const frontHtml = `
+        <div style="width:460px;height:286px;background:#FFFFFF;border:1.5px solid #94A3B8;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;flex-shrink:0;">
+          <!-- Faixa Superior Azul-Gelo -->
+          <div style="background:#EBF6FA;padding:8px 14px 6px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #DCEEF5;">
+            <div style="text-align:center;flex:1;padding-right:10px;">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:#1E293B;line-height:1.05;">IPFES Igreja Pentecostal Fogo do Espirito Santo</div>
+              <div style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:#334155;margin-top:1px;">Ministério Restauração da família</div>
+            </div>
+            <img src="${data.emblemUrl}" alt="Chama e Pomba" style="height:54px;width:auto;object-fit:contain;flex-shrink:0;" />
+          </div>
+
+          <!-- Corpo: Foto à esquerda + Departamento Infantil à direita -->
+          <div style="display:flex;align-items:stretch;gap:14px;padding:8px 14px 4px;flex:1;">
+            <div style="display:flex;align-items:center;">${photoHtml}</div>
+            <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;min-width:0;">
+              <div style="text-align:center;">
+                <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.18em;color:#334155;margin-bottom:4px;">── DEPARTAMENTO ──</div>
+                <div style="display:flex;justify-content:center;gap:3px;">${blocksHtml}</div>
+              </div>
+
+              <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:10px;padding:11px 10px 7px;text-align:center;">
+                <span style="position:absolute;top:-9px;left:12px;background:#FFFFFF;padding:0 5px;font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:#334155;">Nome</span>
+                <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${data.fullName}</div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:8px;">
+                <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:10px;padding:9px 8px 6px;text-align:center;">
+                  <span style="position:absolute;top:-8px;left:10px;background:#FFFFFF;padding:0 4px;font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:700;color:#334155;">Data Emissão</span>
+                  <div style="font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:600;color:#0F172A;">${data.issuedAtBr}</div>
+                </div>
+                <div style="position:relative;border:1.5px solid #7CC4DB;border-radius:10px;padding:9px 8px 6px;text-align:center;">
+                  <span style="position:absolute;top:-8px;left:10px;background:#FFFFFF;padding:0 4px;font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:700;color:#334155;">Nº Rol Infantil</span>
+                  <div style="font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:600;color:#0F172A;">${data.rolInfantil}</div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div style="text-align:center;margin:18px 0 24px;">
-            <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:#0F172A;letter-spacing:0.04em;">CERTIFICADO DE MEMBRO</div>
-            <div style="width:90px;height:3px;background:#F59E0B;margin:8px auto 0;border-radius:999px;"></div>
+          <!-- Rodapé Institucional -->
+          <div style="padding:3px 14px 5px;font-family:'Cormorant Garamond',serif;font-size:11.5px;font-weight:700;color:#1E293B;text-align:right;letter-spacing:0.02em;">
+            END: QNO 18/19 CONJUNTO C LOTE 01 &nbsp; CNPJ:01.652.212/0001-16
           </div>
+        </div>
+      `;
 
-          <p style="font-size:16px;line-height:1.85;text-align:center;color:#334155;max-width:620px;margin:0 auto 24px;">
-            Certificamos para os devidos fins que <strong style="color:#0F172A;font-size:19px;">${data.fullName}</strong>,
-            nascido(a) em <strong>${data.birthDateBr}</strong>, batizado(a) em <strong>${data.baptismDateBr}</strong>,
-            integra regularmente o rol de membros desta igreja desde <strong>${data.joinedDateBr}</strong>,
-            exercendo atualmente a função/cargo de <strong style="color:#EA580C;">${data.cargo}</strong>.
-          </p>
+      const backHtml = renderOfficialCardBackHtml(
+        data,
+        'Está carteira será válida enquanto o pequeno membro não for batizado.'
+      );
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:42px;padding-top:14px;text-align:center;font-family:'Montserrat',sans-serif;font-size:11px;color:#475569;">
-            <div>
-              <div style="border-top:1px solid #94A3B8;padding-top:6px;">Pastor Presidente / Diretoria IPFES</div>
+      return `
+        <div id="render-member-card-node" style="display:inline-flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;padding:4px;background:#FFFFFF;">
+          ${frontHtml}
+          ${backHtml}
+        </div>
+      `;
+    }
+
+    // MODELO OFICIAL 3: CERTIFICADO DE OBREIRO / MEMBRO
+    function CertificadoTemplate(data) {
+      return `
+        <div id="render-member-cert-node" style="width:780px;height:550px;background:#FFFFFF;position:relative;overflow:hidden;box-sizing:border-box;display:flex;font-family:'Montserrat',sans-serif;color:#14534D;border:1px solid #CBD5E1;">
+          <!-- Faixa Lateral Esquerda Verde-Escura + Versículo -->
+          <div style="width:94px;background:#0E4D48;color:#FFFFFF;position:relative;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <div style="transform:rotate(-90deg);white-space:nowrap;text-align:center;font-size:12.5px;line-height:1.35;letter-spacing:0.01em;">
+              <div>Procura apresentar-te a Deus aprovado, como obreiro que não tem</div>
+              <div>de que se envergonhar, que maneja bem a palavra da verdade.</div>
             </div>
-            <div>
-              <div style="border-top:1px solid #94A3B8;padding-top:6px;">Secretaria da Igreja</div>
+            <div style="position:absolute;top:14px;right:6px;transform:rotate(-90deg);transform-origin:top right;font-size:9.5px;opacity:0.9;white-space:nowrap;">2 Timóteo 2:15</div>
+          </div>
+          <!-- Borda Turquesa Interna -->
+          <div style="width:15px;background:#49B6B0;flex-shrink:0;"></div>
+
+          <!-- Corpo Central Branco -->
+          <div style="flex:1;position:relative;padding:24px 40px 28px;display:flex;flex-direction:column;justify-content:space-between;background:#FFFFFF;">
+            <!-- Marca d'água central -->
+            <img src="${data.emblemUrl}" alt="Marca d'água IPFES" style="position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:280px;height:auto;opacity:0.20;pointer-events:none;user-select:none;" />
+
+            <!-- Linhas decorativas topo esquerdo -->
+            <div style="position:relative;z-index:1;">
+              <div style="width:270px;height:2.5px;background:#49B6B0;margin-bottom:8px;"></div>
+              <div style="width:230px;height:2.5px;background:#49B6B0;margin-bottom:14px;"></div>
+              <div style="font-family:'Dancing Script',cursive;font-size:66px;font-weight:700;color:#0E4D48;text-align:center;line-height:1.05;margin-bottom:12px;">
+                Certificado de Obreiro
+              </div>
+              <!-- Linhas decorativas meio direito -->
+              <div style="display:flex;flex-direction:column;align-items:flex-end;">
+                <div style="width:270px;height:2.5px;background:#49B6B0;margin-bottom:8px;"></div>
+                <div style="width:230px;height:2.5px;background:#49B6B0;"></div>
+              </div>
+            </div>
+
+            <!-- Texto Principal Dinâmico -->
+            <div style="position:relative;z-index:1;text-align:center;font-size:15.5px;line-height:2.1;color:#14534D;margin:8px 0;">
+              <div>Certificamos que</div>
+              <div>
+                <strong style="font-size:17px;color:#0E4D48;">${data.fullName}</strong>
+                &nbsp; nascido em ${data.birthDateClean}
+              </div>
+              <div>
+                foi separado pela &nbsp; <strong style="color:#0E4D48;letter-spacing:0.02em;">IGREJA PENTECOSTAL FOGO DO ESPÍRITO SANTO</strong>
+              </div>
+              <div>
+                para exercer o cargo de &nbsp; <strong style="color:#0E4D48;">${data.cargo}</strong> &nbsp; na casa do Senhor Jesus Cristo,
+              </div>
+              <div>no dia ${data.separationDateFull}.</div>
+            </div>
+
+            <!-- Assinaturas Rodapé -->
+            <div style="position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:12px;">
+              <div>
+                <div style="border-top:1px solid #334155;padding-top:5px;font-size:13px;color:#14534D;">
+                  <div>Francisco Reis Pereira da Silva</div>
+                  <strong style="color:#0E4D48;">Bispo - Presidente</strong>
+                </div>
+              </div>
+              <div>
+                <div style="border-top:1px solid #334155;padding-top:5px;font-size:13px;color:#14534D;">
+                  <div>Camila Batista de Sousa Freire</div>
+                  <strong style="color:#0E4D48;">Secretaria</strong>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div style="margin-top:26px;padding-top:10px;border-top:1px dashed #E2E8F0;display:flex;justify-content:space-between;font-family:'Montserrat',sans-serif;font-size:10px;color:#64748B;">
-            <span>Código de Validação: <strong style="color:#0F172A;">${data.validationCode}</strong></span>
-            <span>Documento Digital Oficial • Portal IPFES</span>
-          </div>
+          <!-- Filete Direito Verde-Escuro -->
+          <div style="width:14px;background:#0E4D48;flex-shrink:0;"></div>
         </div>
       `;
     }
@@ -3893,16 +4109,25 @@
       const summary = document.getElementById('doc-meta-summary');
       if (summary) {
         summary.innerHTML = `
-          <span class="px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#EA580C] font-semibold">Matrícula: ${docData.matricula}</span>
+          <span class="px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#EA580C] font-semibold">${docData.isChild ? 'Rol Infantil: ' + docData.rolInfantil : 'Matrícula: ' + docData.matriculaNum}</span>
           <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-semibold">Código: ${docData.validationCode}</span>
-          <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold">Emissão: ${docData.issuedAtBr}</span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold">Tipo: ${docData.isChild ? 'Membro Infantil' : 'Membro Adulto'}</span>
         `;
       }
 
       const cardHost = document.getElementById('member-card-preview-host');
       const certHost = document.getElementById('member-cert-preview-host');
-      if (cardHost) cardHost.innerHTML = CarteirinhaTemplate(docData);
-      if (certHost) certHost.innerHTML = CertificadoTemplate(docData);
+      const certSection = document.getElementById('doc-cert-section-card');
+
+      if (cardHost) {
+        cardHost.innerHTML = docData.isChild ? CarteirinhaInfantilTemplate(docData) : CarteirinhaTemplate(docData);
+      }
+      if (certSection) {
+        certSection.classList.toggle('hidden', docData.isChild);
+      }
+      if (certHost && !docData.isChild) {
+        certHost.innerHTML = CertificadoTemplate(docData);
+      }
 
       const histEl = document.getElementById('doc-history-list');
       const hist = (target.documents && Array.isArray(target.documents.history)) ? target.documents.history : [];
@@ -3926,7 +4151,7 @@
       ensureMemberDocumentRecord(ctx.target, ctx.users, true);
       saveUsersMap(ctx.users);
       renderMyDocumentsTab();
-      showToast('Carteirinha e Certificado atualizados com seus dados atuais!');
+      showToast('Documentos atualizados com seus dados atuais!');
     }
 
     async function downloadMemberCard(format = 'png') {
@@ -3935,38 +4160,44 @@
       if (!ctx) return;
       const node = document.getElementById('render-member-card-node');
       if (!node || typeof html2canvas === 'undefined') {
-        showToast('Use a opção Imprimir ou verifique sua conexão para baixar.');
+        showToast('Verifique sua conexão para baixar a imagem/PDF.');
         return;
       }
-      const canvas = await html2canvas(node, { scale: 2, useCORS: true, backgroundColor: null });
-      const fileBase = `carteirinha-${ctx.target.username}`;
+      const canvas = await html2canvas(node, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' });
+      const fileBase = `cartao-${ctx.target.username}`;
       if (format === 'pdf' && window.jspdf && window.jspdf.jsPDF) {
         const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [95, 58] });
-        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 95, 58);
-        pdf.save(`${fileBase}.pdf`);
+        const wMm = 190;
+        const hMm = Math.round((canvas.height / canvas.width) * wMm);
+        const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [Math.max(210, wMm + 20), Math.max(100, hMm + 20)] });
+        pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 10, 10, wMm, hMm);
+        pdf.save(`.pdf`);
       } else {
         const a = document.createElement('a');
         a.href = canvas.toDataURL('image/png');
-        a.download = `${fileBase}.png`;
+        a.download = `.png`;
         a.click();
       }
-      showToast('Carteirinha baixada com sucesso!');
+      showToast('Cartão (frente e verso) baixado com sucesso!');
     }
 
     async function downloadMemberCertificatePdf() {
       const targetUname = (isAdmin() && activeDocumentTargetUsername) ? activeDocumentTargetUsername : (currentUser ? currentUser.username : null);
       const ctx = assertDocumentAccess(targetUname);
       if (!ctx) return;
+      if (isChildMember(ctx.target)) {
+        showToast('Membro infantil utiliza apenas o Cartão de Membro Infantil.');
+        return;
+      }
       const node = document.getElementById('render-member-cert-node');
       if (!node || typeof html2canvas === 'undefined' || !(window.jspdf && window.jspdf.jsPDF)) {
         printMemberCertificate();
         return;
       }
-      const canvas = await html2canvas(node, { scale: 2, useCORS: true, backgroundColor: '#FFFDF9' });
+      const canvas = await html2canvas(node, { scale: 2, useCORS: true, backgroundColor: '#FFFFFF' });
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
-      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 8, 8, 281, 185);
+      pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 6, 6, 285, 198);
       pdf.save(`certificado-${ctx.target.username}.pdf`);
       showToast('Certificado em PDF baixado!');
     }
@@ -3979,7 +4210,7 @@
       if (!node) return;
       const w = window.open('', '_blank', 'width=900,height=650');
       if (!w) return;
-      w.document.write(`<!DOCTYPE html><html><head><title>Certificado IPFES</title><style>body{margin:20px;display:flex;justify-content:center;background:#fff;}@media print{body{margin:0;}}</style></head><body>${node.outerHTML}<script>window.onload=function(){window.print();};<\/script></body></html>`);
+      w.document.write(`<!DOCTYPE html><html><head><title>Certificado IPFES</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet"/><style>body{margin:16px;display:flex;justify-content:center;background:#fff;}@media print{body{margin:0;}}</style></head><body>${node.outerHTML}<script>window.onload=function(){setTimeout(function(){window.print();},400);};<\/script></body></html>`);
       w.document.close();
     }
 
@@ -4390,13 +4621,38 @@
       });
     }
 
-    function checkMandatoryProfileCompletion() {
+    function updateIncompleteProfileReminderBanner(missing) {
+      const banner = document.getElementById('profile-incomplete-reminder-banner');
+      if (!banner) return;
+      if (!currentUser || !missing || missing.length === 0) {
+        banner.classList.add('hidden');
+        return;
+      }
+      const cnt = document.getElementById('profile-incomplete-count');
+      const flds = document.getElementById('profile-incomplete-fields');
+      if (cnt) cnt.textContent = missing.length;
+      if (flds) flds.textContent = missing.slice(0, 4).join(', ') + (missing.length > 4 ? '...' : '');
+      banner.classList.remove('hidden');
+    }
+
+    function skipMandatoryProfileForNow() {
+      const modal = document.getElementById('complete-profile-modal');
+      if (modal) modal.classList.add('hidden');
+      if (currentUser) {
+        const u = getUsersMap()[currentUser.username];
+        updateIncompleteProfileReminderBanner(getMissingMandatoryFields(u));
+      }
+      showToast('Você pode completar seu cadastro depois clicando no aviso no topo.');
+    }
+
+    function checkMandatoryProfileCompletion(forceOpen = false) {
       if (!currentUser) return;
       const u = getUsersMap()[currentUser.username];
       if (!u) return;
       const missing = getMissingMandatoryFields(u);
       const modal = document.getElementById('complete-profile-modal');
       if (!modal) return;
+      updateIncompleteProfileReminderBanner(missing);
       if (missing.length === 0) {
         modal.classList.add('hidden');
         return;
@@ -4474,6 +4730,7 @@
 
       saveUsersMap(users);
       document.getElementById('complete-profile-modal').classList.add('hidden');
+      updateIncompleteProfileReminderBanner([]);
       refreshAllUI();
       showToast('Cadastro completo salvo com sucesso! Seja bem-vindo(a).');
     }
@@ -4484,6 +4741,7 @@
       localStorage.removeItem(SESSION_KEY);
       state = defaultState();
       const compModal = document.getElementById('complete-profile-modal'); if (compModal) compModal.classList.add('hidden');
+      updateIncompleteProfileReminderBanner([]);
       document.getElementById('header-user-area').classList.add('hidden');
       document.getElementById('header-user-area').classList.remove('flex');
       document.getElementById('header-settings-btn').classList.add('hidden');
