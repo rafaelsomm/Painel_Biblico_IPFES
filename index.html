@@ -1374,6 +1374,26 @@
         </div>
       </div>
 
+      <!-- Cadastros Pendentes de Liberação (Auto-cadastro via link) -->
+      <div id="adm-pending-card" class="card p-5 border-l-4 border-l-amber-500 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-amber-800 flex items-center gap-2">
+              <i data-lucide="user-check" class="w-4 h-4"></i>
+              Cadastros Aguardando Liberação
+              <span id="adm-pending-count" class="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800 border border-amber-200">0</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Pessoas que se cadastraram pelo link público. Libere como <strong>Membro</strong> ou <strong>Visitante</strong> para liberar o acesso ao portal.</p>
+          </div>
+          <button type="button" onclick="refreshPendingFromCloud()"
+            class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Atualizar pendentes
+          </button>
+        </div>
+        <div id="adm-approved-wa-banner" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-900"></div>
+        <div id="adm-pending-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Cadastrar Membro -->
         <div class="card p-5 sm:p-6 lg:col-span-4 space-y-4">
@@ -1392,22 +1412,22 @@
               </div>
               <div class="flex-1 min-w-0 space-y-1">
                 <label class="inline-block px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer">
-                  Escolher Foto
+                  Escolher Foto *
                   <input id="adm-mem-photo" type="file" accept="image/*" onchange="previewMemberPhoto(event)" class="hidden" />
                 </label>
-                <p class="text-[10px] text-slate-400 truncate">Opcional • Redimensionada automaticamente</p>
+                <p class="text-[10px] text-rose-600 font-medium truncate">Obrigatório • Redimensionada automaticamente</p>
               </div>
             </div>
 
             <div class="grid grid-cols-3 gap-2">
               <div class="col-span-2">
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
                 <input id="adm-mem-name" type="text" required placeholder="Ex: João Ferreira"
                   class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-600" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Matrícula</label>
-                <input id="adm-mem-matricula" type="text" placeholder="MAT-001"
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Matrícula *</label>
+                <input id="adm-mem-matricula" type="text" required placeholder="MAT-001"
                   class="w-full px-2.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-600" />
               </div>
             </div>
@@ -1427,13 +1447,13 @@
 
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Data de Nascimento</label>
-                <input id="adm-mem-birthdate" type="date" onchange="syncBornInChurch('adm-mem-born', 'adm-mem-birthdate', 'adm-mem-joined')"
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Data de Nascimento *</label>
+                <input id="adm-mem-birthdate" type="date" required onchange="syncBornInChurch('adm-mem-born', 'adm-mem-birthdate', 'adm-mem-joined')"
                   class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-600" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Entrada na Igreja</label>
-                <input id="adm-mem-joined" type="date"
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Entrada na Igreja *</label>
+                <input id="adm-mem-joined" type="date" required
                   class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-600" />
               </div>
             </div>
@@ -1443,13 +1463,13 @@
             </label>
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Data do Batismo</label>
-                <input id="adm-mem-baptism-date" type="date"
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Data do Batismo *</label>
+                <input id="adm-mem-baptism-date" type="date" required
                   class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-600" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Local do Batismo</label>
-                <input id="adm-mem-baptism-place" type="text" placeholder="Ex: Igreja Sede, Sítio..."
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Local do Batismo *</label>
+                <input id="adm-mem-baptism-place" type="text" required placeholder="Ex: Igreja Sede, Sítio..."
                   class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-600" />
               </div>
             </div>
@@ -1480,8 +1500,8 @@
                   class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-600" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone / WhatsApp</label>
-                <input id="adm-mem-phone" type="text" placeholder="(11) 99999-0000"
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone / WhatsApp *</label>
+                <input id="adm-mem-phone" type="text" required placeholder="(11) 99999-0000"
                   class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-indigo-600" />
               </div>
             </div>
@@ -2121,7 +2141,7 @@
 
   <!-- ==================== AUTHENTICATION OVERLAY ==================== -->
   <div id="auth-overlay" class="fixed inset-0 z-50 bg-[#F8FAFC] flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-xl border border-slate-200 space-y-6">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-xl border border-slate-200 space-y-5 my-auto">
       <div class="text-center space-y-2">
         <div class="w-12 h-12 rounded-2xl bg-[#0E7490] text-white flex items-center justify-center mx-auto shadow-sm">
           <i data-lucide="book-open" class="w-6 h-6"></i>
@@ -2130,8 +2150,21 @@
         <p class="text-xs text-slate-500">Acesse sua conta pessoal para salvar seu progresso, orações e anotações, além de acompanhar a agenda e os compromissos da igreja.</p>
       </div>
 
-      <!-- Error Alert -->
+      <!-- Auth Mode Switcher -->
+      <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl">
+        <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')"
+          class="py-2 text-xs font-semibold rounded-lg bg-white text-[#0E7490] shadow-sm transition cursor-pointer">
+          Entrar
+        </button>
+        <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')"
+          class="py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition cursor-pointer">
+          Solicitar Cadastro
+        </button>
+      </div>
+
+      <!-- Error & Success Alerts -->
       <div id="auth-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+      <div id="auth-success" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium"></div>
 
       <!-- Login Form -->
       <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
@@ -2147,6 +2180,100 @@
         </div>
         <button type="submit" class="w-full py-2.5 bg-[#0E7490] hover:bg-[#155E75] text-white text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer">
           Entrar no Painel
+        </button>
+      </form>
+
+      <!-- Self-Registration Form (Pending ADM Approval) -->
+      <form id="register-form" onsubmit="handleRegisterPending(event)" class="hidden space-y-3">
+        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] leading-relaxed">
+          Preencha todos os campos obrigatórios abaixo. Após o envio, um administrador fará a liberação como <strong>Membro</strong> ou <strong>Visitante</strong>.
+        </div>
+
+        <!-- Foto Obrigatória -->
+        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div id="reg-photo-preview" class="w-12 h-12 rounded-full bg-cyan-100 text-[#0E7490] flex items-center justify-center font-bold text-sm overflow-hidden shrink-0 border border-cyan-200">
+            <i data-lucide="camera" class="w-5 h-5"></i>
+          </div>
+          <div class="flex-1 min-w-0 space-y-1">
+            <label class="inline-block px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer">
+              Escolher Foto *
+              <input id="reg-photo" type="file" accept="image/*" onchange="previewRegisterPhoto(event)" class="hidden" />
+            </label>
+            <p class="text-[10px] text-rose-600 font-medium truncate">Obrigatório • Redimensionada automaticamente</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
+            <input id="reg-name" type="text" required placeholder="Ex: João Ferreira"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Matrícula *</label>
+            <input id="reg-matricula" type="text" required placeholder="MAT-001"
+              class="w-full px-2.5 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Usuário (login) *</label>
+          <input id="reg-username" type="text" required minlength="3" autocomplete="off" placeholder="Ex: joao"
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490]" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Senha *</label>
+            <input id="reg-password" type="password" required minlength="4" autocomplete="new-password" placeholder="Mín. 4 caracteres"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Confirmar Senha *</label>
+            <input id="reg-password2" type="password" required minlength="4" autocomplete="new-password" placeholder="Repita a senha"
+              class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Data de Nascimento *</label>
+            <input id="reg-birthdate" type="date" required onchange="syncBornInChurch('reg-born', 'reg-birthdate', 'reg-joined')"
+              class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Entrada na Igreja *</label>
+            <input id="reg-joined" type="date" required
+              class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490]" />
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs font-semibold text-emerald-800 cursor-pointer">
+          <input id="reg-born" type="checkbox" onchange="syncBornInChurch('reg-born', 'reg-birthdate', 'reg-joined')" class="w-4 h-4 accent-emerald-600 rounded" />
+          <span>🌱 Nascido(a) na Igreja (desde o nascimento)</span>
+        </label>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Data do Batismo *</label>
+            <input id="reg-baptism-date" type="date" required
+              class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Local do Batismo *</label>
+            <input id="reg-baptism-place" type="text" required placeholder="Ex: Igreja Sede, Sítio..."
+              class="w-full px-2.5 py-1.5 text-xs border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone / WhatsApp *</label>
+          <input id="reg-phone" type="tel" required placeholder="(11) 99999-0000"
+            class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0E7490]/30 focus:border-[#0E7490]" />
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-[#0E7490] hover:bg-[#155E75] text-white text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer">
+          Enviar Cadastro para Liberação
         </button>
       </form>
 
@@ -3016,17 +3143,46 @@
       cloudWriteShared('users', map);
     }
 
-    function switchAuthMode() {
+    function switchAuthMode(mode = 'login') {
       const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const tabLogin = document.getElementById('auth-tab-login');
+      const tabReg = document.getElementById('auth-tab-register');
       const authErr = document.getElementById('auth-error');
-      if (loginForm) loginForm.classList.remove('hidden');
+      const authOk = document.getElementById('auth-success');
       if (authErr) authErr.classList.add('hidden');
+      if (authOk) authOk.classList.add('hidden');
+
+      const isReg = mode === 'register';
+      if (loginForm) loginForm.classList.toggle('hidden', isReg);
+      if (regForm) regForm.classList.toggle('hidden', !isReg);
+
+      if (tabLogin && tabReg) {
+        tabLogin.className = isReg
+          ? 'py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition cursor-pointer'
+          : 'py-2 text-xs font-semibold rounded-lg bg-white text-[#0E7490] shadow-sm transition cursor-pointer';
+        tabReg.className = isReg
+          ? 'py-2 text-xs font-semibold rounded-lg bg-white text-[#0E7490] shadow-sm transition cursor-pointer'
+          : 'py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition cursor-pointer';
+      }
     }
 
     function showAuthError(msg) {
+      const ok = document.getElementById('auth-success');
+      if (ok) ok.classList.add('hidden');
       const el = document.getElementById('auth-error');
       el.textContent = msg;
       el.classList.remove('hidden');
+    }
+
+    function showAuthSuccess(msg) {
+      const err = document.getElementById('auth-error');
+      if (err) err.classList.add('hidden');
+      const el = document.getElementById('auth-success');
+      if (el) {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
     }
 
     async function handleLogin(e) {
@@ -3037,6 +3193,7 @@
       const users = getUsersMap();
       const user = users[username];
       if (!user) return showAuthError('Usuário não encontrado. Verifique os dados informados.');
+      if (user.status === 'pending') return showAuthError('Seu cadastro está aguardando liberação de um administrador como Membro ou Visitante.');
       if (user.status === 'inactive') return showAuthError('Esta conta está INATIVA. Procure a administração da igreja.');
 
       const passHash = await hashPassword(username, pass);
@@ -3045,6 +3202,106 @@
       startUserSession(user);
       document.getElementById('login-form').reset();
       showToast(`Bem-vindo(a) de volta, ${user.name}!`);
+    }
+
+    let pendingRegPhotoDataUrl = '';
+
+    function previewRegisterPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const size = 160;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minDim = Math.min(img.width, img.height);
+          const sx = (img.width - minDim) / 2;
+          const sy = (img.height - minDim) / 2;
+          ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
+          pendingRegPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          const prev = document.getElementById('reg-photo-preview');
+          if (prev) prev.innerHTML = `<img src="${pendingRegPhotoDataUrl}" class="w-full h-full object-cover" />`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleRegisterPending(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const matricula = document.getElementById('reg-matricula').value.trim();
+      const username = document.getElementById('reg-username').value.trim().toLowerCase().replace(/\s+/g, '');
+      const pass = document.getElementById('reg-password').value;
+      const pass2 = document.getElementById('reg-password2').value;
+      const birthDate = document.getElementById('reg-birthdate').value;
+      const bornInChurch = document.getElementById('reg-born').checked;
+      const joinedDate = (bornInChurch && birthDate) ? birthDate : document.getElementById('reg-joined').value;
+      const baptismDate = document.getElementById('reg-baptism-date').value;
+      const baptismPlace = document.getElementById('reg-baptism-place').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+
+      if (!pendingRegPhotoDataUrl) {
+        return showAuthError('A foto é obrigatória. Escolha uma foto antes de enviar.');
+      }
+      if (!name || !matricula || !username || !birthDate || !joinedDate || !baptismDate || !baptismPlace || !phone) {
+        return showAuthError('Preencha todos os campos obrigatórios (*).');
+      }
+      if (!/^[a-z0-9._-]{3,30}$/.test(username)) {
+        return showAuthError('O usuário de login deve ter entre 3 e 30 caracteres (letras minúsculas, números, ponto, _ ou -).');
+      }
+      if (pass.length < 4) {
+        return showAuthError('A senha deve ter no mínimo 4 caracteres.');
+      }
+      if (pass !== pass2) {
+        return showAuthError('As senhas não coincidem. Verifique e tente novamente.');
+      }
+
+      // Garante leitura atualizada da nuvem antes de checar duplicidade
+      try {
+        if (typeof pullCloudDataNow === 'function') await pullCloudDataNow(true, true);
+      } catch (err) {}
+
+      const users = getUsersMap();
+      if (users[username]) {
+        return showAuthError(`O usuário "${username}" já está cadastrado. Escolha outro nome de login.`);
+      }
+
+      const passHash = await hashPassword(username, pass);
+      users[username] = {
+        username,
+        name,
+        matricula,
+        photo: pendingRegPhotoDataUrl,
+        passHash,
+        role: 'user',
+        status: 'pending',
+        memberType: 'pending',
+        cargo: 'Aguardando Liberação',
+        birthDate,
+        joinedDate,
+        bornInChurch,
+        baptismDate,
+        baptismPlace,
+        phone,
+        since: todayISO(),
+        createdAt: Date.now()
+      };
+      saveUsersMap(users);
+
+      document.getElementById('register-form').reset();
+      pendingRegPhotoDataUrl = '';
+      const prev = document.getElementById('reg-photo-preview');
+      if (prev) {
+        prev.innerHTML = '<i data-lucide="camera" class="w-5 h-5"></i>';
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+      switchAuthMode('login');
+      showAuthSuccess(`Cadastro enviado com sucesso para "${name}"! Aguarde a liberação de um administrador (como Membro ou Visitante) para acessar o portal.`);
     }
 
     function startUserSession(user) {
@@ -5080,6 +5337,10 @@
       const ministry = document.getElementById('adm-mem-ministry').value.trim();
       const phone = document.getElementById('adm-mem-phone').value.trim();
 
+      if (!pendingMemberPhotoDataUrl) {
+        showToast('Escolha uma foto obrigatória para o membro.');
+        return;
+      }
       if (username.length < 3 || pass.length < 4) {
         showToast('Usuário (mín. 3) e senha (mín. 4) inválidos.');
         return;
@@ -5147,12 +5408,126 @@
       }
     }
 
+    function buildWhatsAppApprovalLink(user, memberType) {
+      const digits = String(user.phone || '').replace(/\D/g, '');
+      const fullPhone = digits.startsWith('55') ? digits : (digits ? '55' + digits : '');
+      const tipo = memberType === 'visitor' ? 'Visitante' : 'Membro';
+      const portalUrl = window.location.href.split('#')[0];
+      const msg = `Paz do Senhor, ${user.name}! 🙏\nSeu cadastro no *Portal do Membro Cristão* foi aprovado como *${tipo}*!\n\nVocê já pode acessar com seu usuário: *${user.username}*\nLink de acesso: ${portalUrl}`;
+      return fullPhone
+        ? `https://wa.me/${fullPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    async function refreshPendingFromCloud() {
+      if (typeof pullCloudDataNow === 'function') {
+        await pullCloudDataNow(false, true);
+      }
+      renderAdminPanel();
+      showToast('Lista de cadastros pendentes atualizada!');
+    }
+
+    function approvePendingMember(username, memberType) {
+      if (!isAdmin()) return;
+      const users = getUsersMap();
+      const user = users[username];
+      if (!user) return;
+      const tipoLabel = memberType === 'visitor' ? 'Visitante' : 'Membro';
+      user.status = 'active';
+      user.memberType = memberType;
+      user.cargo = tipoLabel;
+      user.approvedAt = todayISO();
+      user.joinedDate = user.joinedDate || todayISO();
+      saveUsersMap(users);
+
+      const waUrl = buildWhatsAppApprovalLink(user, memberType);
+      const banner = document.getElementById('adm-approved-wa-banner');
+      if (banner) {
+        banner.innerHTML = `
+          <div>
+            ✅ <strong>${user.name}</strong> (@${user.username}) foi liberado(a) como <strong>${tipoLabel}</strong>!
+          </div>
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold inline-flex items-center gap-1.5 shadow-xs transition">
+            📱 Avisar no WhatsApp
+          </a>
+        `;
+        banner.classList.remove('hidden');
+      }
+
+      renderAdminPanel();
+      if (typeof renderChurchMembersTab === 'function') renderChurchMembersTab();
+      showToast(`${user.name} liberado(a) como ${tipoLabel}!`);
+    }
+
+    function renderAdminPendingApprovals(allUsers) {
+      const pending = allUsers.filter(u => u.status === 'pending');
+      const countEl = document.getElementById('adm-pending-count');
+      const listEl = document.getElementById('adm-pending-list');
+      if (countEl) countEl.textContent = pending.length;
+      if (!listEl) return;
+
+      if (pending.length === 0) {
+        listEl.innerHTML = `
+          <div class="col-span-full p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-400">
+            Nenhum cadastro aguardando liberação no momento.
+          </div>
+        `;
+        return;
+      }
+
+      const fmtBr = d => d && typeof d === 'string' && d.includes('-') ? d.split('-').reverse().join('/') : '-';
+      listEl.innerHTML = pending.map(u => {
+        const initials = (u.name || '?').split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
+        const avatar = u.photo
+          ? `<img src="${u.photo}" class="w-10 h-10 rounded-full object-cover border border-amber-300 shrink-0" />`
+          : `<div class="w-10 h-10 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center shrink-0">${initials}</div>`;
+        return `
+          <div class="p-3.5 rounded-xl border border-amber-200 bg-amber-50/40 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${avatar}
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-slate-800 truncate">${u.name}</p>
+                  <p class="text-[11px] text-slate-500 truncate">${u.matricula ? u.matricula + ' • ' : ''}@${u.username} • 📱 ${u.phone || 'Sem telefone'}</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800 border border-amber-200 shrink-0">Pendente</span>
+            </div>
+            <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-600">
+              <span>🎂 Nasc.: <strong>${fmtBr(u.birthDate || u.birthdate)}</strong></span>
+              <span>⛪ Entrada: <strong>${fmtBr(u.joinedDate)}</strong></span>
+              ${u.bornInChurch ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">🌱 Nascido na Igreja</span>' : ''}
+              <span>💧 Batismo: <strong>${fmtBr(u.baptismDate)}</strong>${u.baptismPlace ? ` (${u.baptismPlace})` : ''}</span>
+              <span>📅 Solicitado: <strong>${fmtBr(u.since)}</strong></span>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" onclick="approvePendingMember('${u.username}', 'member')"
+                class="flex-1 px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
+                ✅ Liberar Membro
+              </button>
+              <button type="button" onclick="approvePendingMember('${u.username}', 'visitor')"
+                class="flex-1 px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-sky-600 hover:bg-sky-700 text-white transition cursor-pointer">
+                👤 Liberar Visitante
+              </button>
+              <button type="button" onclick="adminDeleteMember('${u.username}')"
+                class="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer" title="Recusar cadastro">
+                🗑️ Recusar
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderAdminPanel() {
       if (!isAdmin()) return;
       syncCargoSelects();
       renderAnointingsInputs('adm');
       const cargos = getChurchCargos();
-      const users = Object.values(getUsersMap());
+      const allUsers = Object.values(getUsersMap());
+      renderAdminPendingApprovals(allUsers);
+      const users = allUsers.filter(u => u.status !== 'pending');
       const rsvpMap = getChurchRsvpMap();
       const totalRsvps = Object.values(rsvpMap).reduce((sum, arr) => sum + arr.length, 0);
 
@@ -5238,7 +5613,7 @@
             <div class="flex items-center gap-2.5 min-w-0">
               ${avatar}
               <div class="min-w-0">
-                <p class="text-sm font-bold text-slate-800 truncate">${u.name} ${u.status === 'inactive' ? '<span class="ml-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-rose-100 text-rose-700 border border-rose-200">Inativo</span>' : '<span class="ml-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-emerald-100 text-emerald-700 border border-emerald-200">Ativo</span>'} ${u.role === 'admin' ? '<span class="ml-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-indigo-600 text-white">ADM</span>' : ''} <span class="text-xs font-normal text-slate-400">@${u.username}</span></p>
+                <p class="text-sm font-bold text-slate-800 truncate">${u.name} ${u.status === 'inactive' ? '<span class="ml-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-rose-100 text-rose-700 border border-rose-200">Inativo</span>' : '<span class="ml-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-emerald-100 text-emerald-700 border border-emerald-200">Ativo</span>'} ${u.memberType === 'visitor' ? '<span class="ml-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-sky-100 text-sky-700 border border-sky-200">Visitante</span>' : ''} ${u.role === 'admin' ? '<span class="ml-1 px-1.5 py-0.5 text-[9px] font-bold rounded bg-indigo-600 text-white">ADM</span>' : ''} <span class="text-xs font-normal text-slate-400">@${u.username}</span></p>
                 <p class="text-[11px] text-slate-500 truncate">${u.matricula ? u.matricula + ' • ' : ''}${u.ministry || 'Sem ministério'}${u.phone ? ' • ' + u.phone : ''}</p>
               </div>
             </div>
