@@ -1526,63 +1526,55 @@
         </button>
       </div>
 
-      <!-- Cabeçalho & Ações de Autoatendimento -->
-      <div class="card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-l-4 border-l-[#EA580C]">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-[#EA580C] flex items-center gap-2">
-            <i data-lucide="id-card" class="w-5 h-5"></i> Meus Documentos Oficiais
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1">
-            Visualize, atualize com seus dados atuais e baixe sua <strong>Carteirinha Digital</strong> e seu <strong>Certificado de Membro</strong>.
-          </p>
-          <div id="doc-meta-summary" class="flex flex-wrap gap-2 mt-2.5 text-xs"></div>
-        </div>
-        <div class="flex flex-wrap gap-2 shrink-0">
-          <button type="button" onclick="issueOrUpdateMemberDocuments()"
-            class="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shadow-sm transition cursor-pointer">
-            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Emitir / Atualizar Dados
-          </button>
-        </div>
+      <!-- Cabeçalho Centralizado (Emissão Automática ao Abrir) -->
+      <div class="card p-5 sm:p-6 text-center space-y-2.5 border-t-4 border-t-[#EA580C]">
+        <h2 class="text-lg sm:text-xl font-bold text-[#EA580C] inline-flex items-center justify-center gap-2">
+          <i data-lucide="id-card" class="w-5 h-5"></i> Meus Documentos Oficiais
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto">
+          Seus documentos são emitidos e atualizados <strong>automaticamente</strong> com seus dados atuais ao abrir esta aba.
+        </p>
+        <div id="doc-meta-summary" class="flex flex-wrap justify-center gap-2 pt-1 text-xs"></div>
       </div>
 
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+      <div class="space-y-6">
         <!-- Carteirinha Digital -->
-        <div id="doc-card-section-card" class="card p-5 sm:p-6 xl:col-span-12 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-bold text-slate-800">🪪 Carteirinha Digital de Membro</h3>
-            <div class="flex flex-wrap gap-1.5">
+        <div id="doc-card-section-card" class="card p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <h3 class="text-base font-bold text-slate-800">🪪 Carteirinha Digital de Membro (Frente e Verso)</h3>
+            <div class="flex flex-wrap justify-center gap-2">
               <button type="button" onclick="downloadMemberCard('png')"
-                class="px-3 py-1.5 rounded-lg border border-orange-200 bg-orange-50 hover:bg-orange-100 text-[#EA580C] text-xs font-semibold cursor-pointer">
+                class="px-3.5 py-2 rounded-xl border border-orange-200 bg-orange-50 hover:bg-orange-100 text-[#EA580C] text-xs font-semibold cursor-pointer">
                 🖼️ Baixar Imagem
               </button>
               <button type="button" onclick="downloadMemberCard('pdf')"
-                class="px-3 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold cursor-pointer">
+                class="px-3.5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold cursor-pointer">
                 📄 Baixar PDF
               </button>
             </div>
           </div>
-          <div class="overflow-x-auto pb-2 flex justify-center">
-            <div id="member-card-preview-host" class="shrink-0"></div>
+          <div class="w-full overflow-x-auto pb-2 flex justify-start md:justify-center">
+            <div id="member-card-preview-host" class="mx-auto shrink-0"></div>
           </div>
         </div>
 
         <!-- Certificado de Membro -->
-        <div class="card p-5 sm:p-6 xl:col-span-7 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-bold text-slate-800">📜 Certificado de Membro</h3>
-            <div class="flex flex-wrap gap-1.5">
+        <div id="doc-cert-section-card" class="card p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <h3 class="text-base font-bold text-slate-800">📜 Certificado de Membro / Obreiro</h3>
+            <div class="flex flex-wrap justify-center gap-2">
               <button type="button" onclick="printMemberCertificate()"
-                class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">
+                class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">
                 🖨️ Imprimir
               </button>
               <button type="button" onclick="downloadMemberCertificatePdf()"
-                class="px-3 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold cursor-pointer">
+                class="px-3.5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold cursor-pointer">
                 📄 Baixar Certificado (PDF)
               </button>
             </div>
           </div>
-          <div class="overflow-x-auto pb-2">
-            <div id="member-cert-preview-host" class="min-w-[640px]"></div>
+          <div class="w-full overflow-x-auto pb-2 flex justify-start lg:justify-center">
+            <div id="member-cert-preview-host" class="mx-auto shrink-0"></div>
           </div>
         </div>
       </div>
@@ -3753,7 +3745,7 @@
       const [y, m, d] = iso.split('-').map(Number);
       const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
       const mesNome = meses[(m || 1) - 1] || '';
-      return ` de ${mesNome} de ${y}`;
+      const dia = String(d || 1).padStart(2, '0'); return `${dia} de ${mesNome} de ${y}`;
     }
 
     function buildSanitizedMemberDocData(u) {
@@ -4093,7 +4085,9 @@
       if (!ctx) return;
 
       const { users, target } = ctx;
-      if (ensureMemberDocumentRecord(target, users, false)) {
+      const todayDoc = typeof todayISO === 'function' ? todayISO() : new Date().toISOString().slice(0, 10);
+      const needsAutoEmit = !target.documents || !target.documents.enabled || target.documents.updatedAt !== todayDoc || (target.documents.history && target.documents.history[0] && target.documents.history[0].cargo !== (target.cargo || 'Membro'));
+      if (ensureMemberDocumentRecord(target, users, needsAutoEmit)) {
         saveUsersMap(users);
       }
 
