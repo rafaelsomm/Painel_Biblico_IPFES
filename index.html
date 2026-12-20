@@ -3002,7 +3002,7 @@
     const CLOUD_SHARED_COL = 'painel_biblico_acf';
     const CLOUD_USERS_DATA_COL = 'painel_biblico_acf_user_data';
     const CLOUD_FEED_COL = 'painel_biblico_acf_feed';
-    const FEED_PAGE_SIZE = 25;
+    const FEED_PAGE_SIZE = 10;
     const ADMIN_USERS_LIMIT = 100;
     const ADMIN_SYNC_TTL_MS = 5 * 60 * 1000;
     let cloudFeedCache = null;
@@ -3192,10 +3192,33 @@
       }
     }
 
+    let lastForceCloudPullAt = 0;
+
+    async function pullSharedUsersOnly(forceServer = true) {
+      if (!cloudDb) return;
+      try {
+        const doc = await cloudGetDocCacheFirst(cloudDb.collection(CLOUD_SHARED_COL).doc('users'), forceServer);
+        if (doc && doc.exists) {
+          const d = doc.data();
+          if (d && d.data) applyCloudSharedDoc('users', d.data);
+        }
+      } catch (e) {
+        console.warn('Erro ao buscar lista de usuários:', e);
+      }
+    }
+
     async function pullCloudDataNow(silent = false, forceServer = false) {
       if (!cloudDb) {
         if (!silent) showToast('Firebase não está conectado.');
         return;
+      }
+      if (forceServer && !isAdmin()) {
+        const nowTs = Date.now();
+        if (nowTs - lastForceCloudPullAt < 60000) {
+          if (!silent) showToast('Aguarde alguns segundos antes de atualizar novamente.');
+          return;
+        }
+        lastForceCloudPullAt = nowTs;
       }
       try {
         const activeUsername = (currentUser && currentUser.username) || localStorage.getItem(SESSION_KEY);
@@ -3636,7 +3659,7 @@
 
       // Garante leitura atualizada da nuvem antes de gerar login e matrícula únicos
       try {
-        if (typeof pullCloudDataNow === 'function') await pullCloudDataNow(true, true);
+        if (typeof pullSharedUsersOnly === 'function') await pullSharedUsersOnly(true);
       } catch (err) {}
 
       const users = getUsersMap();
@@ -3759,7 +3782,12 @@
     function saveState() {
       if (!currentUser) return;
       localStorage.setItem(getUserStorageKey(currentUser.username), JSON.stringify(state));
-      cloudWriteUserData(currentUser.username, state);
+      if (window.__cloudUserWriteTimer) clearTimeout(window.__cloudUserWriteTimer);
+      const _u = currentUser.username;
+      const _snapshot = JSON.parse(JSON.stringify(state));
+      window.__cloudUserWriteTimer = setTimeout(() => {
+        cloudWriteUserData(_u, _snapshot);
+      }, 1500);
       refreshAllUI();
     }
 
@@ -5819,11 +5847,11 @@
     }
 
     async function refreshPendingFromCloud() {
-      if (typeof pullCloudDataNow === 'function') {
-        await pullCloudDataNow(false, true);
+      if (typeof pullSharedUsersOnly === 'function') {
+        await pullSharedUsersOnly(true);
       }
       renderAdminPanel();
-      showToast('Lista de cadastros pendentes atualizada!');
+      showToast('Lista de cadastros pendentes atualizada (1 leitura)!');
     }
 
     function approvePendingMember(username, memberType) {
