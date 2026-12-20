@@ -1967,6 +1967,87 @@
           </div>
         </div>
       </div>
+    
+      <!-- Monitoramento Firebase Cloud Firestore (Plano Spark) -->
+      <div id="adm-firebase-monitor-card" class="card p-5 sm:p-6 space-y-4 border-l-4 border-l-amber-500">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-amber-800 flex items-center gap-2">
+              <i data-lucide="database" class="w-4 h-4"></i>
+              Monitoramento Google Firebase (Firestore • Plano Spark)
+            </h2>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Projeto: <strong class="text-slate-800">painel-biblico-mark001-c54fb</strong> • Acompanhamento de leituras, gravações, economia do cache e espaço estimado.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="admForceSyncFirebase()"
+              class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-orange-200 bg-orange-50 hover:bg-orange-100 text-[#EA580C] inline-flex items-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sincronizar Nuvem
+            </button>
+            <button type="button" onclick="resetFirebaseMetricsToday()"
+              class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 inline-flex items-center gap-1.5 transition cursor-pointer">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Zerar Contadores
+            </button>
+            <a href="https://console.firebase.google.com/project/painel-biblico-mark001-c54fb/firestore/databases/-default-/usage" target="_blank" rel="noopener noreferrer"
+              class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white inline-flex items-center gap-1.5 shadow-xs transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Console Oficial Firebase
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
+              <span>Leituras Servidor (Hoje)</span>
+              <span id="fb-mon-reads-pct" class="text-[11px] font-bold text-[#EA580C]">0%</span>
+            </div>
+            <div id="fb-mon-reads" class="text-xl font-bold text-slate-800">0 <span class="text-xs font-normal text-slate-500">/ 50.000</span></div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div id="fb-mon-reads-bar" class="h-full bg-[#EA580C] transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold text-emerald-800">
+              <span>Economia via Cache</span>
+              <span id="fb-mon-cache-pct" class="text-[11px] font-bold text-emerald-700">0%</span>
+            </div>
+            <div id="fb-mon-cache" class="text-xl font-bold text-emerald-700">0 <span class="text-xs font-normal text-emerald-700">leituras locais</span></div>
+            <div class="w-full h-2 rounded-full bg-emerald-200 overflow-hidden">
+              <div id="fb-mon-cache-bar" class="h-full bg-emerald-600 transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
+              <span>Gravações Servidor (Hoje)</span>
+              <span id="fb-mon-writes-pct" class="text-[11px] font-bold text-indigo-700">0%</span>
+            </div>
+            <div id="fb-mon-writes" class="text-xl font-bold text-slate-800">0 <span class="text-xs font-normal text-slate-500">/ 20.000</span></div>
+            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div id="fb-mon-writes-bar" class="h-full bg-indigo-600 transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-semibold text-amber-800">
+              <span>Espaço Estimado (1 GiB)</span>
+              <span id="fb-mon-storage-pct" class="text-[11px] font-bold text-amber-800">0%</span>
+            </div>
+            <div id="fb-mon-storage" class="text-xl font-bold text-amber-900">0 KB <span class="text-xs font-normal text-amber-800">/ 1 GB</span></div>
+            <div class="w-full h-2 rounded-full bg-amber-200 overflow-hidden">
+              <div id="fb-mon-storage-bar" class="h-full bg-amber-600 transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="fb-mon-collections" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+
+        <p class="text-[11px] text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+          ℹ️ Os contadores acima medem em tempo real as operações deste dispositivo hoje e o volume dos dados sincronizados. Para visualizar o total consolidado de todos os membros na Google Cloud, clique em <strong>Console Oficial Firebase</strong>.
+        </p>
+      </div>
     </section>
 
   </main>
@@ -2946,6 +3027,24 @@
       if (settingsTxt) settingsTxt.textContent = online ? 'Conectado (Sincronizado)' : label;
     }
 
+    const FB_METRICS_KEY = 'ipfes_firebase_metrics_v1';
+    function getFirebaseMetricsToday() {
+      const today = typeof todayISO === 'function' ? todayISO() : new Date().toISOString().slice(0, 10);
+      try {
+        const raw = JSON.parse(localStorage.getItem(FB_METRICS_KEY) || '{}');
+        if (raw.date === today) return raw;
+      } catch {}
+      return { date: today, serverReads: 0, cacheHits: 0, serverWrites: 0, lastSyncAt: null };
+    }
+    function trackFirebaseUsage(type, count = 1) {
+      const m = getFirebaseMetricsToday();
+      if (type === 'read') m.serverReads += count;
+      if (type === 'cache') m.cacheHits += count;
+      if (type === 'write') m.serverWrites += count;
+      m.lastSyncAt = Date.now();
+      try { localStorage.setItem(FB_METRICS_KEY, JSON.stringify(m)); } catch {}
+    }
+
     async function cloudWriteShared(docId, data) {
       if (!cloudDb) return;
       try {
@@ -2953,6 +3052,7 @@
           data: JSON.stringify(data),
           updatedAt: Date.now()
         });
+        trackFirebaseUsage('write', 1);
       } catch (e) {
         console.warn('Erro ao salvar na nuvem (' + docId + '):', e);
       }
@@ -2965,6 +3065,7 @@
           data: JSON.stringify(userState),
           updatedAt: Date.now()
         });
+        trackFirebaseUsage('write', 1);
       } catch (e) {
         console.warn('Erro ao salvar dados do usuário na nuvem:', e);
       }
@@ -2994,20 +3095,30 @@
       if (!forceServer) {
         try {
           const cached = await docRef.get({ source: 'cache' });
-          if (cached && cached.exists) return cached;
+          if (cached && cached.exists) {
+            trackFirebaseUsage('cache', 1);
+            return cached;
+          }
         } catch {}
       }
-      return await docRef.get({ source: 'server' });
+      const res = await docRef.get({ source: 'server' });
+      trackFirebaseUsage('read', 1);
+      return res;
     }
 
     async function cloudGetQueryCacheFirst(queryRef, forceServer = false) {
       if (!forceServer) {
         try {
           const cached = await queryRef.get({ source: 'cache' });
-          if (cached && !cached.empty) return cached;
+          if (cached && !cached.empty) {
+            trackFirebaseUsage('cache', cached.size || 1);
+            return cached;
+          }
         } catch {}
       }
-      return await queryRef.get({ source: 'server' });
+      const snap = await queryRef.get({ source: 'server' });
+      trackFirebaseUsage('read', Math.max(1, snap ? snap.size : 1));
+      return snap;
     }
 
     async function pullUserDataSingle(username, forceServer = false) {
@@ -5808,6 +5919,106 @@
       }).join('');
     }
 
+    function formatBytes(bytes) {
+      if (bytes < 1024) return `${bytes} B`;
+      const kb = bytes / 1024;
+      if (kb < 1024) return `${kb.toFixed(1)} KB`;
+      return `${(kb / 1024).toFixed(2)} MB`;
+    }
+
+    async function admForceSyncFirebase() {
+      if (!isAdmin()) return;
+      if (typeof pullCloudDataNow === 'function') {
+        await pullCloudDataNow(false, true);
+      }
+      renderAdminPanel();
+      showToast('Sincronização com o Firebase concluída!');
+    }
+
+    function resetFirebaseMetricsToday() {
+      const today = typeof todayISO === 'function' ? todayISO() : new Date().toISOString().slice(0, 10);
+      localStorage.setItem(FB_METRICS_KEY, JSON.stringify({ date: today, serverReads: 0, cacheHits: 0, serverWrites: 0, lastSyncAt: Date.now() }));
+      renderAdminFirebaseMonitor();
+      showToast('Contadores locais de hoje zerados.');
+    }
+
+    function renderAdminFirebaseMonitor() {
+      const readsEl = document.getElementById('fb-mon-reads');
+      if (!readsEl) return;
+      const m = getFirebaseMetricsToday();
+
+      const readLimit = 50000;
+      const writeLimit = 20000;
+      const storageLimitBytes = 1024 * 1024 * 1024; // 1 GiB
+
+      const readPct = Math.min(100, (m.serverReads / readLimit) * 100);
+      const writePct = Math.min(100, (m.serverWrites / writeLimit) * 100);
+      const totalLookups = m.serverReads + m.cacheHits;
+      const cachePct = totalLookups > 0 ? Math.round((m.cacheHits / totalLookups) * 100) : 0;
+
+      const sharedKeys = [
+        { label: 'Usuários & Perfis', key: USERS_KEY },
+        { label: 'Cargos da Igreja', key: CHURCH_CARGOS_KEY },
+        { label: 'Eventos da Agenda', key: CHURCH_EVENTS_KEY },
+        { label: 'Eventos Recorrentes', key: CHURCH_RECURRING_KEY },
+        { label: 'Confirmações (RSVP)', key: CHURCH_RSVP_KEY },
+        { label: 'Mural & Comentários', key: CHURCH_FEED_KEY }
+      ];
+      let sharedBytes = 0;
+      sharedKeys.forEach(item => {
+        sharedBytes += new Blob([localStorage.getItem(item.key) || '']).size;
+      });
+
+      const allUsernames = Object.keys(getUsersMap());
+      let userDataBytes = 0;
+      let userDocsCount = 0;
+      allUsernames.forEach(uname => {
+        const raw = localStorage.getItem(getUserStorageKey(uname));
+        if (raw) {
+          userDataBytes += new Blob([raw]).size;
+          userDocsCount++;
+        }
+      });
+
+      const totalBytes = sharedBytes + userDataBytes;
+      const storagePct = Math.min(100, (totalBytes / storageLimitBytes) * 100);
+
+      readsEl.innerHTML = `${m.serverReads.toLocaleString('pt-BR')} <span class="text-xs font-normal text-slate-500">/ 50.000</span>`;
+      document.getElementById('fb-mon-reads-pct').textContent = `${readPct.toFixed(1)}%`;
+      document.getElementById('fb-mon-reads-bar').style.width = `${Math.max(readPct, m.serverReads > 0 ? 2 : 0)}%`;
+
+      document.getElementById('fb-mon-cache').innerHTML = `${m.cacheHits.toLocaleString('pt-BR')} <span class="text-xs font-normal text-emerald-700">leituras locais</span>`;
+      document.getElementById('fb-mon-cache-pct').textContent = `${cachePct}%`;
+      document.getElementById('fb-mon-cache-bar').style.width = `${cachePct}%`;
+
+      document.getElementById('fb-mon-writes').innerHTML = `${m.serverWrites.toLocaleString('pt-BR')} <span class="text-xs font-normal text-slate-500">/ 20.000</span>`;
+      document.getElementById('fb-mon-writes-pct').textContent = `${writePct.toFixed(1)}%`;
+      document.getElementById('fb-mon-writes-bar').style.width = `${Math.max(writePct, m.serverWrites > 0 ? 2 : 0)}%`;
+
+      document.getElementById('fb-mon-storage').innerHTML = `${formatBytes(totalBytes)} <span class="text-xs font-normal text-amber-800">/ 1 GB</span>`;
+      document.getElementById('fb-mon-storage-pct').textContent = `${storagePct.toFixed(3)}%`;
+      document.getElementById('fb-mon-storage-bar').style.width = `${Math.max(storagePct, totalBytes > 0 ? 1 : 0)}%`;
+
+      const statusText = document.getElementById('cloud-sync-text')?.textContent || 'Desconectado';
+      const lastSync = m.lastSyncAt ? new Date(m.lastSyncAt).toLocaleTimeString('pt-BR') : '—';
+      document.getElementById('fb-mon-collections').innerHTML = `
+        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-slate-800">Coleção Compartilhada (<code>${CLOUD_SHARED_COL}</code>)</p>
+            <p class="text-[11px] text-slate-600">6 documentos (Membros, Cargos, Agenda, Mural) • Última ação: ${lastSync}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-orange-50 text-[#EA580C] font-bold shrink-0">${formatBytes(sharedBytes)}</span>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-slate-800">Dados Individuais (<code>${CLOUD_USERS_DATA_COL}</code>)</p>
+            <p class="text-[11px] text-slate-600">${userDocsCount} perfis em cache / ${allUsernames.length} cadastrados • Status: ${escapeHtml(statusText)}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold shrink-0">${formatBytes(userDataBytes)}</span>
+        </div>
+      `;
+    }
+
     function renderAdminPanel() {
       if (!isAdmin()) return;
       syncCargoSelects();
@@ -5943,6 +6154,7 @@
       renderAdminEngagementAnalytics(enriched);
       renderAdminAgeGroups(enriched);
       renderAdminRetentionDashboard(enriched);
+      renderAdminFirebaseMonitor();
       lucide.createIcons();
     }
 
