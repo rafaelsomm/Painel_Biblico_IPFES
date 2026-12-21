@@ -546,6 +546,11 @@
         <span>Membros &amp; Cargos</span>
         <span id="badge-members-dir" class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-orange-100 text-[#EA580C]">0</span>
       </button>
+      <button id="nav-tab-adm-docs" data-tab="adm-docs" onclick="switchTab('adm-docs')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-indigo-700 hover:text-indigo-900 whitespace-nowrap transition cursor-pointer">
+        <i data-lucide="folder-check" class="w-3.5 h-3.5"></i>
+        <span>Gestão Docs</span>
+        <span id="badge-adm-docs" class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-indigo-100 text-indigo-700">0</span>
+      </button>
       <button id="nav-tab-admin" data-tab="admin" onclick="switchTab('admin')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-indigo-700 hover:text-indigo-900 whitespace-nowrap transition cursor-pointer">
         <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
         <span>Painel ADM</span>
@@ -1683,6 +1688,65 @@
 
       <!-- Members Cards Grid -->
       <div id="members-directory-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 5.9: GESTÃO DE DOCUMENTOS (SOMENTE ADM) ==================== -->
+    <section id="tab-adm-docs" class="tab-panel hidden space-y-6">
+      <div class="card p-5 sm:p-6 border-l-4 border-l-indigo-600 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-indigo-700 flex items-center gap-2">
+            <i data-lucide="folder-check" class="w-5 h-5"></i> Gestão de Certificados e Carteirinhas (ADM)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Visualize, reemita, imprima e baixe os documentos oficiais de todos os membros da igreja.
+          </p>
+        </div>
+        <button type="button" onclick="admSyncAllDocuments()"
+          class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 shadow-sm transition cursor-pointer shrink-0">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i> Sincronizar / Habilitar Todos
+        </button>
+      </div>
+
+      <!-- KPIs de Documentos -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="card p-4 border-l-4 border-l-[#EA580C]">
+          <span class="text-xs font-semibold text-slate-600">Membros Adultos</span>
+          <div id="adm-docs-kpi-adult" class="text-2xl font-bold text-[#EA580C] mt-1">0</div>
+        </div>
+        <div class="card p-4 border-l-4 border-l-sky-500">
+          <span class="text-xs font-semibold text-slate-600">Membros Infantis</span>
+          <div id="adm-docs-kpi-child" class="text-2xl font-bold text-sky-700 mt-1">0</div>
+        </div>
+        <div class="card p-4 border-l-4 border-l-emerald-500">
+          <span class="text-xs font-semibold text-slate-600">Com Apresentação</span>
+          <div id="adm-docs-kpi-pres" class="text-2xl font-bold text-emerald-700 mt-1">0</div>
+        </div>
+        <div class="card p-4 border-l-4 border-l-slate-400">
+          <span class="text-xs font-semibold text-slate-600">Visitantes / Pendentes</span>
+          <div id="adm-docs-kpi-blocked" class="text-2xl font-bold text-slate-700 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="adm-docs-search" type="text" oninput="renderAdminDocumentsManager()" placeholder="Buscar por nome, matrícula, cargo ou código..."
+              class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-xl bg-white" />
+          </div>
+          <select id="adm-docs-filter" onchange="renderAdminDocumentsManager()" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white font-medium text-slate-700">
+            <option value="all">Todos os Cadastros</option>
+            <option value="eligible">Apenas Elegíveis (Membros)</option>
+            <option value="adult">Membro Adulto</option>
+            <option value="child">Membro Infantil</option>
+            <option value="presentation">Com Certificado de Apresentação</option>
+            <option value="blocked">Visitantes / Pendentes (Restritos)</option>
+          </select>
+        </div>
+
+        <div id="adm-docs-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+      </div>
     </section>
 
     <!-- ==================== TAB 6: PAINEL ADM (MEMBROS, ATIVIDADES & PERSONOGRAMA) ==================== -->
@@ -3740,6 +3804,8 @@
         });
         lastAdminUserSyncAt = Date.now();
         if (!document.getElementById('tab-admin').classList.contains('hidden')) renderAdminPanel();
+        if (!document.getElementById('tab-adm-docs').classList.contains('hidden')) renderAdminDocumentsManager();
+        const bAdmDocs = document.getElementById('badge-adm-docs'); if (bAdmDocs) bAdmDocs.textContent = Object.values(getUsersMap()).filter(isEligibleForDocuments).length;
         if (!document.getElementById('tab-members').classList.contains('hidden')) renderMembersDirectory();
       } catch (e) {
         console.warn('Erro ao sincronizar estatísticas dos membros (ADM):', e);
@@ -4380,6 +4446,136 @@
       renderMyDocumentsTab();
     }
 
+    function admSyncAllDocuments() {
+      if (!isAdmin()) return;
+      const users = getUsersMap();
+      let updated = 0;
+      Object.values(users).forEach(u => {
+        if (isEligibleForDocuments(u)) {
+          if (ensureMemberDocumentRecord(u, users, false)) updated++;
+        }
+      });
+      if (updated > 0) saveUsersMap(users);
+      renderAdminDocumentsManager();
+      showToast(updated > 0 ? `${updated} cadastro(s) de documentos habilitado(s)!` : 'Todos os membros elegíveis já estão sincronizados.');
+    }
+
+    function admReissueMemberDoc(username) {
+      if (!isAdmin()) return;
+      const users = getUsersMap();
+      const u = users[username];
+      if (!u || !isEligibleForDocuments(u)) {
+        showToast('Este usuário não é elegível para documentos.');
+        return;
+      }
+      ensureMemberDocumentRecord(u, users, true);
+      saveUsersMap(users);
+      renderAdminDocumentsManager();
+      showToast(`Documentos de ${u.name} reemitidos com sucesso!`);
+    }
+
+    function renderAdminDocumentsManager() {
+      if (!isAdmin()) return;
+      const users = Object.values(getUsersMap());
+      const eligible = users.filter(u => isEligibleForDocuments(u));
+      const adults = eligible.filter(u => !isChildMember(u));
+      const children = eligible.filter(u => isChildMember(u));
+      const withPres = eligible.filter(u => !!u.presentedInChurch);
+      const blocked = users.filter(u => !isEligibleForDocuments(u));
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('badge-adm-docs', eligible.length);
+      setTxt('adm-docs-kpi-adult', adults.length);
+      setTxt('adm-docs-kpi-child', children.length);
+      setTxt('adm-docs-kpi-pres', withPres.length);
+      setTxt('adm-docs-kpi-blocked', blocked.length);
+
+      const q = (document.getElementById('adm-docs-search')?.value || '').trim().toLowerCase();
+      const filter = document.getElementById('adm-docs-filter')?.value || 'all';
+
+      const filtered = users.filter(u => {
+        const isElig = isEligibleForDocuments(u);
+        const isCh = isElig && isChildMember(u);
+        if (filter === 'eligible' && !isElig) return false;
+        if (filter === 'adult' && (!isElig || isCh)) return false;
+        if (filter === 'child' && (!isElig || !isCh)) return false;
+        if (filter === 'presentation' && (!isElig || !u.presentedInChurch)) return false;
+        if (filter === 'blocked' && isElig) return false;
+
+        if (q) {
+          const hay = `${u.name || ''} ${u.username || ''} ${u.matricula || ''} ${u.cargo || ''} ${u.documents?.validationCode || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById('adm-docs-list');
+      if (!listEl) return;
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="col-span-full p-6 text-center text-xs text-slate-600 italic bg-slate-50 rounded-xl border border-dashed border-slate-200">Nenhum membro encontrado para este filtro.</div>';
+        return;
+      }
+
+      const fmtBr = d => (d && typeof d === 'string' && d.includes('-')) ? d.split('-').reverse().join('/') : '—';
+      listEl.innerHTML = filtered.map(u => {
+        const isElig = isEligibleForDocuments(u);
+        const isCh = isElig && isChildMember(u);
+        const initials = String(u.name || '?').trim().split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase();
+        const avatar = (u.photo && String(u.photo).startsWith('data:image/'))
+          ? `<img src="${u.photo}" class="w-11 h-11 rounded-full object-cover border border-slate-200 shrink-0" />`
+          : `<div class="w-11 h-11 rounded-full bg-[#EA580C] text-white text-xs font-bold flex items-center justify-center shrink-0">${escapeHtml(initials)}</div>`;
+
+        const typeBadge = !isElig
+          ? `<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-200 text-slate-700">${u.status === 'pending' ? 'Pendente' : (u.status === 'inactive' ? 'Inativo' : 'Visitante (Restrito)')}</span>`
+          : (isCh
+            ? '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-sky-100 text-sky-800 border border-sky-200">Infantil</span>'
+            : '<span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-orange-100 text-[#EA580C] border border-orange-200">Adulto</span>');
+
+        const docsTags = isElig ? `
+          <div class="flex flex-wrap gap-1 text-[10px]">
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">${isCh ? '🪪 Cartão Infantil' : '🪪 Cartão Membro'}</span>
+            ${!isCh ? '<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200">📜 Cert. Obreiro</span>' : ''}
+            ${u.presentedInChurch ? '<span class="px-2 py-0.5 rounded bg-sky-50 text-sky-800 font-semibold border border-sky-200">👶 Apresentação</span>' : ''}
+          </div>
+        ` : '<p class="text-[11px] text-slate-600 italic">Sem acesso a documentos oficiais.</p>';
+
+        const actionsHtml = isElig ? `
+          <div class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
+            <button type="button" onclick="openAdminMemberDocuments('${escapeHtml(u.username)}')"
+              class="flex-1 px-2.5 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-[11px] font-bold cursor-pointer">
+              👁️ Ver / Baixar / Imprimir
+            </button>
+            <button type="button" onclick="admReissueMemberDoc('${escapeHtml(u.username)}')"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-[11px] font-semibold cursor-pointer" title="Atualizar emissão com dados atuais">
+              🔄 Reemitir
+            </button>
+          </div>
+        ` : '';
+
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-2.5 shadow-2xs">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${avatar}
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(u.name || u.username)}</p>
+                  <p class="text-[11px] text-slate-600 truncate">${escapeHtml(u.matricula || 'Sem mat.')} • ${escapeHtml(u.cargo || 'Membro')}</p>
+                </div>
+              </div>
+              ${typeBadge}
+            </div>
+            ${docsTags}
+            <div class="flex flex-wrap justify-between gap-1 text-[10px] text-slate-600">
+              <span>Cód.: <code>${escapeHtml(u.documents?.validationCode || '—')}</code></span>
+              <span>Emissão: <strong>${fmtBr(u.documents?.updatedAt || u.documents?.issuedAt)}</strong></span>
+            </div>
+            ${actionsHtml}
+          </div>
+        `;
+      }).join('');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
     function renderMyDocumentsTab() {
       const targetUname = (isAdmin() && activeDocumentTargetUsername) ? activeDocumentTargetUsername : (currentUser ? currentUser.username : null);
       const ctx = assertDocumentAccess(targetUname);
@@ -4710,12 +4906,13 @@
       el.classList.remove('hidden');
     }
 
-    function showAuthSuccess(msg) {
+    function showAuthSuccess(msg, isHtml = false) {
       const err = document.getElementById('auth-error');
       if (err) err.classList.add('hidden');
       const el = document.getElementById('auth-success');
       if (el) {
-        el.textContent = msg;
+        if (isHtml) el.innerHTML = msg;
+        else el.textContent = msg;
         el.classList.remove('hidden');
       }
     }
@@ -4893,7 +5090,18 @@
         if (typeof lucide !== 'undefined') lucide.createIcons();
       }
       switchAuthMode('login');
-      showAuthSuccess(`Cadastro enviado para "${name}"! Seu login é "${username}" e sua matrícula é "${matricula}". Aguarde a liberação de um administrador (como Membro ou Visitante).`);
+      const loginInput = document.getElementById('login-username');
+      if (loginInput) loginInput.value = username;
+      showAuthSuccess(`
+        <div class="space-y-1.5">
+          <div class="font-bold text-emerald-900">✅ Solicitação de acesso enviada para ${escapeHtml(name)}!</div>
+          <div class="p-2 rounded-lg bg-white border border-emerald-200 text-slate-800">
+            <div>👤 Seu nome de usuário (login): <strong class="text-[#EA580C] select-all">${escapeHtml(username)}</strong></div>
+            <div>🪪 Matrícula gerada: <strong>${escapeHtml(matricula)}</strong></div>
+          </div>
+          <div class="text-amber-800 font-semibold">⏳ Status: Em análise (aguardando liberação de um administrador para acessar o portal).</div>
+        </div>
+      `, true);
     }
 
     function startUserSession(user) {
@@ -4911,6 +5119,7 @@
       document.getElementById('admin-church-event-toggle').classList.toggle('hidden', !isAdmin());
       document.getElementById('nav-tab-members').classList.toggle('hidden', !isAdmin());
       document.getElementById('nav-tab-admin').classList.toggle('hidden', !isAdmin());
+      const admDocsBtn = document.getElementById('nav-tab-adm-docs'); if (admDocsBtn) admDocsBtn.classList.toggle('hidden', !isAdmin());
       refreshAllUI();
       maybeShowWelcomeTour();
       autoDownloadOfflineBibleOnLogin();
@@ -5225,6 +5434,7 @@
       document.getElementById('counselor-settings-btn').classList.add('hidden');
       document.getElementById('nav-tab-members').classList.add('hidden');
       document.getElementById('nav-tab-admin').classList.add('hidden');
+      const admDocsBtn = document.getElementById('nav-tab-adm-docs'); if (admDocsBtn) admDocsBtn.classList.add('hidden');
       switchTab('overview');
       document.getElementById('auth-overlay').classList.remove('hidden');
       switchAuthMode('login');
@@ -5293,7 +5503,7 @@
     updateClock();
 
     function switchTab(tabId) {
-      if ((tabId === 'admin' || tabId === 'members') && !isAdmin()) {
+      if ((tabId === 'admin' || tabId === 'members' || tabId === 'adm-docs') && !isAdmin()) {
         showToast('Acesso restrito ao administrador.');
         return;
       }
@@ -5310,6 +5520,7 @@
         syncAllUsersDataForAdmin(false);
       }
       if (tabId === 'documents') renderMyDocumentsTab();
+      if (tabId === 'adm-docs' && isAdmin()) renderAdminDocumentsManager();
       if (tabId === 'admin' && isAdmin()) {
         renderAdminPanel();
         syncAllUsersDataForAdmin(false);
