@@ -2647,6 +2647,7 @@
               <label class="block text-xs font-semibold text-slate-700 mb-1">Status na Igreja</label>
               <select id="edit-mem-status" onchange="toggleInactiveSinceField('edit')" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white font-semibold text-slate-700">
                 <option value="active">🟢 Ativo</option>
+                <option value="pending">⏳ Pendente (Em análise)</option>
                 <option value="inactive">🔴 Inativo</option>
               </select>
             </div>
@@ -3835,7 +3836,7 @@
         });
         trackFirebaseUsage('write', 1);
       } catch (e) {
-        console.warn('Erro ao salvar na nuvem (' + docId + '):', e);
+        console.warn('Erro ao salvar na nuvem (' + docId + '):', e); if (docId === 'users' && typeof showToast === 'function') showToast('Aviso: erro ao sincronizar cadastro com a nuvem.');
       }
     }
 
@@ -3882,9 +3883,18 @@
           }
         } catch {}
       }
-      const res = await docRef.get({ source: 'server' });
-      trackFirebaseUsage('read', 1);
-      return res;
+      try {
+        const res = await docRef.get({ source: 'server' });
+        trackFirebaseUsage('read', 1);
+        return res;
+      } catch (err) {
+        const fallback = await docRef.get({ source: 'cache' });
+        if (fallback && fallback.exists) {
+          trackFirebaseUsage('cache', 1);
+          return fallback;
+        }
+        throw err;
+      }
     }
 
     async function cloudGetQueryCacheFirst(queryRef, forceServer = false) {
@@ -3897,9 +3907,18 @@
           }
         } catch {}
       }
-      const snap = await queryRef.get({ source: 'server' });
-      trackFirebaseUsage('read', Math.max(1, snap ? snap.size : 1));
-      return snap;
+      try {
+        const snap = await queryRef.get({ source: 'server' });
+        trackFirebaseUsage('read', Math.max(1, snap ? snap.size : 1));
+        return snap;
+      } catch (err) {
+        const fallback = await queryRef.get({ source: 'cache' });
+        if (fallback && !fallback.empty) {
+          trackFirebaseUsage('cache', fallback.size || 1);
+          return fallback;
+        }
+        throw err;
+      }
     }
 
     async function pullUserDataSingle(username, forceServer = false) {
@@ -4099,7 +4118,15 @@
         } catch (err) {
           console.warn('Persistência offline não habilitada:', err.code || err.message);
         }
+        const lastAutoSync = parseInt(localStorage.getItem('ipfes_last_auto_sync_ts') || '0', 10);
+        const shouldForceSync = navigator.onLine !== false && (Date.now() - lastAutoSync > 120000);
         await pullCloudDataNow(true, false);
+        if (shouldForceSync) {
+          await pullSharedUsersOnly(true);
+          const savedU = localStorage.getItem(SESSION_KEY);
+          if (savedU) await pullUserDataSingle(savedU, true);
+          localStorage.setItem('ipfes_last_auto_sync_ts', String(Date.now()));
+        }
       } catch (e) {
         console.warn('Falha ao inicializar Firebase:', e);
         setCloudStatusUI(false, 'Modo local');
@@ -5075,6 +5102,9 @@
       const username = document.getElementById('login-username').value.trim().toLowerCase().replace(/\s+/g, '');
       const pass = document.getElementById('login-password').value;
 
+      if (navigator.onLine !== false && typeof pullSharedUsersOnly === 'function') {
+        try { await pullSharedUsersOnly(true); } catch {}
+      }
       const users = getUsersMap();
       const user = users[username];
       if (!user) return showAuthError('Usuário não encontrado. Verifique os dados informados.');
@@ -5281,10 +5311,26 @@
       if (_sessUsers[user.username] && ensureMemberDocumentRecord(_sessUsers[user.username], _sessUsers, false)) saveUsersMap(_sessUsers);
       syncDocumentsNavVisibility();
       checkMandatoryProfileCompletion();
-      pullUserDataSingle(user.username, false).then(() => {
+      const syncFromServer = navigator.onLine !== false;
+      Promise.all([
+        syncFromServer ? pullSharedUsersOnly(true) : Promise.resolve(),
+        pullUserDataSingle(user.username, syncFromServer)
+      ]).then(() => {
         if (currentUser && currentUser.username === user.username) {
+          const latestUser = getUsersMap()[user.username];
+          if (latestUser) {
+            currentUser.name = latestUser.name;
+            currentUser.role = latestUser.role || 'user';
+            const hdrName = document.getElementById('header-user-name');
+            if (hdrName) hdrName.textContent = latestUser.name;
+          }
           state = loadState();
+          syncDocumentsNavVisibility();
           refreshAllUI();
+          updateIncompleteProfileReminderBanner();
+          if (!document.getElementById('tab-documents').classList.contains('hidden')) {
+            renderMyDocumentsTab();
+          }
         }
       });
     }
@@ -7903,6 +7949,10 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
               <span>📅 Solicitado: <strong>${fmtBr(u.since)}</strong></span>
             </div>
             <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" onclick="openEditMemberModal('${escapeHtml(u.username)}')"
+                class="w-full sm:w-auto px-3 py-1.5 text-[11px] font-bold rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition cursor-pointer" title="Analisar e alterar dados antes de liberar">
+                🔍 Analisar / Editar
+              </button>
               <button type="button" onclick="approvePendingMember('${u.username}', 'member')"
                 class="flex-1 px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
                 ✅ Liberar Membro
@@ -8713,7 +8763,7 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       document.getElementById('edit-mem-role').disabled = u.username === 'adm';
       const statusSel = document.getElementById('edit-mem-status');
       if (statusSel) {
-        statusSel.value = u.status === 'inactive' ? 'inactive' : 'active';
+        statusSel.value = u.status === 'inactive' ? 'inactive' : (u.status === 'pending' ? 'pending' : 'active');
         statusSel.disabled = u.username === 'adm';
       }
       const inactDate = document.getElementById('edit-mem-inactive-since');
@@ -8833,7 +8883,7 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       u.inactiveSince = u.status === 'inactive' ? (document.getElementById('edit-mem-inactive-since')?.value || todayISO()) : '';
       u.inactiveReason = u.status === 'inactive' ? (document.getElementById('edit-mem-inactive-reason')?.value.trim() || '') : '';
       u.photo = editMemberPhotoDataUrl;
-      if (String(u.cargo || '').toLowerCase() === 'visitante') { u.memberType = 'visitor'; if (u.documents) u.documents.enabled = false; } else { if (u.memberType === 'visitor') u.memberType = 'member'; ensureMemberDocumentRecord(u, users, false); }
+      if (u.status !== 'active' || String(u.cargo || '').toLowerCase() === 'visitante') { if (String(u.cargo || '').toLowerCase() === 'visitante') u.memberType = 'visitor'; if (u.documents) u.documents.enabled = false; } else { if (u.memberType === 'visitor' || u.memberType === 'pending') u.memberType = 'member'; ensureMemberDocumentRecord(u, users, false); }
 
       if (newPass && newPass.length >= 4) {
         u.passHash = await hashPassword(newUsername, newPass);
