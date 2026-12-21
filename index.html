@@ -347,73 +347,50 @@
       font-weight: 700 !important;
     }
 
-    /* ==================== ENGINEERING CONSOLE (#tab-arch) ==================== */
-    #tab-arch {
-      --arch-bg: #080e0c;
-      --arch-surface: #0e1613;
-      --arch-raised: #121c18;
-      --arch-line: #202f29;
-      --arch-line-strong: #30443a;
-      --arch-text: #e7efeb;
-      --arch-muted: #91a29a;
-      --arch-accent: #61e6b2;
-      --arch-cyan: #5dc9e8;
-      --arch-danger: #ff777e;
-      --arch-mono: "Cascadia Code", Consolas, monospace;
-      background:
-        radial-gradient(ellipse at 68% 0%, #16362838 0, transparent 42%),
-        radial-gradient(ellipse at 8% 72%, #104b5635 0, transparent 42%),
-        var(--arch-bg);
-      color: var(--arch-text);
-      border: 1px solid var(--arch-line-strong);
-      border-radius: 1.25rem;
-      padding: clamp(14px, 2.5vw, 28px);
-      font-family: Inter, "Segoe UI", sans-serif;
-      box-shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.55);
-    }
-    #tab-arch h2, #tab-arch h3, #tab-arch h4 {
-      font-family: Inter, "Segoe UI", sans-serif !important;
-      letter-spacing: -0.025em;
-    }
+        /* ==================== CENTRO DE ARQUITETURA (#tab-arch — PADRÃO IPFES) ==================== */
     .arch-eyebrow {
-      color: var(--arch-accent);
+      color: #EA580C;
+      font-family: 'Montserrat', system-ui, sans-serif;
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .16em;
+      font-weight: 700;
+      letter-spacing: .12em;
       text-transform: uppercase;
     }
     .arch-summary-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
     @media (max-width: 900px) { .arch-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .arch-summary-card {
-      position: relative;
       padding: 14px 16px;
-      border: 1px solid #24352c;
-      border-radius: 10px;
-      background: linear-gradient(130deg, #121d17, #0d1511 75%);
-      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-left: 4px solid #EA580C;
+      border-radius: 1rem;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF9 100%);
+      box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.10), inset 0 1px 0 #FFFFFF;
     }
     .arch-summary-card strong {
       display: block;
-      color: #e1eee7;
-      font: 700 20px/1.2 var(--arch-mono);
+      color: #0F172A;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.15;
     }
     .arch-summary-card span {
       display: block;
-      margin-top: 6px;
-      color: #82948a;
+      margin-top: 4px;
+      color: #475569;
       font-size: 11px;
     }
     .arch-frame {
       position: relative;
       overflow-x: auto;
-      border: 1px solid #2c493a;
-      border-radius: 12px;
-      background: radial-gradient(ellipse at 55% 48%, #10231b 0, #080e0c 68%);
-      box-shadow: 0 16px 38px rgba(0,0,0,0.35), inset 0 1px rgba(255,255,255,0.05);
+      border: 1px solid rgba(234, 88, 12, 0.20);
+      border-radius: 1.125rem;
+      background: #FAF8F5;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
     }
     .arch-frame.map-expanded {
       position: fixed;
@@ -425,14 +402,9 @@
       place-items: center;
       padding: 16px;
       border-radius: 0;
-      background: #070d0b;
+      background: #FAF8F5;
     }
-    .arch-map-svg {
-      display: block;
-      width: 100%;
-      min-width: 980px;
-      height: auto;
-    }
+    .arch-map-svg { display: block; width: 100%; min-width: 980px; height: auto; }
     .arch-frame.map-expanded .arch-map-svg { min-width: 0; height: 100%; }
     .arch-fs-btn {
       position: absolute;
@@ -443,73 +415,81 @@
       align-items: center;
       gap: 6px;
       padding: 7px 11px;
-      border: 1px solid #47725a;
-      border-radius: 7px;
-      background: #0a1512ed;
-      color: #d7f4e4;
+      border: 1px solid #FDBA74;
+      border-radius: 0.75rem;
+      background: #FFFFFF;
+      color: #EA580C;
+      font-family: 'Montserrat', system-ui, sans-serif;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.14);
     }
-    .arch-fs-btn:hover { border-color: var(--arch-accent); background: #13251b; }
+    .arch-fs-btn:hover { background: #FFF7ED; }
     .arch-node { cursor: pointer; outline: none; }
     .arch-node .node-box {
-      fill: url(#ipfes-node-face);
-      stroke: var(--arch-accent);
+      fill: #FFFFFF;
+      stroke: #EA580C;
       stroke-width: 1.8;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.08));
       transition: stroke-width .18s ease, filter .18s ease;
     }
     .arch-node:hover .node-box, .arch-node.selected .node-box {
       stroke-width: 3;
-      filter: drop-shadow(0 0 8px rgba(97, 230, 178, 0.45));
+      filter: drop-shadow(0 6px 14px rgba(234, 88, 12, 0.25));
     }
-    .arch-connector {
-      fill: none;
-      stroke-width: 2.5;
-      stroke-linecap: square;
-      transition: stroke-width .18s ease, filter .18s ease;
-    }
-    .arch-connector.is-flowing {
-      stroke-width: 4.2;
-      filter: drop-shadow(0 0 6px currentColor);
-    }
-    .arch-connector.flow-error { stroke: #ff777e !important; }
+    .arch-connector { fill: none; stroke-width: 2.5; stroke-linecap: square; transition: stroke-width .18s ease, filter .18s ease; }
+    .arch-connector.is-flowing { stroke-width: 4.2; filter: drop-shadow(0 0 5px currentColor); }
+    .arch-connector.flow-error { stroke: #DC2626 !important; }
     .arch-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .arch-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 900px) { .arch-grid-2, .arch-grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .arch-grid-2 { grid-template-columns: 1fr; } }
     .arch-card {
-      padding: 15px;
-      border: 1px solid #26392f;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #111d16, #0c1410);
+      padding: 16px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 1rem;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF9 100%);
+      box-shadow: 0 10px 24px -14px rgba(15, 23, 42, 0.10);
     }
     .arch-risk-card {
       padding: 15px;
-      border: 1px solid #263a30;
-      border-left: 3px solid #e78372;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #151b14, #0d1511 78%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-left: 4px solid #DC2626;
+      border-radius: 1rem;
+      background: #FFFFFF;
+      box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.08);
     }
-    .arch-risk-card[data-level="medium"] { border-left-color: #d6b866; }
+    .arch-risk-card[data-level="medium"] { border-left-color: #D97706; }
     .arch-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font: 700 10px var(--arch-mono);
-      border: 1px solid #294d3a;
-      background: #10251a;
-      color: #9de0b7;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid #FED7AA;
+      background: #FFF7ED;
+      color: #EA580C;
     }
     .arch-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--arch-accent);
-      box-shadow: 0 0 8px #61e6b2aa;
+      background: #10B981;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
       display: inline-block;
     }
+    body.dark .arch-summary-card,
+    body.dark .arch-card,
+    body.dark .arch-risk-card {
+      background: linear-gradient(180deg, #161B26 0%, #11151E 100%) !important;
+      border-color: rgba(251, 146, 60, 0.16) !important;
+      color: #E2E8F0 !important;
+    }
+    body.dark .arch-summary-card strong { color: #F8FAFC !important; }
+    body.dark .arch-summary-card span { color: #94A3B8 !important; }
+    body.dark .arch-frame { background: #0B0E14 !important; border-color: rgba(251, 146, 60, 0.22) !important; }
 
     /* Custom subtle scrollbars */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -760,7 +740,7 @@
         <span>Gestão Docs</span>
         <span id="badge-adm-docs" class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-indigo-100 text-indigo-700">0</span>
       </button>
-      <button id="nav-tab-arch" data-tab="arch" onclick="switchTab('arch')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-emerald-700 hover:text-emerald-900 whitespace-nowrap transition cursor-pointer">
+      <button id="nav-tab-arch" data-tab="arch" onclick="switchTab('arch')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-indigo-700 hover:text-indigo-900 whitespace-nowrap transition cursor-pointer">
         <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
         <span>Arquitetura</span>
       </button>
@@ -1965,17 +1945,17 @@
     <!-- ==================== TAB 5.95: CENTRO DE ARQUITETURA (ADM) ==================== -->
     <section id="tab-arch" class="tab-panel hidden space-y-6">
       <!-- Intro & Live Status -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#202f29] pb-5">
-        <div class="space-y-2">
-          <div class="arch-eyebrow">● DOCUMENTAÇÃO VIVA / ARQUITETURA REAL DO PROJETO</div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-[#e7efeb]">Centro de <span class="text-[#61e6b2]">Arquitetura</span> IPFES</h2>
-          <p class="text-xs sm:text-sm text-[#91a29a] max-w-3xl">
-            Visão técnica em tempo real da plataforma: topologia real (GitHub Pages + Single-File App + Firebase Cloud Firestore + IndexedDB Offline), fluxos HTTP/Cache observados, riscos operacionais e contratos de segurança.
+      <div class="card p-5 sm:p-6 border-l-4 border-l-[#EA580C] flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="arch-eyebrow">● Documentação Viva • Arquitetura Real do Projeto</div>
+          <h2 class="text-xl sm:text-2xl font-bold text-[#EA580C]">Centro de Arquitetura IPFES</h2>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-3xl">
+            Visão técnica em tempo real do portal: topologia real (GitHub Pages + SPA Single-File + Firebase Cloud Firestore + IndexedDB Offline), fluxos observados, riscos e saúde de cotas.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <span class="arch-badge"><span class="arch-dot"></span> <span id="arch-live-status-txt">MONITORANDO EM TEMPO REAL</span></span>
-          <button type="button" onclick="renderAdminArchitectureConsole()" class="px-3 py-1.5 rounded-lg border border-[#30443a] bg-[#121c18] hover:bg-[#17241e] text-[#61e6b2] text-xs font-semibold cursor-pointer">
+          <span class="arch-badge"><span class="arch-dot"></span> <span id="arch-live-status-txt">Monitorando em Tempo Real</span></span>
+          <button type="button" onclick="renderAdminArchitectureConsole()" class="px-3.5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold cursor-pointer">
             ↻ Atualizar Telemetria
           </button>
         </div>
@@ -1985,159 +1965,154 @@
       <div id="arch-summary-grid" class="arch-summary-grid"></div>
 
       <!-- 01. Mapa de Arquitetura Interativo -->
-      <div class="space-y-3">
+      <div class="card p-5 sm:p-6 space-y-3">
         <div class="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <div class="arch-eyebrow">TOPOLOGIA DO SISTEMA <span class="ml-2 px-1.5 py-0.5 rounded border border-[#2a4035] text-[#829a8b] font-mono text-[10px]">01</span></div>
-            <h3 class="text-lg font-semibold text-[#e2ece6] mt-1">Mapa de arquitetura real</h3>
-            <p class="text-xs text-[#899a90]">Limites reais entre dispositivos dos membros, GitHub Pages, motor local (IndexedDB/Canvas/PDF) e Google Firebase Firestore. Clique em qualquer bloco.</p>
+            <div class="arch-eyebrow">01 • Topologia do Sistema</div>
+            <h3 class="text-lg font-bold text-slate-800 mt-0.5">Mapa de Arquitetura Real</h3>
+            <p class="text-xs text-slate-600">Limites reais entre dispositivos dos membros, GitHub Pages, persistência local e Google Firebase Firestore. Clique em qualquer bloco.</p>
           </div>
-          <span id="arch-updated-label" class="text-[11px] font-mono text-[#82958a]">Verificado agora</span>
+          <span id="arch-updated-label" class="text-[11px] font-semibold text-slate-500">Verificado agora</span>
         </div>
 
         <div id="arch-frame" class="arch-frame">
           <button type="button" id="arch-fs-btn" onclick="toggleArchMapFullscreen()" class="arch-fs-btn">⛶ Expandir mapa</button>
           <svg id="arch-map-svg" class="arch-map-svg" viewBox="0 0 1200 620" role="img" aria-label="Mapa de arquitetura real do Portal IPFES">
             <defs>
-              <linearGradient id="ipfes-node-face" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#172522"/>
-                <stop offset=".5" stop-color="#101a19"/>
-                <stop offset="1" stop-color="#0b1213"/>
-              </linearGradient>
-              <marker id="arch-arrow-white" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eaf7f4"/></marker>
-              <marker id="arch-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5dc9e8"/></marker>
-              <marker id="arch-arrow-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#61e6b2"/></marker>
+              <marker id="arch-arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#EA580C"/></marker>
+              <marker id="arch-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0284C7"/></marker>
+              <marker id="arch-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker>
             </defs>
 
-            <rect x="1" y="1" width="1198" height="618" rx="16" fill="#080e10" stroke="#344348" stroke-width="1.5"/>
+            <rect x="1" y="1" width="1198" height="618" rx="16" fill="#FAF8F5" stroke="#E2E8F0" stroke-width="1.5"/>
 
             <!-- Boundaries -->
-            <rect x="24" y="34" width="265" height="550" rx="10" fill="#11191b" fill-opacity=".28" stroke="#c2ced1" stroke-width="1.4" stroke-dasharray="6 4"/>
-            <text x="40" y="56" fill="#d4dfe2" font-size="10" font-weight="700" letter-spacing="1">DISPOSITIVO DO USUÁRIO (EDGE)</text>
+            <rect x="24" y="34" width="265" height="550" rx="12" fill="#FFFFFF" fill-opacity=".8" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="6 4"/>
+            <text x="40" y="56" fill="#334155" font-size="10" font-weight="700" letter-spacing="1">DISPOSITIVO DO USUÁRIO</text>
 
-            <rect x="315" y="34" width="520" height="550" rx="10" fill="#12301c" fill-opacity=".18" stroke="#5ab86e" stroke-width="1.6"/>
-            <text x="332" y="56" fill="#9fe2b9" font-size="10" font-weight="700" letter-spacing="1">HOSPEDAGEM ESTÁTICA · GITHUB PAGES · SINGLE-FILE SPA</text>
+            <rect x="315" y="34" width="520" height="550" rx="12" fill="#FFF7ED" fill-opacity=".65" stroke="#FDBA74" stroke-width="1.6"/>
+            <text x="332" y="56" fill="#C2410C" font-size="10" font-weight="700" letter-spacing="1">GITHUB PAGES · SINGLE-FILE SPA (index.html)</text>
 
-            <rect x="860" y="34" width="316" height="550" rx="10" fill="#123040" fill-opacity=".26" stroke="#73bce0" stroke-width="1.6" stroke-dasharray="8 5"/>
-            <text x="876" y="56" fill="#9edcf0" font-size="10" font-weight="700" letter-spacing="1">GOOGLE CLOUD · FIREBASE + EXTERNOS</text>
+            <rect x="860" y="34" width="316" height="550" rx="12" fill="#F0F9FF" fill-opacity=".75" stroke="#7DD3FC" stroke-width="1.6" stroke-dasharray="8 5"/>
+            <text x="876" y="56" fill="#0369A1" font-size="10" font-weight="700" letter-spacing="1">GOOGLE CLOUD · FIREBASE + EXTERNOS</text>
 
             <!-- Connectors -->
-            <path id="arch-conn-ui" class="arch-connector" stroke="#e3ecef" d="M268 145 H340" marker-start="url(#arch-arrow-white)" marker-end="url(#arch-arrow-white)"/>
-            <path id="arch-conn-cache" class="arch-connector" stroke="#61e6b2" d="M156 205 V310" marker-start="url(#arch-arrow-mint)" marker-end="url(#arch-arrow-mint)"/>
-            <path id="arch-conn-firestore-shared" class="arch-connector" stroke="#5dc9e8" d="M810 145 H885" marker-start="url(#arch-arrow-cyan)" marker-end="url(#arch-arrow-cyan)"/>
-            <path id="arch-conn-firestore-user" class="arch-connector" stroke="#61e6b2" d="M810 295 H885" marker-start="url(#arch-arrow-mint)" marker-end="url(#arch-arrow-mint)"/>
-            <path id="arch-conn-firestore-feed" class="arch-connector" stroke="#5dc9e8" d="M810 445 H885" marker-start="url(#arch-arrow-cyan)" marker-end="url(#arch-arrow-cyan)"/>
-            <path id="arch-conn-pdf" class="arch-connector" stroke="#e3ecef" d="M575 360 V415" marker-end="url(#arch-arrow-white)"/>
-            <path id="arch-conn-ext" class="arch-connector" stroke="#60b4d7" stroke-dasharray="6 4" d="M575 515 V555 H1030 V530" marker-end="url(#arch-arrow-cyan)"/>
+            <path id="arch-conn-ui" class="arch-connector" stroke="#EA580C" d="M268 145 H340" marker-start="url(#arch-arrow-orange)" marker-end="url(#arch-arrow-orange)"/>
+            <path id="arch-conn-cache" class="arch-connector" stroke="#059669" d="M156 205 V310" marker-start="url(#arch-arrow-emerald)" marker-end="url(#arch-arrow-emerald)"/>
+            <path id="arch-conn-firestore-shared" class="arch-connector" stroke="#0284C7" d="M810 145 H885" marker-start="url(#arch-arrow-blue)" marker-end="url(#arch-arrow-blue)"/>
+            <path id="arch-conn-firestore-user" class="arch-connector" stroke="#059669" d="M810 295 H885" marker-start="url(#arch-arrow-emerald)" marker-end="url(#arch-arrow-emerald)"/>
+            <path id="arch-conn-firestore-feed" class="arch-connector" stroke="#0284C7" d="M810 445 H885" marker-start="url(#arch-arrow-blue)" marker-end="url(#arch-arrow-blue)"/>
+            <path id="arch-conn-pdf" class="arch-connector" stroke="#EA580C" d="M575 360 V415" marker-end="url(#arch-arrow-orange)"/>
+            <path id="arch-conn-ext" class="arch-connector" stroke="#0284C7" stroke-dasharray="6 4" d="M575 515 V555 H1030 V530" marker-end="url(#arch-arrow-blue)"/>
 
             <!-- Nodes -->
             <g class="arch-node" data-arch-id="client" onclick="selectArchNode(this)">
-              <rect class="node-box" x="44" y="85" width="224" height="120" rx="8"/>
-              <text x="156" y="128" fill="#eaf5ef" font-size="14" font-weight="700" text-anchor="middle">Web · iOS · Android</text>
-              <text x="156" y="150" fill="#a9beb2" font-size="11" text-anchor="middle">Navegador Mobile &amp; Desktop</text>
-              <text x="156" y="172" fill="#5dc9e8" font-size="10" font-family="monospace" text-anchor="middle">HTTPS · Responsive 100dvh</text>
+              <rect class="node-box" x="44" y="85" width="224" height="120" rx="10"/>
+              <text x="156" y="128" fill="#0F172A" font-size="14" font-weight="700" text-anchor="middle">Web · iOS · Android</text>
+              <text x="156" y="150" fill="#475569" font-size="11" text-anchor="middle">Navegador Mobile &amp; Desktop</text>
+              <text x="156" y="172" fill="#EA580C" font-size="10" font-weight="700" text-anchor="middle">HTTPS · Responsive 100dvh</text>
             </g>
 
             <g class="arch-node" data-arch-id="localdb" onclick="selectArchNode(this)">
-              <rect class="node-box" x="44" y="310" width="224" height="135" rx="8"/>
-              <text x="156" y="354" fill="#eaf5ef" font-size="14" font-weight="700" text-anchor="middle">Persistência Local</text>
-              <text x="156" y="376" fill="#a9beb2" font-size="11" text-anchor="middle">IndexedDB (1.189 caps ACF)</text>
-              <text x="156" y="396" fill="#61e6b2" font-size="10" font-family="monospace" text-anchor="middle">Firestore Cache + localStorage</text>
-              <text x="156" y="418" fill="#91a29a" font-size="9" text-anchor="middle">Cache-First (economia de cotas)</text>
+              <rect class="node-box" x="44" y="310" width="224" height="135" rx="10" style="stroke:#059669;"/>
+              <text x="156" y="354" fill="#0F172A" font-size="14" font-weight="700" text-anchor="middle">Persistência Local</text>
+              <text x="156" y="376" fill="#475569" font-size="11" text-anchor="middle">IndexedDB (1.189 caps ACF)</text>
+              <text x="156" y="396" fill="#059669" font-size="10" font-weight="700" text-anchor="middle">Firestore Cache + localStorage</text>
+              <text x="156" y="418" fill="#64748B" font-size="9" text-anchor="middle">Cache-First (economia de cotas)</text>
             </g>
 
             <g class="arch-node" data-arch-id="core" onclick="selectArchNode(this)">
-              <rect class="node-box" x="340" y="85" width="470" height="125" rx="8"/>
-              <text x="575" y="125" fill="#eaf5ef" font-size="15" font-weight="700" text-anchor="middle">SPA Núcleo (index.html)</text>
-              <text x="575" y="148" fill="#a9beb2" font-size="11" text-anchor="middle">Auth · RBAC (ADM/Membro/Visitante/Pendente)</text>
-              <text x="575" y="170" fill="#5dc9e8" font-size="10" font-family="monospace" text-anchor="middle">Bíblia ACF · Planos · Agenda · Mural · Conselheiro</text>
+              <rect class="node-box" x="340" y="85" width="470" height="125" rx="10"/>
+              <text x="575" y="125" fill="#0F172A" font-size="15" font-weight="700" text-anchor="middle">SPA Núcleo (index.html)</text>
+              <text x="575" y="148" fill="#475569" font-size="11" text-anchor="middle">Auth · RBAC (ADM / Membro / Visitante / Pendente)</text>
+              <text x="575" y="170" fill="#EA580C" font-size="10" font-weight="700" text-anchor="middle">Bíblia ACF · Planos · Agenda · Mural · Conselheiro</text>
             </g>
 
             <g class="arch-node" data-arch-id="sync" onclick="selectArchNode(this)">
-              <rect class="node-box" x="340" y="240" width="470" height="120" rx="8"/>
-              <text x="575" y="282" fill="#eaf5ef" font-size="14" font-weight="700" text-anchor="middle">Motor de Sincronização &amp; Cotas</text>
-              <text x="575" y="304" fill="#a9beb2" font-size="11" text-anchor="middle">Cache-First · Debounce 1.5s · Cooldown 60s</text>
-              <text x="575" y="326" fill="#61e6b2" font-size="10" font-family="monospace" text-anchor="middle">pullSharedUsersOnly (1 read) · Telemetria Spark</text>
+              <rect class="node-box" x="340" y="240" width="470" height="120" rx="10" style="stroke:#059669;"/>
+              <text x="575" y="282" fill="#0F172A" font-size="14" font-weight="700" text-anchor="middle">Motor de Sincronização &amp; Cotas</text>
+              <text x="575" y="304" fill="#475569" font-size="11" text-anchor="middle">Cache-First · Debounce 1.5s · Cooldown 60s</text>
+              <text x="575" y="326" fill="#059669" font-size="10" font-weight="700" text-anchor="middle">pullSharedUsersOnly (1 read) · Telemetria Spark</text>
             </g>
 
             <g class="arch-node" data-arch-id="docs" onclick="selectArchNode(this)">
-              <rect class="node-box" x="340" y="415" width="470" height="100" rx="8"/>
-              <text x="575" y="454" fill="#eaf5ef" font-size="14" font-weight="700" text-anchor="middle">Motor de Documentos &amp; PDF (Paisagem)</text>
-              <text x="575" y="476" fill="#a9beb2" font-size="11" text-anchor="middle">Cartão Adulto · Infantil · Obreiro · Apresentação</text>
-              <text x="575" y="496" fill="#5dc9e8" font-size="10" font-family="monospace" text-anchor="middle">html2canvas@1.4.1 + jsPDF@2.5.1 (A4 Landscape)</text>
+              <rect class="node-box" x="340" y="415" width="470" height="100" rx="10" style="stroke:#D97706;"/>
+              <text x="575" y="454" fill="#0F172A" font-size="14" font-weight="700" text-anchor="middle">Motor de Documentos &amp; PDF (Paisagem)</text>
+              <text x="575" y="476" fill="#475569" font-size="11" text-anchor="middle">Cartão Adulto · Infantil · Obreiro · Apresentação</text>
+              <text x="575" y="496" fill="#D97706" font-size="10" font-weight="700" text-anchor="middle">html2canvas@1.4.1 + jsPDF@2.5.1 (A4 Landscape)</text>
             </g>
 
             <g class="arch-node" data-arch-id="fb-shared" onclick="selectArchNode(this)">
-              <rect class="node-box" x="885" y="85" width="268" height="120" rx="8"/>
-              <text x="1019" y="125" fill="#eaf5ef" font-size="13" font-weight="700" text-anchor="middle">Firestore · Compartilhada</text>
-              <text x="1019" y="147" fill="#5dc9e8" font-size="10" font-family="monospace" text-anchor="middle">col: painel_biblico_acf</text>
-              <text x="1019" y="168" fill="#a9beb2" font-size="10" text-anchor="middle">users · cargos · events · rsvp</text>
+              <rect class="node-box" x="885" y="85" width="268" height="120" rx="10" style="stroke:#0284C7;"/>
+              <text x="1019" y="125" fill="#0F172A" font-size="13" font-weight="700" text-anchor="middle">Firestore · Compartilhada</text>
+              <text x="1019" y="147" fill="#0284C7" font-size="10" font-weight="700" text-anchor="middle">col: painel_biblico_acf</text>
+              <text x="1019" y="168" fill="#475569" font-size="10" text-anchor="middle">users · cargos · events · rsvp</text>
             </g>
 
             <g class="arch-node" data-arch-id="fb-users" onclick="selectArchNode(this)">
-              <rect class="node-box" x="885" y="235" width="268" height="120" rx="8"/>
-              <text x="1019" y="275" fill="#eaf5ef" font-size="13" font-weight="700" text-anchor="middle">Firestore · Dados Pessoais</text>
-              <text x="1019" y="297" fill="#61e6b2" font-size="10" font-family="monospace" text-anchor="middle">col: painel_biblico_acf_user_data</text>
-              <text x="1019" y="318" fill="#a9beb2" font-size="10" text-anchor="middle">Progresso · Orações · Favoritos</text>
+              <rect class="node-box" x="885" y="235" width="268" height="120" rx="10" style="stroke:#059669;"/>
+              <text x="1019" y="275" fill="#0F172A" font-size="13" font-weight="700" text-anchor="middle">Firestore · Dados Pessoais</text>
+              <text x="1019" y="297" fill="#059669" font-size="10" font-weight="700" text-anchor="middle">col: painel_biblico_acf_user_data</text>
+              <text x="1019" y="318" fill="#475569" font-size="10" text-anchor="middle">Progresso · Orações · Favoritos</text>
             </g>
 
             <g class="arch-node" data-arch-id="fb-feed" onclick="selectArchNode(this)">
-              <rect class="node-box" x="885" y="385" width="268" height="120" rx="8"/>
-              <text x="1019" y="425" fill="#eaf5ef" font-size="13" font-weight="700" text-anchor="middle">Firestore · Mural &amp; Externos</text>
-              <text x="1019" y="447" fill="#5dc9e8" font-size="10" font-family="monospace" text-anchor="middle">col: painel_biblico_acf_feed</text>
-              <text x="1019" y="468" fill="#a9beb2" font-size="10" text-anchor="middle">limit(10) · WhatsApp · Instagram · ACF</text>
+              <rect class="node-box" x="885" y="385" width="268" height="120" rx="10" style="stroke:#0284C7;"/>
+              <text x="1019" y="425" fill="#0F172A" font-size="13" font-weight="700" text-anchor="middle">Firestore · Mural &amp; Externos</text>
+              <text x="1019" y="447" fill="#0284C7" font-size="10" font-weight="700" text-anchor="middle">col: painel_biblico_acf_feed</text>
+              <text x="1019" y="468" fill="#475569" font-size="10" text-anchor="middle">limit(10) · WhatsApp · Instagram · ACF</text>
             </g>
           </svg>
         </div>
 
         <!-- Detalhe do Bloco Selecionado -->
-        <div id="arch-node-detail" class="hidden arch-card border-[#31523f]">
-          <div class="arch-eyebrow">ESTRUTURA SELECIONADA</div>
-          <h4 id="arch-detail-title" class="text-base font-bold text-[#e7efeb] mt-1"></h4>
-          <p id="arch-detail-desc" class="text-xs text-[#91a29a] mt-1"></p>
-          <p id="arch-detail-symbols" class="text-[11px] font-mono text-[#5dc9e8] mt-2"></p>
+        <div id="arch-node-detail" class="hidden arch-card border-l-4 border-l-[#EA580C]">
+          <div class="arch-eyebrow">Estrutura Selecionada</div>
+          <h4 id="arch-detail-title" class="text-base font-bold text-slate-800 mt-1"></h4>
+          <p id="arch-detail-desc" class="text-xs text-slate-600 mt-1"></p>
+          <p id="arch-detail-symbols" class="text-[11px] font-mono text-[#EA580C] mt-2"></p>
         </div>
       </div>
 
       <!-- LIVE: Fluxos Conectados em Tempo Real -->
-      <div class="arch-card space-y-3">
+      <div class="card p-5 sm:p-6 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="arch-eyebrow">CAMINHOS E TRÁFEGO REAL · LIVE</div>
-            <h3 class="text-base font-semibold text-[#e2ece6] mt-0.5">Fluxos conectados na sessão atual</h3>
+            <div class="arch-eyebrow">Caminhos e Tráfego Real • Ao Vivo</div>
+            <h3 class="text-lg font-bold text-slate-800 mt-0.5">Fluxos conectados na sessão atual</h3>
           </div>
-          <span class="arch-badge"><span class="arch-dot"></span> TELEMETRIA ATIVA</span>
+          <span class="arch-badge"><span class="arch-dot"></span> Telemetria Ativa</span>
         </div>
         <div id="arch-flows-grid" class="arch-grid-2"></div>
       </div>
 
       <!-- RISK: Riscos Reais & Problemas Observados -->
-      <div class="space-y-3">
+      <div class="card p-5 sm:p-6 space-y-4">
         <div>
-          <div class="arch-eyebrow">CONTINUIDADE, SEGURANÇA E OPERAÇÃO · RISK</div>
-          <h3 class="text-lg font-semibold text-[#e2ece6] mt-1">Avaliação rigorosa de riscos e problemas observados</h3>
+          <div class="arch-eyebrow">Continuidade, Segurança e Operação</div>
+          <h3 class="text-lg font-bold text-slate-800 mt-0.5">Avaliação rigorosa de riscos e problemas observados</h3>
         </div>
         <div id="arch-risks-grid" class="arch-grid-2"></div>
-        <div class="arch-card space-y-2 border-[#34463a]">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-[#deebe3]">Problemas Observados em Tempo Real (JS / Firebase / Storage)</h4>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Problemas Observados em Tempo Real (JS / Firebase / Storage)</h4>
             <span id="arch-err-count" class="arch-badge">0 eventos</span>
           </div>
-          <div id="arch-observed-errors" class="space-y-1.5 text-xs text-[#8da296]">Nenhum erro de execução observado nesta sessão.</div>
+          <div id="arch-observed-errors" class="space-y-1.5 text-xs text-slate-600">Nenhum erro de execução observado nesta sessão.</div>
         </div>
       </div>
 
       <!-- 02. Sessão, Contratos e Persistência -->
       <div class="arch-grid-2">
-        <div class="arch-card space-y-2">
-          <div class="arch-eyebrow">SESSÃO &amp; DISPOSITIVO ATUAL</div>
-          <h4 class="text-sm font-bold text-[#e7efeb]">Telemetria do Ambiente</h4>
-          <div id="arch-session-info" class="space-y-1.5 text-xs text-[#a6b7ad]"></div>
+        <div class="card p-5 space-y-2">
+          <div class="arch-eyebrow">Sessão &amp; Dispositivo Atual</div>
+          <h4 class="text-base font-bold text-slate-800">Telemetria do Ambiente</h4>
+          <div id="arch-session-info" class="space-y-1.5 text-xs text-slate-600"></div>
         </div>
-        <div class="arch-card space-y-2">
-          <div class="arch-eyebrow">CONTROLE DE LIMITES · PLANO SPARK</div>
-          <h4 class="text-sm font-bold text-[#e7efeb]">Saúde dos Documentos no Firestore</h4>
-          <div id="arch-storage-health" class="space-y-1.5 text-xs text-[#a6b7ad]"></div>
+        <div class="card p-5 space-y-2">
+          <div class="arch-eyebrow">Controle de Limites • Plano Spark</div>
+          <h4 class="text-base font-bold text-slate-800">Saúde dos Documentos no Firestore</h4>
+          <div id="arch-storage-health" class="space-y-1.5 text-xs text-slate-600"></div>
         </div>
       </div>
     </section>
@@ -8573,10 +8548,10 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       const sumEl = document.getElementById('arch-summary-grid');
       if (sumEl) {
         sumEl.innerHTML = `
-          <div class="arch-summary-card"><strong>${usersArr.length}</strong><span>usuários no doc compartilhado</span></div>
-          <div class="arch-summary-card"><strong>${formatBytes(usersDocBytes)} <small style="font-size:11px;color:${usersDocPct > 70 ? '#ff777e' : '#61e6b2'}">(${usersDocPct.toFixed(1)}%)</small></strong><span>tamanho de users (limite 1 MiB)</span></div>
+          <div class="arch-summary-card"><strong>${usersArr.length}</strong><span>usuários no documento compartilhado</span></div>
+          <div class="arch-summary-card"><strong>${formatBytes(usersDocBytes)} <small style="font-size:12px;color:${usersDocPct > 70 ? '#DC2626' : '#059669'}">(${usersDocPct.toFixed(1)}%)</small></strong><span>tamanho de users (limite 1 MiB)</span></div>
           <div class="arch-summary-card"><strong>${m.serverReads} / ${m.cacheHits}</strong><span>leituras servidor / cache (${cacheEff}% economia)</span></div>
-          <div class="arch-summary-card"><strong>${document.querySelectorAll('script').length} blocos</strong><span>módulos JS ativos no SPA</span></div>
+          <div class="arch-summary-card"><strong>${document.querySelectorAll('script').length} blocos</strong><span>módulos JS ativos no portal</span></div>
         `;
       }
 
@@ -8594,17 +8569,17 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
         flowsEl.innerHTML = flowsDef.map(fd => {
           const st = ARCH_TELEMETRY.flows[fd.key] || { count: 0, last: null };
           const stateTxt = st.last ? (st.last.ok ? 'Ativo' : 'Erro') : 'Aguardando';
-          const stateColor = st.last ? (st.last.ok ? '#61e6b2' : '#ff777e') : '#5dc9e8';
-          const lastTxt = st.last ? `Último: ${escapeHtml(st.last.method)} · ${new Date(st.last.at).toLocaleTimeString('pt-BR')}` : 'Nenhuma operação registrada nesta sessão ainda.';
+          const stateColor = st.last ? (st.last.ok ? '#059669' : '#DC2626') : '#0284C7';
+          const lastTxt = st.last ? `Último: ${escapeHtml(st.last.method)} · ${new Date(st.last.at).toLocaleTimeString('pt-BR')}` : 'Nenhuma operação registrada nesta sessão.';
           return `
             <div class="arch-card space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <h4 class="text-xs font-bold text-[#dce9e1]">${fd.title}</h4>
-                <span class="text-[10px] font-mono" style="color:${stateColor}">● ${stateTxt}</span>
+                <h4 class="text-sm font-bold text-slate-800">${fd.title}</h4>
+                <span class="text-[11px] font-bold" style="color:${stateColor}">● ${stateTxt}</span>
               </div>
-              <p class="text-[11px] text-[#91a29a]">${fd.desc}</p>
-              <div class="flex items-center justify-between pt-2 border-t border-[#203228] text-[10px] font-mono text-[#93c9ab]">
-                <span>${fd.proto}</span>
+              <p class="text-xs text-slate-600">${fd.desc}</p>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[11px] text-slate-600">
+                <span class="px-2 py-0.5 rounded bg-orange-50 text-[#EA580C] font-semibold">${fd.proto}</span>
                 <span><strong>${st.count}</strong> eventos · ${lastTxt}</span>
               </div>
             </div>
@@ -8613,9 +8588,9 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       }
 
       const risks = [
-        { level: 'high', tag: 'ALTO', title: 'Autenticação client-side & regras Firestore', body: 'Usuários e hashes ficam em documento compartilhado sem Firebase Auth nativo. Migrar para Firebase Authentication + Firestore Security Rules é a prioridade #1 de AppSec.' },
-        { level: 'high', tag: 'ALTO', title: `Limite de 1 MiB no documento users (${usersDocPct.toFixed(1)}% usado)`, body: 'Fotos em base64 e histórico dentro de 1 único documento podem atingir 1 MiB com crescimento da igreja. Fotos foram reduzidas para 128px; planejar coleção users/{uid}.' },
-        { level: 'medium', tag: 'MÉDIO', title: 'Monólito Single-File (~10k linhas)', body: 'Todo HTML/CSS/JS reside em index.html (ótimo para deploy simples no GitHub Pages, porém exige cuidado em edições e verificação de sintaxe).' },
+        { level: 'high', tag: 'ALTO', title: 'Autenticação client-side & regras Firestore', body: 'Usuários e hashes ficam em documento compartilhado sem Firebase Auth nativo. Migrar para Firebase Authentication + Firestore Security Rules é a prioridade #1.' },
+        { level: 'high', tag: 'ALTO', title: `Limite de 1 MiB no documento users (${usersDocPct.toFixed(1)}% usado)`, body: 'Fotos em base64 e histórico dentro de 1 único documento podem atingir 1 MiB com crescimento da igreja. Fotos já foram reduzidas para 128px; planejar coleção users/{uid}.' },
+        { level: 'medium', tag: 'MÉDIO', title: 'Monólito Single-File (~10k linhas)', body: 'Todo HTML/CSS/JS reside em index.html (ótimo para deploy simples no GitHub Pages, porém exige cuidado e validação de sintaxe em edições).' },
         { level: 'medium', tag: 'MÉDIO', title: 'Dependências via CDN sem SRI', body: 'Tailwind, Lucide, Chart.js, html2canvas e jsPDF vêm de CDNs públicos. Em produção crítica, adicionar hashes integrity (SRI) ou bundle local.' }
       ];
       const risksEl = document.getElementById('arch-risks-grid');
@@ -8623,11 +8598,11 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
         risksEl.innerHTML = risks.map(r => `
           <article class="arch-risk-card" data-level="${r.level}">
             <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase ${r.level === 'high' ? 'bg-[#3c211d] text-[#ffb4a5] border border-[#8e584c]' : 'bg-[#302918] text-[#ecd68a] border border-[#6a5a32]'}">${r.tag}</span>
-              <span class="text-[10px] font-mono text-[#798c81]">Topologia Atual</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${r.level === 'high' ? 'bg-rose-100 text-rose-800 border border-rose-200' : 'bg-amber-100 text-amber-800 border border-amber-200'}">${r.tag}</span>
+              <span class="text-[10px] text-slate-500">Topologia Atual</span>
             </div>
-            <h4 class="text-xs font-bold text-[#e7efeb] mb-1">${r.title}</h4>
-            <p class="text-[11px] text-[#9baaa1] leading-relaxed">${r.body}</p>
+            <h4 class="text-sm font-bold text-slate-800 mb-1">${r.title}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${r.body}</p>
           </article>
         `).join('');
       }
@@ -8637,9 +8612,9 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       if (errCnt) errCnt.textContent = `${ARCH_TELEMETRY.errors.length} evento(s)`;
       if (errBox) {
         errBox.innerHTML = ARCH_TELEMETRY.errors.length === 0
-          ? '<p class="text-[#8da296]">Nenhum erro de JS, rede ou cota observado nesta sessão.</p>'
+          ? '<p class="text-slate-600">Nenhum erro de JS, rede ou cota observado nesta sessão.</p>'
           : ARCH_TELEMETRY.errors.map(er => `
-              <div class="p-2 rounded bg-[#241515] border border-[#633d3d] flex justify-between gap-2 text-[11px] text-[#ffaaa5]">
+              <div class="p-2 rounded-lg bg-rose-50 border border-rose-200 flex justify-between gap-2 text-xs text-rose-800">
                 <span><strong>${escapeHtml(er.method)}</strong> · ${escapeHtml(er.detail)}</span>
                 <span class="font-mono shrink-0">${new Date(er.at).toLocaleTimeString('pt-BR')}</span>
               </div>
@@ -8650,18 +8625,18 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       if (sessEl) {
         const upSec = Math.round((Date.now() - ARCH_TELEMETRY.startedAt) / 1000);
         sessEl.innerHTML = `
-          <div>• Sessão ADM ativa: <strong class="text-[#e7efeb]">${escapeHtml(currentUser?.name || 'ADM')} (@${escapeHtml(currentUser?.username || '')})</strong></div>
-          <div>• Rede / Dispositivo: <strong class="text-[#61e6b2]">${navigator.onLine ? 'Online' : 'Offline'}</strong> • Tela ${window.innerWidth}×${window.innerHeight}px</div>
-          <div>• Tempo de sessão aberta: <strong class="text-[#e7efeb]">${upSec}s</strong></div>
+          <div>• Sessão ADM ativa: <strong class="text-slate-800">${escapeHtml(currentUser?.name || 'ADM')} (@${escapeHtml(currentUser?.username || '')})</strong></div>
+          <div>• Rede / Dispositivo: <strong class="text-emerald-700">${navigator.onLine ? 'Online' : 'Offline'}</strong> • Tela ${window.innerWidth}×${window.innerHeight}px</div>
+          <div>• Tempo de sessão aberta: <strong class="text-slate-800">${upSec}s</strong></div>
         `;
       }
 
       const healthEl = document.getElementById('arch-storage-health');
       if (healthEl) {
         healthEl.innerHTML = `
-          <div>• Documento <code>users</code>: <strong class="text-[#e7efeb]">${formatBytes(usersDocBytes)} / 1.00 MB</strong> (${usersDocPct.toFixed(1)}%)</div>
-          <div>• Leituras servidor hoje: <strong class="text-[#e7efeb]">${m.serverReads} / 50.000</strong> • Gravações: <strong class="text-[#e7efeb]">${m.serverWrites} / 20.000</strong></div>
-          <div>• Alerta automático: ${usersDocPct > 70 ? '<strong class="text-[#ff777e]">⚠️ Recomendado migrar users para coleção individual</strong>' : '<strong class="text-[#61e6b2]">✓ Capacidade saudável</strong>'}</div>
+          <div>• Documento <code>users</code>: <strong class="text-slate-800">${formatBytes(usersDocBytes)} / 1.00 MB</strong> (${usersDocPct.toFixed(1)}%)</div>
+          <div>• Leituras servidor hoje: <strong class="text-slate-800">${m.serverReads} / 50.000</strong> • Gravações: <strong class="text-slate-800">${m.serverWrites} / 20.000</strong></div>
+          <div>• Alerta automático: ${usersDocPct > 70 ? '<strong class="text-rose-700">⚠️ Recomendado migrar users para coleção individual</strong>' : '<strong class="text-emerald-700">✓ Capacidade saudável</strong>'}</div>
         `;
       }
     }
