@@ -5403,6 +5403,58 @@ service cloud.firestore {
 
     function renderMyDocumentsTab() {
       const targetUname = (isAdmin() && activeDocumentTargetUsername) ? activeDocumentTargetUsername : (currentUser ? currentUser.username : null);
+      const ctx = assertDocumentAccess(targetUname);
+      if (!ctx) return;
+
+      const { users, target } = ctx;
+      const todayDoc = typeof todayISO === 'function' ? todayISO() : new Date().toISOString().slice(0, 10);
+      const needsAutoEmit = !target.documents || !target.documents.enabled || target.documents.updatedAt !== todayDoc || (target.documents.history && target.documents.history[0] && target.documents.history[0].cargo !== (target.cargo || 'Membro'));
+      if (ensureMemberDocumentRecord(target, users, needsAutoEmit)) {
+        saveUsersMap(users);
+      }
+
+      const banner = document.getElementById('doc-admin-viewing-banner');
+      if (banner) {
+        const viewingOther = isAdmin() && activeDocumentTargetUsername && activeDocumentTargetUsername !== currentUser.username;
+        banner.classList.toggle('hidden', !viewingOther);
+        const nm = document.getElementById('doc-admin-viewing-name');
+        if (nm) nm.textContent = target.name || target.username;
+      }
+
+      const docData = buildSanitizedMemberDocData(target);
+      const summary = document.getElementById('doc-meta-summary');
+      if (summary) {
+        summary.innerHTML = `
+          <span class="px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#EA580C] font-semibold">${docData.isChild ? 'Rol Infantil: ' + docData.rolInfantil : 'Matrícula: ' + docData.matriculaNum}</span>
+          <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-semibold">Código: ${docData.validationCode}</span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold">Tipo: ${docData.isChild ? 'Membro Infantil' : 'Membro Adulto'}</span>
+        `;
+      }
+
+      const cardHost = document.getElementById('member-card-preview-host');
+      const certHost = document.getElementById('member-cert-preview-host');
+      const certSection = document.getElementById('doc-cert-section-card');
+
+      if (cardHost) {
+        cardHost.innerHTML = docData.isChild ? CarteirinhaInfantilTemplate(docData) : CarteirinhaTemplate(docData);
+      }
+      if (certSection) {
+        certSection.classList.toggle('hidden', docData.isChild);
+      }
+      if (certHost && !docData.isChild) {
+        certHost.innerHTML = CertificadoTemplate(docData);
+      }
+      const presSection = document.getElementById('doc-pres-section-card');
+      const presHost = document.getElementById('member-pres-preview-host');
+      if (presSection) presSection.classList.toggle('hidden', !docData.presentedInChurch);
+      if (presHost && docData.presentedInChurch) {
+        presHost.innerHTML = CertificadoApresentacaoTemplate(docData);
+      }
+
+      const histEl = document.getElementById('doc-history-list');
+      const hist = (target.documents && Array.isArray(target.documents.history)) ? target.documents.history : [];
+      if (histEl) {
+        histEl.innerHTML = hist.length === 0
           ? '<p class="text-slate-600 italic">Nenhum registro de emissão ainda.</p>'
           : hist.map(h => `
               <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
@@ -5712,8 +5764,6 @@ service cloud.firestore {
       }
     }
 
-    async function handleLogin(e) {
-      e.preventDefault();
     function checkLoginRateLimit() {
       try {
         const g = JSON.parse(localStorage.getItem(LOGIN_GUARD_KEY) || '{}');
