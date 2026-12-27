@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
@@ -750,7 +750,7 @@
       </button>
       <button id="nav-tab-admin" data-tab="admin" onclick="switchTab('admin')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-indigo-700 hover:text-indigo-900 whitespace-nowrap transition cursor-pointer">
         <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-        <span>Painel ADM</span>
+        <span>Gestão de Membros</span>
         <span id="badge-admin-members" class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-indigo-100 text-indigo-700">0</span>
       </button>
     </div>
@@ -2416,6 +2416,105 @@
         </button>
       </div>
 
+      <!-- 1. VISÃO EXECUTIVA DA IGREJA (6 KPIs) -->
+      <div id="dash-exec-kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+
+      <!-- 2. FUNÇÕES ECLESIÁSTICAS (CARGOS) & ÁREAS DE ATUAÇÃO -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="card p-5 sm:p-6 lg:col-span-5 border-t-4 border-t-[#EA580C] space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-[#EA580C] flex items-center gap-2">
+                <i data-lucide="award" class="w-4 h-4"></i> Funções &amp; Cargos Eclesiásticos
+              </h3>
+              <p class="text-xs text-slate-500">Distribuição dos membros ativos por cargo na igreja.</p>
+            </div>
+            <span id="dash-cargos-badge" class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-orange-50 text-[#EA580C] border border-orange-200">0 cargos</span>
+          </div>
+          <div class="h-56">
+            <canvas id="chart-adm-cargos"></canvas>
+          </div>
+          <div id="dash-cargos-pills" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100"></div>
+        </div>
+
+        <div class="card p-5 sm:p-6 lg:col-span-7 border-t-4 border-t-indigo-600 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-indigo-700 flex items-center gap-2">
+                <i data-lucide="hand-heart" class="w-4 h-4"></i> Mapa de Dons &amp; Áreas de Atuação
+              </h3>
+              <p class="text-xs text-slate-500">Onde os membros gostam de servir (Ensino, Louvor, Intercessão, Ação Social...).</p>
+            </div>
+            <span id="dash-areas-badge" class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">0 engajados</span>
+          </div>
+          <div class="h-56">
+            <canvas id="chart-adm-service-areas"></canvas>
+          </div>
+          <div id="dash-no-area-note" class="text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200"></div>
+        </div>
+      </div>
+
+      <!-- 3. PERFIL CIVIL, TEMPO DE CASA & MARCOS SACRAMENTAIS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="card p-5 sm:p-6 lg:col-span-4 border-t-4 border-t-amber-500 space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="heart-handshake" class="w-4 h-4 text-amber-500"></i> Estado Civil &amp; Família
+            </h3>
+            <p class="text-xs text-slate-500">Base para encontros de casais, jovens e cuidado pastoral.</p>
+          </div>
+          <div class="h-52">
+            <canvas id="chart-adm-marital"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-5 sm:p-6 lg:col-span-4 border-t-4 border-t-emerald-500 space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-emerald-600"></i> Tempo de Casa &amp; Origem
+            </h3>
+            <p class="text-xs text-slate-500">Maturidade de caminhada e membros nascidos/vindos de fora.</p>
+          </div>
+          <div class="h-44">
+            <canvas id="chart-adm-tenure"></canvas>
+          </div>
+          <div id="dash-origin-pills" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+        </div>
+
+        <div class="card p-5 sm:p-6 lg:col-span-4 border-t-4 border-t-sky-500 space-y-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-sky-600"></i> Batismo, Apresentação &amp; Unções
+            </h3>
+            <p class="text-xs text-slate-500">Panorama sacramental e consagrações registradas.</p>
+          </div>
+          <div id="dash-sacramental-summary" class="space-y-2.5 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- 4. SAÚDE CADASTRAL & DOCUMENTAÇÃO -->
+      <div class="card p-5 sm:p-6 border-t-4 border-t-slate-700 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-4 h-4 text-[#EA580C]"></i> Saúde Cadastral &amp; Documentação Oficial
+            </h3>
+            <p class="text-xs text-slate-500">Acompanhe a completude dos 8 dados obrigatórios da ficha e pendências para emissão de documentos.</p>
+          </div>
+          <span id="dash-health-pct-badge" class="px-3 py-1 text-xs font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0% completo</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+          <div id="dash-health-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="dash-health-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div id="dash-docs-overview" class="lg:col-span-4 space-y-2"></div>
+          <div class="lg:col-span-8 space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800">Membros com Ficha Incompleta (Clique para completar)</h4>
+            <div id="dash-incomplete-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-52 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
       <!-- ANALYTICS DE USO & ENGAJAMENTO (QUEM LÊ MAIS, COMPARTILHA E INTERAGE) -->
       <div class="card p-5 sm:p-6 border-t-4 border-t-indigo-600 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2762,7 +2861,7 @@
           <button type="button" onclick="switchTab('members'); toggleMobileMoreDrawer(false);" class="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-[11px] font-bold text-center cursor-pointer">Membros</button>
           <button type="button" onclick="switchTab('adm-docs'); toggleMobileMoreDrawer(false);" class="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-[11px] font-bold text-center cursor-pointer">Gestão Docs</button>
           <button type="button" onclick="switchTab('dashboard'); toggleMobileMoreDrawer(false);" class="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-[11px] font-bold text-center cursor-pointer">Dashboard Membros</button>
-          <button type="button" onclick="switchTab('admin'); toggleMobileMoreDrawer(false);" class="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-[11px] font-bold text-center cursor-pointer">Painel ADM</button>
+          <button type="button" onclick="switchTab('admin'); toggleMobileMoreDrawer(false);" class="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-[11px] font-bold text-center cursor-pointer">Gestão Membros</button>
         </div>
       </div>
 
@@ -5293,154 +5392,6 @@
         const sel = document.getElementById(id);
         if (!sel) return;
         const prev = sel.value;
-        sel.innerHTML = cargos.map(c => `<option value="${c}">${c}</option>`).join('');
-        if (prev && cargos.includes(prev)) sel.value = prev;
-        else if (id === 'adm-mem-cargo') sel.value = cargos[cargos.length - 1];
-      });
-    }
-
-    function getChurchRsvpMap() {
-      try { return JSON.parse(localStorage.getItem(CHURCH_RSVP_KEY) || '{}'); } catch { return {}; }
-    }
-    function saveChurchRsvpMap(map) {
-      localStorage.setItem(CHURCH_RSVP_KEY, JSON.stringify(map));
-      cloudWriteShared('rsvp', map);
-    }
-    function getEventRsvps(iso, eventId) {
-      return getChurchRsvpMap()[`${iso}::${eventId}`] || [];
-    }
-    function toggleChurchRsvp(iso, eventId) {
-      if (!currentUser) return;
-      const map = getChurchRsvpMap();
-      const key = `${iso}::${eventId}`;
-      const list = map[key] || [];
-      const idx = list.findIndex(u => u.username === currentUser.username);
-      if (idx === -1) {
-        list.push({ username: currentUser.username, name: currentUser.name });
-        showToast('Presença confirmada na agenda!');
-      } else {
-        list.splice(idx, 1);
-        showToast('Confirmação removida.');
-      }
-      map[key] = list;
-      saveChurchRsvpMap(map);
-      refreshAllUI();
-      if (!document.getElementById('tab-agenda').classList.contains('hidden')) renderSelectedDateDetails();
-    }
-
-    function isAdmin() {
-      return currentUser && currentUser.role === 'admin';
-    }
-
-    function getChurchEventsMap() {
-      try {
-        return JSON.parse(localStorage.getItem(CHURCH_EVENTS_KEY) || '{}');
-      } catch {
-        return {};
-      }
-    }
-    function saveChurchEventsMap(map) {
-      localStorage.setItem(CHURCH_EVENTS_KEY, JSON.stringify(map));
-      cloudWriteShared('events', map);
-    }
-
-    function getChurchRecurringList() {
-      try {
-        return JSON.parse(localStorage.getItem(CHURCH_RECURRING_KEY) || '[]');
-      } catch {
-        return [];
-      }
-    }
-    function saveChurchRecurringList(list) {
-      localStorage.setItem(CHURCH_RECURRING_KEY, JSON.stringify(list));
-      cloudWriteShared('recurring', list);
-    }
-
-    function getChurchEventsForDate(iso) {
-      const [y, m, d] = iso.split('-').map(Number);
-      const weekday = new Date(y, m - 1, d).getDay();
-      const single = (getChurchEventsMap()[iso] || []).map(e => ({ ...e, isRecurring: false }));
-      const recurring = getChurchRecurringList()
-        .filter(r => r.days.includes(weekday))
-        .map(r => ({ ...r, isRecurring: true }));
-      return [...recurring, ...single];
-    }
-
-    async function ensureDefaultAdmin() {
-      const users = getUsersMap();
-      if (!users['adm']) {
-        const passHash = await hashPassword('adm', 'admin123');
-        users['adm'] = {
-          username: 'adm',
-          name: 'Administrador',
-          role: 'admin',
-          passHash,
-          createdAt: todayISO()
-        };
-        saveUsersMap(users);
-      }
-    }
-
-    function getUserStorageKey(username) {
-      return `painel_biblico_acf_data_${username}`;
-    }
-
-    async function hashPassword(username, password) {
-      const text = `${username.toLowerCase()}::${password}::acf_salt`;
-      if (window.crypto && window.crypto.subtle) {
-        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-      // Deterministic fallback for non-secure contexts
-      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text.charCodeAt(i);
-        h1 = Math.imul(h1 ^ ch, 2654435761);
-        h2 = Math.imul(h2 ^ ch, 1597334677);
-      }
-      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
-    }
-
-    function getUsersMap() {
-      try {
-        return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
-      } catch {
-        return {};
-      }
-    }
-    function saveUsersMap(map) {
-      safeStorageSet(USERS_KEY, JSON.stringify(map));
-      cloudWriteShared('users', map);
-    }
-
-    function switchAuthMode(mode = 'login') {
-      const loginForm = document.getElementById('login-form');
-      const regForm = document.getElementById('register-form');
-      const tabLogin = document.getElementById('auth-tab-login');
-      const tabReg = document.getElementById('auth-tab-register');
-      const authErr = document.getElementById('auth-error');
-      const authOk = document.getElementById('auth-success');
-      if (authErr) authErr.classList.add('hidden');
-      if (authOk) authOk.classList.add('hidden');
-
-      const isReg = mode === 'register';
-      if (loginForm) loginForm.classList.toggle('hidden', isReg);
-      if (regForm) regForm.classList.toggle('hidden', !isReg);
-
-      if (tabLogin && tabReg) {
-        tabLogin.className = isReg
-          ? 'py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition cursor-pointer'
-          : 'py-2 text-xs font-semibold rounded-lg bg-white text-[#EA580C] shadow-sm transition cursor-pointer';
-        tabReg.className = isReg
-          ? 'py-2 text-xs font-semibold rounded-lg bg-white text-[#EA580C] shadow-sm transition cursor-pointer'
-          : 'py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition cursor-pointer';
-      }
-    }
-
-    function showAuthError(msg) {
-      const ok = document.getElementById('auth-success');
       if (ok) ok.classList.add('hidden');
       const el = document.getElementById('auth-error');
       el.textContent = msg;
@@ -8644,9 +8595,276 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       return { cargos, allUsers, users, totalRsvps, activeToday, totalPrayers, enriched };
     }
 
+    let chartAdmCargos = null;
+    let chartAdmServiceAreas = null;
+    let chartAdmMarital = null;
+    let chartAdmTenure = null;
+
+    function renderAdminMemberInsights(enriched, allUsers) {
+      const active = enriched.filter(u => u.status !== 'inactive');
+      const totalAll = allUsers.length;
+      const pendingCount = allUsers.filter(u => u.status === 'pending').length;
+      const visitorsCount = active.filter(u => u.memberType === 'visitor' || String(u.cargo || '').toLowerCase() === 'visitante').length;
+      const baptizedCount = active.filter(u => !!(u.baptismDate || String(u.baptismPlace || '').trim())).length;
+      const anointedMembers = active.filter(u => Array.isArray(u.anointings) && u.anointings.length > 0);
+      const presentedCount = active.filter(u => !!u.presentedInChurch).length;
+      const completeProfiles = active.filter(u => getMissingMandatoryFields(u).length === 0);
+      const completePct = active.length > 0 ? Math.round((completeProfiles.length / active.length) * 100) : 0;
+      const avgTenureMonths = active.length > 0
+        ? Math.round(active.reduce((s, u) => s + getChurchTenure(u.joinedDate || u.createdAt).totalMonths, 0) / active.length)
+        : 0;
+      const avgTenureStr = avgTenureMonths >= 12 ? `${Math.floor(avgTenureMonths / 12)}a ${avgTenureMonths % 12}m` : `${avgTenureMonths}m`;
+
+      const kpiHost = document.getElementById('dash-exec-kpis');
+      if (kpiHost) {
+        const cards = [
+          { label: 'Total de Cadastros', val: totalAll, sub: `${active.length} ativos • ${visitorsCount} visit. • ${pendingCount} pend.`, color: '#4F46E5', border: 'border-l-indigo-600' },
+          { label: 'Batizados (Ativos)', val: baptizedCount, sub: `${active.length ? Math.round((baptizedCount / active.length) * 100) : 0}% dos ativos`, color: '#0284C7', border: 'border-l-sky-500' },
+          { label: 'Com Unção / Consagr.', val: anointedMembers.length, sub: `${anointedMembers.reduce((s, u) => s + u.anointings.length, 0)} unções registradas`, color: '#EA580C', border: 'border-l-[#EA580C]' },
+          { label: 'Ficha 100% Completa', val: `${completePct}%`, sub: `${completeProfiles.length} de ${active.length} ativos`, color: '#10B981', border: 'border-l-emerald-500' },
+          { label: 'Apresentados na Igreja', val: presentedCount, sub: 'Com certificado liberado', color: '#D97706', border: 'border-l-amber-500' },
+          { label: 'Tempo Médio de Casa', val: avgTenureStr, sub: `${active.filter(u => u.bornInChurch).length} nascidos na igreja`, color: '#8B5CF6', border: 'border-l-violet-500' }
+        ];
+        kpiHost.innerHTML = cards.map(c => `
+          <div class="card p-3.5 border-l-4 ${c.border}">
+            <span class="text-[11px] font-semibold text-slate-600 block truncate">${c.label}</span>
+            <div class="text-2xl font-bold mt-1" style="color:${c.color}">${c.val}</div>
+            <p class="text-[10px] text-slate-500 mt-0.5 truncate">${c.sub}</p>
+          </div>
+        `).join('');
+      }
+
+      const isDark = document.body.classList.contains('dark');
+      const tickColor = isDark ? '#94A3B8' : '#475569';
+      const gridColor = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.06)';
+      const palette = ['#EA580C', '#4F46E5', '#10B981', '#F59E0B', '#0EA5E9', '#EC4899', '#8B5CF6', '#14B8A6'];
+
+      // 2. Cargos Eclesiásticos
+      const cargoCounts = {};
+      active.forEach(u => {
+        const c = u.cargo || 'Membro';
+        cargoCounts[c] = (cargoCounts[c] || 0) + 1;
+      });
+      const cargoEntries = Object.entries(cargoCounts).sort((a, b) => b[1] - a[1]);
+      const cargosBadge = document.getElementById('dash-cargos-badge');
+      if (cargosBadge) cargosBadge.textContent = `${cargoEntries.length} funções`;
+      const cargosPills = document.getElementById('dash-cargos-pills');
+      if (cargosPills) {
+        cargosPills.innerHTML = cargoEntries.map(([name, cnt], idx) => `
+          <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-50 border border-slate-200 text-slate-700">
+            <span class="inline-block w-2 h-2 rounded-full mr-1" style="background:${palette[idx % palette.length]}"></span>
+            ${escapeHtml(name)}: <strong>${cnt}</strong>
+          </span>
+        `).join('');
+      }
+      const cargoCanvas = document.getElementById('chart-adm-cargos');
+      if (cargoCanvas && window.Chart) {
+        if (chartAdmCargos) chartAdmCargos.destroy();
+        chartAdmCargos = new Chart(cargoCanvas, {
+          type: 'doughnut',
+          data: {
+            labels: cargoEntries.map(e => e[0]),
+            datasets: [{ data: cargoEntries.map(e => e[1]), backgroundColor: cargoEntries.map((_, i) => palette[i % palette.length]), borderWidth: 1 }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '62%',
+            plugins: { legend: { position: 'right', labels: { color: tickColor, boxWidth: 10, font: { size: 11 } } } }
+          }
+        });
+      }
+
+      // 3. Áreas de Atuação / Dons
+      const areaCounts = {};
+      SERVICE_AREA_OPTIONS.forEach(a => { areaCounts[a] = 0; });
+      let withAreaCount = 0;
+      active.forEach(u => {
+        const areas = Array.isArray(u.serviceAreas) ? u.serviceAreas : [];
+        if (areas.length > 0) withAreaCount++;
+        areas.forEach(a => { areaCounts[a] = (areaCounts[a] || 0) + 1; });
+      });
+      const noAreaCount = active.length - withAreaCount;
+      const areasBadge = document.getElementById('dash-areas-badge');
+      if (areasBadge) areasBadge.textContent = `${withAreaCount} com área definida`;
+      const noAreaNote = document.getElementById('dash-no-area-note');
+      if (noAreaNote) {
+        noAreaNote.innerHTML = noAreaCount > 0
+          ? `💡 <strong>Oportunidade de Engajamento:</strong> ${noAreaCount} membro(s) ativo(s) ainda não selecionaram nenhuma área de atuação.`
+          : '🎉 Todos os membros ativos já escolheram pelo menos uma área de atuação!';
+      }
+      const areaEntries = Object.entries(areaCounts).sort((a, b) => b[1] - a[1]);
+      const areaCanvas = document.getElementById('chart-adm-service-areas');
+      if (areaCanvas && window.Chart) {
+        if (chartAdmServiceAreas) chartAdmServiceAreas.destroy();
+        chartAdmServiceAreas = new Chart(areaCanvas, {
+          type: 'bar',
+          data: {
+            labels: areaEntries.map(e => e[0]),
+            datasets: [{ label: 'Membros', data: areaEntries.map(e => e[1]), backgroundColor: '#4F46E5', borderRadius: 6 }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { beginAtZero: true, ticks: { color: tickColor, precision: 0 }, grid: { color: gridColor } },
+              y: { ticks: { color: tickColor, font: { size: 11 } }, grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      // 4. Estado Civil
+      const maritalCounts = {};
+      active.forEach(u => {
+        const m = String(u.maritalStatus || '').trim() || 'Não informado';
+        maritalCounts[m] = (maritalCounts[m] || 0) + 1;
+      });
+      const maritalEntries = Object.entries(maritalCounts).sort((a, b) => b[1] - a[1]);
+      const maritalCanvas = document.getElementById('chart-adm-marital');
+      if (maritalCanvas && window.Chart) {
+        if (chartAdmMarital) chartAdmMarital.destroy();
+        chartAdmMarital = new Chart(maritalCanvas, {
+          type: 'doughnut',
+          data: {
+            labels: maritalEntries.map(e => e[0]),
+            datasets: [{ data: maritalEntries.map(e => e[1]), backgroundColor: maritalEntries.map((_, i) => palette[(i + 3) % palette.length]), borderWidth: 1 }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '58%',
+            plugins: { legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 10, font: { size: 10 } } } }
+          }
+        });
+      }
+
+      // 5. Tempo de Casa & Origem
+      const tenureBuckets = [
+        { label: '< 1 ano', min: 0, max: 11, count: 0 },
+        { label: '1–3 anos', min: 12, max: 35, count: 0 },
+        { label: '3–5 anos', min: 36, max: 59, count: 0 },
+        { label: '5–10 anos', min: 60, max: 119, count: 0 },
+        { label: '10+ anos', min: 120, max: 9999, count: 0 }
+      ];
+      active.forEach(u => {
+        const m = getChurchTenure(u.joinedDate || u.createdAt).totalMonths;
+        const b = tenureBuckets.find(x => m >= x.min && m <= x.max);
+        if (b) b.count++;
+      });
+      const tenureCanvas = document.getElementById('chart-adm-tenure');
+      if (tenureCanvas && window.Chart) {
+        if (chartAdmTenure) chartAdmTenure.destroy();
+        chartAdmTenure = new Chart(tenureCanvas, {
+          type: 'bar',
+          data: {
+            labels: tenureBuckets.map(b => b.label),
+            datasets: [{ label: 'Membros', data: tenureBuckets.map(b => b.count), backgroundColor: '#10B981', borderRadius: 6 }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { ticks: { color: tickColor, font: { size: 10 } }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { color: tickColor, precision: 0 }, grid: { color: gridColor } }
+            }
+          }
+        });
+      }
+      const bornCount = active.filter(u => u.bornInChurch).length;
+      const transferCount = active.filter(u => !u.bornInChurch && String(u.originChurch || '').trim()).length;
+      const originEl = document.getElementById('dash-origin-pills');
+      if (originEl) {
+        originEl.innerHTML = `
+          <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">🌱 Nascidos: ${bornCount}</span>
+          <span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200 font-semibold">🏛️ Outra igreja: ${transferCount}</span>
+          <span class="px-2 py-0.5 rounded-full bg-orange-50 text-[#EA580C] border border-orange-200 font-semibold">✨ Novos / Local: ${Math.max(0, active.length - bornCount - transferCount)}</span>
+        `;
+      }
+
+      // 6. Marcos Sacramentais & Unções
+      const notBaptized = active.length - baptizedCount;
+      const anointTitles = {};
+      anointedMembers.forEach(u => {
+        u.anointings.forEach(a => {
+          const t = String(a.title || 'Consagração').trim();
+          anointTitles[t] = (anointTitles[t] || 0) + 1;
+        });
+      });
+      const topAnointings = Object.entries(anointTitles).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const sacEl = document.getElementById('dash-sacramental-summary');
+      if (sacEl) {
+        sacEl.innerHTML = `
+          <div class="p-2.5 rounded-xl bg-sky-50/70 border border-sky-200 flex items-center justify-between">
+            <span>💧 <strong>Batizados:</strong> ${baptizedCount}</span>
+            <span class="text-amber-800 font-semibold">Sem registro: ${notBaptized}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between">
+            <span>👶 <strong>Apresentados na Igreja:</strong></span>
+            <span class="font-bold text-emerald-800">${presentedCount}</span>
+          </div>
+          <div class="p-2.5 rounded-xl bg-orange-50/70 border border-orange-200 space-y-1.5">
+            <div class="font-bold text-[#EA580C]">🕊️ Unções / Consagrações (${anointedMembers.length} membros)</div>
+            <div class="flex flex-wrap gap-1">
+              ${topAnointings.length === 0
+                ? '<span class="text-slate-600 italic">Nenhuma unção cadastrada ainda.</span>'
+                : topAnointings.map(([t, c]) => `<span class="px-2 py-0.5 rounded-full bg-white border border-orange-200 text-[11px] font-semibold text-slate-700">${escapeHtml(t)}: ${c}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // 7. Saúde Cadastral & Documentação
+      const healthBadge = document.getElementById('dash-health-pct-badge');
+      const healthBar = document.getElementById('dash-health-bar');
+      if (healthBadge) healthBadge.textContent = `${completePct}% fichas completas`;
+      if (healthBar) healthBar.style.width = `${completePct}%`;
+
+      const eligDocs = active.filter(isEligibleForDocuments);
+      const adultDocs = eligDocs.filter(u => !isChildMember(u)).length;
+      const childDocs = eligDocs.filter(u => isChildMember(u)).length;
+      const docsOvEl = document.getElementById('dash-docs-overview');
+      if (docsOvEl) {
+        docsOvEl.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+            <div class="font-bold text-slate-800">🪪 Documentos Habilitados (${eligDocs.length})</div>
+            <div class="flex justify-between"><span>Cartão Adulto + Cert. Obreiro:</span><strong>${adultDocs}</strong></div>
+            <div class="flex justify-between"><span>Cartão Infantil:</span><strong>${childDocs}</strong></div>
+            <div class="flex justify-between"><span>Cert. Apresentação:</span><strong>${presentedCount}</strong></div>
+            <div class="flex justify-between text-slate-500"><span>Visitantes (restrito):</span><strong>${visitorsCount}</strong></div>
+          </div>
+        `;
+      }
+
+      const incomplete = active
+        .map(u => ({ u, missing: getMissingMandatoryFields(u) }))
+        .filter(x => x.missing.length > 0)
+        .sort((a, b) => b.missing.length - a.missing.length);
+      const incEl = document.getElementById('dash-incomplete-list');
+      if (incEl) {
+        incEl.innerHTML = incomplete.length === 0
+          ? '<p class="text-xs text-emerald-700 font-semibold col-span-full py-4">🎉 Todos os membros ativos estão com os 8 dados obrigatórios preenchidos!</p>'
+          : incomplete.map(({ u, missing }) => `
+              <div class="p-2.5 rounded-xl bg-amber-50/60 border border-amber-200 flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                  <p class="font-bold text-slate-800 truncate">${escapeHtml(u.name)}</p>
+                  <p class="text-[10px] text-amber-900 truncate">Faltam ${missing.length}: ${escapeHtml(missing.slice(0, 3).join(', '))}${missing.length > 3 ? '...' : ''}</p>
+                </div>
+                <button type="button" onclick="openEditMemberModal('${escapeHtml(u.username)}')" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 text-[11px] font-bold shrink-0 cursor-pointer">
+                  Editar
+                </button>
+              </div>
+            `).join('');
+      }
+    }
+
     function renderAdminDashboard() {
       if (!isAdmin()) return;
-      const { enriched } = getEnrichedAdminMembers();
+      const { enriched, allUsers } = getEnrichedAdminMembers();
+      renderAdminMemberInsights(enriched, allUsers);
       renderAdminEngagementAnalytics(enriched);
       renderAdminAgeGroups(enriched);
       renderAdminRetentionDashboard(enriched);
@@ -10730,8 +10948,10 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
           },
           {
             emoji: '🛡️',
-            title: 'Painel ADM & Configurações (Exclusivo ADM)',
-            desc: 'No Painel ADM você cadastra/edita membros (inclusive login, senha, foto e permissão ADM), gerencia cargos e publica eventos oficiais na agenda.',
+            title: 'Gestão de Membros &amp; Configurações (Exclusivo ADM)',
+            desc: 'Em Gestão de Membros você cadastra/edita membros (inclusive login, senha, foto e permissão ADM), gerencia cargos e aprova novos cadastros.',
+
+
             tip: '💡 Balão ADM: O ícone de engrenagem ⚙️ no topo dá acesso ao backup JSON e sincronização manual.'
           }
         );
