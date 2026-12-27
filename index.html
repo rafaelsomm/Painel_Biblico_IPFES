@@ -744,6 +744,10 @@
         <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
         <span>Arquitetura</span>
       </button>
+      <button id="nav-tab-dashboard" data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-indigo-700 hover:text-indigo-900 whitespace-nowrap transition cursor-pointer">
+        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+        <span>Dashboard Membros</span>
+      </button>
       <button id="nav-tab-admin" data-tab="admin" onclick="switchTab('admin')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-indigo-700 hover:text-indigo-900 whitespace-nowrap transition cursor-pointer">
         <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
         <span>Painel ADM</span>
@@ -2393,6 +2397,25 @@
         <div id="adm-members-activity-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
 
+    </section>
+
+    <!-- ==================== TAB 6B: DASHBOARD MEMBROS (ADM) ==================== -->
+    <section id="tab-dashboard" class="tab-panel hidden space-y-6">
+      <div class="card p-5 sm:p-6 border-l-4 border-l-indigo-600 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-indigo-700 flex items-center gap-2">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+            Dashboard de Membros &amp; Monitoramento (ADM)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Rankings de engajamento, faixa etária da igreja, retenção/inatividade e monitoramento do Firebase Firestore.
+          </p>
+        </div>
+        <button type="button" onclick="renderAdminDashboard()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Atualizar Dashboards
+        </button>
+      </div>
+
       <!-- ANALYTICS DE USO & ENGAJAMENTO (QUEM LÊ MAIS, COMPARTILHA E INTERAGE) -->
       <div class="card p-5 sm:p-6 border-t-4 border-t-indigo-600 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2735,9 +2758,10 @@
       <!-- Área ADM no celular -->
       <div id="mob-drawer-admin-group" class="hidden space-y-2 pt-2 border-t border-slate-200">
         <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Administração</p>
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-2 gap-2">
           <button type="button" onclick="switchTab('members'); toggleMobileMoreDrawer(false);" class="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-[11px] font-bold text-center cursor-pointer">Membros</button>
           <button type="button" onclick="switchTab('adm-docs'); toggleMobileMoreDrawer(false);" class="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-[11px] font-bold text-center cursor-pointer">Gestão Docs</button>
+          <button type="button" onclick="switchTab('dashboard'); toggleMobileMoreDrawer(false);" class="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-[11px] font-bold text-center cursor-pointer">Dashboard Membros</button>
           <button type="button" onclick="switchTab('admin'); toggleMobileMoreDrawer(false);" class="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-[11px] font-bold text-center cursor-pointer">Painel ADM</button>
         </div>
       </div>
@@ -4276,6 +4300,7 @@
         });
         lastAdminUserSyncAt = Date.now();
         if (!document.getElementById('tab-admin').classList.contains('hidden')) renderAdminPanel();
+        if (!document.getElementById('tab-dashboard').classList.contains('hidden')) renderAdminDashboard();
         if (!document.getElementById('tab-adm-docs').classList.contains('hidden')) renderAdminDocumentsManager();
         const bAdmDocs = document.getElementById('badge-adm-docs'); if (bAdmDocs) bAdmDocs.textContent = Object.values(getUsersMap()).filter(isEligibleForDocuments).length;
         if (!document.getElementById('tab-members').classList.contains('hidden')) renderMembersDirectory();
@@ -5455,57 +5480,6 @@
       showToast(`Bem-vindo(a) de volta, ${user.name}!`);
     }
 
-    let pendingRegPhotoDataUrl = '';
-
-    function previewRegisterPhoto(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const size = 128;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          const minDim = Math.min(img.width, img.height);
-          const sx = (img.width - minDim) / 2;
-          const sy = (img.height - minDim) / 2;
-          ctx.drawImage(img, sx, sy, minDim, minDim, 0, 0, size, size);
-          pendingRegPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.72);
-          const prev = document.getElementById('reg-photo-preview');
-          if (prev) prev.innerHTML = `<img src="${pendingRegPhotoDataUrl}" class="w-full h-full object-cover" />`;
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function buildBaseUsernameFromName(fullName) {
-      const cleaned = String(fullName || '')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .trim();
-      const parts = cleaned.split(/\s+/).filter(Boolean);
-      if (parts.length === 0) return '';
-      if (parts.length === 1) return parts[0];
-      return `${parts[0]}.${parts[parts.length - 1]}`;
-    }
-
-    function generateAutoUsername(fullName, usersMap) {
-      const base = buildBaseUsernameFromName(fullName) || 'membro';
-      let candidate = base;
-      let suffix = 2;
-      while (usersMap[candidate]) {
-        candidate = `${base}${suffix}`;
-        suffix++;
-      }
-      return candidate;
-    }
-
     function generateNextMatricula(usersMap) {
       const used = new Set();
       let maxNum = 0;
@@ -5641,6 +5615,7 @@
       if (typeof syncDocumentsNavVisibility === 'function') syncDocumentsNavVisibility();
       const admDocsBtn = document.getElementById('nav-tab-adm-docs'); if (admDocsBtn) admDocsBtn.classList.toggle('hidden', !isAdmin());
       const archBtn = document.getElementById('nav-tab-arch'); if (archBtn) archBtn.classList.toggle('hidden', !isAdmin());
+      const dashBtn = document.getElementById('nav-tab-dashboard'); if (dashBtn) dashBtn.classList.toggle('hidden', !isAdmin());
       const mobAdm = document.getElementById('mob-drawer-admin-group'); if (mobAdm) mobAdm.classList.toggle('hidden', !isAdmin());
       refreshAllUI();
       maybeShowWelcomeTour();
@@ -5976,6 +5951,7 @@
       const mobDocBtn = document.getElementById('mob-drawer-docs'); if (mobDocBtn) mobDocBtn.classList.add('hidden');
       const admDocsBtn = document.getElementById('nav-tab-adm-docs'); if (admDocsBtn) admDocsBtn.classList.add('hidden');
       const archBtn = document.getElementById('nav-tab-arch'); if (archBtn) archBtn.classList.add('hidden');
+      const dashBtn = document.getElementById('nav-tab-dashboard'); if (dashBtn) dashBtn.classList.add('hidden');
       const mobAdm = document.getElementById('mob-drawer-admin-group'); if (mobAdm) mobAdm.classList.add('hidden');
       switchTab('overview');
       document.getElementById('auth-overlay').classList.remove('hidden');
@@ -6051,7 +6027,7 @@
     }
 
     function switchTab(tabId) {
-      if ((tabId === 'admin' || tabId === 'members' || tabId === 'adm-docs' || tabId === 'arch') && !isAdmin()) {
+      if ((tabId === 'admin' || tabId === 'dashboard' || tabId === 'members' || tabId === 'adm-docs' || tabId === 'arch') && !isAdmin()) {
         showToast('Acesso restrito ao administrador.');
         return;
       }
@@ -6080,6 +6056,10 @@
       if (tabId === 'documents') renderMyDocumentsTab();
       if (tabId === 'adm-docs' && isAdmin()) renderAdminDocumentsManager();
       if (tabId === 'arch' && isAdmin()) renderAdminArchitectureConsole();
+      if (tabId === 'dashboard' && isAdmin()) {
+        renderAdminDashboard();
+        syncAllUsersDataForAdmin(false);
+      }
       if (tabId === 'admin' && isAdmin()) {
         renderAdminPanel();
         syncAllUsersDataForAdmin(false);
@@ -8324,6 +8304,7 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       if (!isAdmin()) return;
       if (typeof pullCloudDataNow === 'function') {
         await pullCloudDataNow(false, true);
+      if (!document.getElementById('tab-dashboard').classList.contains('hidden')) renderAdminDashboard();
       }
       renderAdminPanel();
       showToast('Sincronização com o Firebase concluída!');
@@ -8334,6 +8315,9 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       localStorage.setItem(FB_METRICS_KEY, JSON.stringify({ date: today, serverReads: 0, cacheHits: 0, serverWrites: 0, lastSyncAt: Date.now() }));
       renderAdminFirebaseMonitor();
       showToast('Contadores locais de hoje zerados.');
+
+
+
     }
 
     function renderAdminFirebaseMonitor() {
@@ -8641,6 +8625,36 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       }
     }
 
+    function getEnrichedAdminMembers() {
+      const cargos = getChurchCargos();
+      const allUsers = Object.values(getUsersMap());
+      const users = allUsers.filter(u => u.status !== 'pending');
+      const rsvpMap = getChurchRsvpMap();
+      const totalRsvps = Object.values(rsvpMap).reduce((sum, arr) => sum + arr.length, 0);
+
+      let activeToday = 0;
+      let totalPrayers = 0;
+      const enriched = users.map(u => {
+        const stats = getMemberStats(u.username);
+        if (stats.readToday) activeToday++;
+        totalPrayers += stats.prayers;
+        const rsvpCount = Object.values(rsvpMap).filter(arr => arr.some(x => x.username === u.username)).length;
+        return { ...u, cargo: u.cargo || (u.username === 'adm' ? cargos[0] : cargos[cargos.length - 1]), stats, rsvpCount };
+      });
+      return { cargos, allUsers, users, totalRsvps, activeToday, totalPrayers, enriched };
+    }
+
+    function renderAdminDashboard() {
+      if (!isAdmin()) return;
+      const { enriched } = getEnrichedAdminMembers();
+      renderAdminEngagementAnalytics(enriched);
+      renderAdminAgeGroups(enriched);
+      renderAdminRetentionDashboard(enriched);
+      renderAdminFirebaseMonitor();
+      showToast('Contadores locais de hoje zerados.');
+      lucide.createIcons();
+    }
+
     function renderAdminPanel() {
       if (!isAdmin()) return;
       syncCargoSelects();
@@ -8775,10 +8789,10 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
           </div>
         </div>
       `}).join('');
-      renderAdminEngagementAnalytics(enriched);
-      renderAdminAgeGroups(enriched);
-      renderAdminRetentionDashboard(enriched);
-      renderAdminFirebaseMonitor();
+      if (!document.getElementById('tab-dashboard').classList.contains('hidden')) renderAdminDashboard();
+
+
+
       lucide.createIcons();
     }
 
