@@ -154,7 +154,7 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
     .logo-3d:hover {
-      transform: translateY(-2px) scale(1.03);
+      
     }
     #auth-overlay > div {
       box-shadow:
@@ -180,7 +180,7 @@
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.18s ease;
     }
     button[type="submit"]:hover, button.bg-\[\#EA580C\]:hover {
-      transform: translateY(-1px);
+      
       box-shadow: 0 12px 22px -6px rgba(234, 88, 12, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
     button[type="submit"]:active, button.bg-\[\#EA580C\]:active {
@@ -240,7 +240,7 @@
       background: #FFFFFF;
       border-color: rgba(234, 88, 12, 0.18);
       box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      transform: translateY(-1px);
+      
     }
     .tab-btn.active {
       color: #C2410C !important;
@@ -251,7 +251,7 @@
         0 10px 20px -8px rgba(234, 88, 12, 0.28),
         0 3px 8px -2px rgba(15, 23, 42, 0.06),
         inset 0 1px 0 rgba(255, 255, 255, 1) !important;
-      transform: translateY(-1px);
+      
       font-weight: 700 !important;
     }
     .card {
@@ -598,106 +598,6 @@
     body.dark ::-webkit-scrollbar-track { background: #0F172A; }
     body.dark ::-webkit-scrollbar-thumb { background: #334155; }
     body.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
-    /* ==================== GLOBAL 3D FLOATING UI (MOUSE + TOUCH) ==================== */
-    main, #auth-overlay, .tab-panel, #arch-summary-grid, #arch-flows-grid, #arch-risks-grid {
-      perspective: 1200px;
-    }
-    .card,
-    .arch-card,
-    .arch-summary-card,
-    .arch-risk-card,
-    #auth-overlay > div,
-    .logo-3d {
-      --rx: 0deg;
-      --ry: 0deg;
-      transform-style: preserve-3d;
-      will-change: transform, box-shadow;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease, background-color 0.25s ease !important;
-    }
-    .card:hover,
-    .card.touch-float-active,
-    .arch-card:hover,
-    .arch-card.touch-float-active,
-    .arch-summary-card:hover,
-    .arch-summary-card.touch-float-active,
-    .arch-risk-card:hover,
-    .arch-risk-card.touch-float-active,
-    #auth-overlay > div:hover,
-    #auth-overlay > div.touch-float-active {
-      transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(14px) scale(1.008);
-      box-shadow:
-        0 24px 44px -16px rgba(15, 23, 42, 0.16),
-        0 10px 22px -10px rgba(234, 88, 12, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 1) !important;
-      border-color: rgba(234, 88, 12, 0.22) !important;
-    }
-    body.dark .card:hover,
-    body.dark .card.touch-float-active,
-    body.dark .arch-card:hover,
-    body.dark .arch-card.touch-float-active,
-    body.dark .arch-summary-card:hover,
-    body.dark .arch-summary-card.touch-float-active,
-    body.dark .arch-risk-card:hover,
-    body.dark .arch-risk-card.touch-float-active,
-    body.dark #auth-overlay > div:hover,
-    body.dark #auth-overlay > div.touch-float-active {
-      box-shadow:
-        0 26px 48px -14px rgba(0, 0, 0, 0.78),
-        0 10px 24px -10px rgba(251, 146, 60, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
-      border-color: rgba(251, 146, 60, 0.34) !important;
-    }
-    button:not(.arch-node),
-    .tab-btn,
-    .mob-nav-btn,
-    a[class*="rounded"] {
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease !important;
-    }
-    button:not(:disabled):hover,
-    button:not(:disabled).touch-float-active,
-    .tab-btn:hover,
-    .tab-btn.touch-float-active,
-    .mob-nav-btn:hover,
-    .mob-nav-btn.touch-float-active,
-    a[class*="rounded"]:hover,
-    a[class*="rounded"].touch-float-active,
-    .logo-3d:hover,
-    .logo-3d.touch-float-active {
-      transform: translateZ(10px) scale(1.022) !important;
-      box-shadow:
-        0 14px 24px -10px rgba(15, 23, 42, 0.18),
-        0 6px 12px -6px rgba(234, 88, 12, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-    button:not(:disabled).touch-float-active,
-    .tab-btn.touch-float-active,
-    .mob-nav-btn.touch-float-active,
-    a[class*="rounded"].touch-float-active,
-    .logo-3d.touch-float-active {
-      transform: translateY(-4px) scale(1.025) !important;
-    }
-    button:not(:disabled):active,
-    .tab-btn:active,
-    .mob-nav-btn:active,
-    a[class*="rounded"]:active {
-      transform: translateY(1px) scale(0.985) !important;
-    }
-    /* Manter documentos oficiais planos para visualização e exportação nítida */
-    #member-card-preview-host,
-    #member-cert-preview-host,
-    #member-pres-preview-host,
-    #render-member-card-node,
-    #render-member-cert-node,
-    #render-member-pres-node,
-    #arch-frame:hover {
-      transform: none !important;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .card, .arch-card, .arch-summary-card, .arch-risk-card, button, .tab-btn, .mob-nav-btn, a[class*="rounded"] {
-        transition: none !important;
-        transform: none !important;
-      }
-    }
   </style>
 </head>
 <body class="font-sans antialiased min-h-[100dvh] flex flex-col">
@@ -11480,95 +11380,7 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
         `<span class="w-2 h-2 rounded-full transition ${idx === tourStepIdx ? 'bg-[#EA580C] scale-125' : 'bg-slate-300'}"></span>`
       ).join('');
     }
-
-    function initGlobal3DFloat() {
-      const cardSel = '.card, .arch-card, .arch-summary-card, .arch-risk-card, #auth-overlay > div';
-      const floatSel = '.card, .arch-card, .arch-summary-card, .arch-risk-card, #auth-overlay > div, button:not(:disabled), .tab-btn, .mob-nav-btn, .logo-3d, a[class*="rounded"]';
-      let activeCard = null;
-      let touchEl = null;
-      let touchTimer = null;
-
-      const isInsideExcluded = (el) => !!(el && el.closest && (el.closest('#render-member-card-node, #render-member-cert-node, #render-member-pres-node, #arch-map-svg') || el.classList?.contains('arch-frame')));
-
-      const applyTilt = (el, clientX, clientY) => {
-        if (!el || isInsideExcluded(el)) return;
-        const rect = el.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        const nx = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width - 0.5) * 2));
-        const ny = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height - 0.5) * 2));
-        el.style.setProperty('--rx', `${(-ny * 2.6).toFixed(2)}deg`);
-        el.style.setProperty('--ry', `${(nx * 2.6).toFixed(2)}deg`);
-      };
-
-      const resetTilt = (el) => {
-        if (!el) return;
-        el.style.setProperty('--rx', '0deg');
-        el.style.setProperty('--ry', '0deg');
-      };
-
-      document.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const card = e.target.closest ? e.target.closest(cardSel) : null;
-        if (activeCard && activeCard !== card) resetTilt(activeCard);
-        if (card && !isInsideExcluded(card)) {
-          activeCard = card;
-          applyTilt(card, e.clientX, e.clientY);
-        } else {
-          activeCard = null;
-        }
-      }, { passive: true });
-
-      document.addEventListener('pointerout', (e) => {
-        if (e.pointerType !== 'mouse' || !activeCard) return;
-        if (!e.relatedTarget || !activeCard.contains(e.relatedTarget)) {
-          resetTilt(activeCard);
-          activeCard = null;
-        }
-      }, { passive: true });
-
-      const activateTouch = (target, touch) => {
-        if (touchTimer) { clearTimeout(touchTimer); touchTimer = null; }
-        const el = target && target.closest ? target.closest(floatSel) : null;
-        if (touchEl && touchEl !== el) {
-          touchEl.classList.remove('touch-float-active');
-          resetTilt(touchEl);
-        }
-        if (el && !isInsideExcluded(el)) {
-          touchEl = el;
-          el.classList.add('touch-float-active');
-          if (touch && el.matches(cardSel)) applyTilt(el, touch.clientX, touch.clientY);
-        } else {
-          touchEl = null;
-        }
-      };
-
-      document.addEventListener('touchstart', (e) => {
-        activateTouch(e.target, e.touches && e.touches[0]);
-      }, { passive: true });
-
-      document.addEventListener('touchmove', (e) => {
-        const t = e.touches && e.touches[0];
-        if (!t) return;
-        const under = document.elementFromPoint(t.clientX, t.clientY);
-        activateTouch(under || e.target, t);
-      }, { passive: true });
-
-      const releaseTouch = () => {
-        const el = touchEl;
-        if (!el) return;
-        touchTimer = setTimeout(() => {
-          el.classList.remove('touch-float-active');
-          resetTilt(el);
-          if (touchEl === el) touchEl = null;
-        }, 180);
-      };
-
-      document.addEventListener('touchend', releaseTouch, { passive: true });
-      document.addEventListener('touchcancel', releaseTouch, { passive: true });
-    }
-
     window.addEventListener('DOMContentLoaded', async () => {
-      initGlobal3DFloat();
       applyTheme(localStorage.getItem(THEME_KEY) || 'light');
       await initCloudSync();
       await ensureDefaultAdmin();
