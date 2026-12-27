@@ -5392,7 +5392,154 @@
         const sel = document.getElementById(id);
         if (!sel) return;
         const prev = sel.value;
-      if (ok) ok.classList.add('hidden');
+        sel.innerHTML = cargos.map(c => `<option value="${c}">${c}</option>`).join('');
+        if (prev && cargos.includes(prev)) sel.value = prev;
+        else if (id === 'adm-mem-cargo') sel.value = cargos[cargos.length - 1];
+      });
+    }
+
+    function getChurchRsvpMap() {
+      try { return JSON.parse(localStorage.getItem(CHURCH_RSVP_KEY) || '{}'); } catch { return {}; }
+    }
+    function saveChurchRsvpMap(map) {
+      localStorage.setItem(CHURCH_RSVP_KEY, JSON.stringify(map));
+      cloudWriteShared('rsvp', map);
+    }
+    function getEventRsvps(iso, eventId) {
+      return getChurchRsvpMap()[`${iso}::${eventId}`] || [];
+    }
+    function toggleChurchRsvp(iso, eventId) {
+      if (!currentUser) return;
+      const map = getChurchRsvpMap();
+      const key = `${iso}::${eventId}`;
+      const list = map[key] || [];
+      const idx = list.findIndex(u => u.username === currentUser.username);
+      if (idx === -1) {
+        list.push({ username: currentUser.username, name: currentUser.name });
+        showToast('Presença confirmada na agenda!');
+      } else {
+        list.splice(idx, 1);
+        showToast('Confirmação removida.');
+      }
+      map[key] = list;
+      saveChurchRsvpMap(map);
+      refreshAllUI();
+      if (!document.getElementById('tab-agenda').classList.contains('hidden')) renderSelectedDateDetails();
+    }
+
+    function isAdmin() {
+      return currentUser && currentUser.role === 'admin';
+    }
+
+    function getChurchEventsMap() {
+      try {
+        return JSON.parse(localStorage.getItem(CHURCH_EVENTS_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+    function saveChurchEventsMap(map) {
+      localStorage.setItem(CHURCH_EVENTS_KEY, JSON.stringify(map));
+      cloudWriteShared('events', map);
+    }
+
+    function getChurchRecurringList() {
+      try {
+        return JSON.parse(localStorage.getItem(CHURCH_RECURRING_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+    function saveChurchRecurringList(list) {
+      localStorage.setItem(CHURCH_RECURRING_KEY, JSON.stringify(list));
+      cloudWriteShared('recurring', list);
+    }
+
+    function getChurchEventsForDate(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const weekday = new Date(y, m - 1, d).getDay();
+      const single = (getChurchEventsMap()[iso] || []).map(e => ({ ...e, isRecurring: false }));
+      const recurring = getChurchRecurringList()
+        .filter(r => r.days.includes(weekday))
+        .map(r => ({ ...r, isRecurring: true }));
+      return [...recurring, ...single];
+    }
+
+    async function ensureDefaultAdmin() {
+      const users = getUsersMap();
+      if (!users['adm']) {
+        const passHash = await hashPassword('adm', 'admin123');
+        users['adm'] = {
+          username: 'adm',
+          name: 'Administrador',
+          role: 'admin',
+          passHash,
+          createdAt: todayISO()
+        };
+        saveUsersMap(users);
+      }
+    }
+
+    function getUserStorageKey(username) {
+      return `painel_biblico_acf_data_${username}`;
+    }
+
+    async function hashPassword(username, password) {
+      const text = `${username.toLowerCase()}::${password}::acf_salt`;
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      // Deterministic fallback for non-secure contexts
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    function getUsersMap() {
+      try {
+        return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+    function saveUsersMap(map) {
+      safeStorageSet(USERS_KEY, JSON.stringify(map));
+      cloudWriteShared('users', map);
+    }
+
+    function switchAuthMode(mode = 'login') {
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const tabLogin = document.getElementById('auth-tab-login');
+      const tabReg = document.getElementById('auth-tab-register');
+      const authErr = document.getElementById('auth-error');
+      const authOk = document.getElementById('auth-success');
+      if (authErr) authErr.classList.add('hidden');
+      if (authOk) authOk.classList.add('hidden');
+
+      const isReg = mode === 'register';
+      if (loginForm) loginForm.classList.toggle('hidden', isReg);
+      if (regForm) regForm.classList.toggle('hidden', !isReg);
+
+      if (tabLogin && tabReg) {
+        tabLogin.className = isReg
+          ? 'py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition cursor-pointer'
+          : 'py-2 text-xs font-semibold rounded-lg bg-white text-[#EA580C] shadow-sm transition cursor-pointer';
+        tabReg.className = isReg
+          ? 'py-2 text-xs font-semibold rounded-lg bg-white text-[#EA580C] shadow-sm transition cursor-pointer'
+          : 'py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-700 transition cursor-pointer';
+      }
+    }
+
+    function showAuthError(msg) {
+      const ok = document.getElementById('auth-success');
       const el = document.getElementById('auth-error');
       el.textContent = msg;
       el.classList.remove('hidden');
@@ -8869,7 +9016,6 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       renderAdminAgeGroups(enriched);
       renderAdminRetentionDashboard(enriched);
       renderAdminFirebaseMonitor();
-      showToast('Contadores locais de hoje zerados.');
       lucide.createIcons();
     }
 
