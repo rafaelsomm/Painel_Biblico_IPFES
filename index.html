@@ -17,6 +17,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" integrity="sha384-ZaR6mWzmJtrRibZ1Vm7SoHFr8OXjyAuGAXalGDKqbxFT18oi/z+oZLIRFkpeNor1" crossorigin="anonymous"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" integrity="sha384-I1LYojsZ5RM1cOda44Z2h42Qa6YfsQ1XkXxREnhp4ueYBR/4d1pG1K+NZM537Vsj" crossorigin="anonymous"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" integrity="sha384-Ke0FJhH7LyRqDxZ0wt+/OXV38yfQVu7g9VPEEGjYmB4RVOY/ta04uecRhsMwT7V3" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -4277,6 +4278,7 @@ service cloud.firestore {
     };
 
     let cloudDb = null;
+    let cloudAuth = null;
     let cloudConnected = false;
     const CLOUD_SHARED_COL = 'painel_biblico_acf';
     const CLOUD_USERS_DATA_COL = 'painel_biblico_acf_user_data';
@@ -4723,6 +4725,10 @@ service cloud.firestore {
           return;
         }
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        if (typeof firebase.auth === 'function') {
+          cloudAuth = firebase.auth();
+          try { await cloudAuth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); } catch {}
+        }
         cloudDb = firebase.firestore();
         try {
           await cloudDb.enablePersistence({ synchronizeTabs: true });
@@ -5787,6 +5793,37 @@ service cloud.firestore {
       } catch {}
     }
 
+    function toFirebaseAuthEmail(username) {
+      const clean = String(username || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+      return `${clean || 'usuario'}@ipfes.app`;
+    }
+
+    async function ensureFirebaseAuthOnLogin(username, pass, legacyMatched) {
+      const auth = cloudAuth || (window.firebase && typeof firebase.auth === 'function' ? firebase.auth() : null);
+      if (!auth || navigator.onLine === false) return { authenticated: false, uid: null };
+      const authEmail = toFirebaseAuthEmail(username);
+      try {
+        const cred = await auth.signInWithEmailAndPassword(authEmail, pass);
+        return { authenticated: true, uid: cred.user ? cred.user.uid : null };
+      } catch (err) {
+        const code = err?.code || '';
+        const canMigrate = legacyMatched && pass.length >= 6 && (
+          code === 'auth/user-not-found' ||
+          code === 'auth/invalid-credential' ||
+          code === 'auth/invalid-login-credentials'
+        );
+        if (canMigrate) {
+          try {
+            const cred = await auth.createUserWithEmailAndPassword(authEmail, pass);
+            return { authenticated: true, uid: cred.user ? cred.user.uid : null, migrated: true };
+          } catch (createErr) {
+            console.warn('Migração Firebase Auth pendente:', createErr?.code || createErr?.message);
+          }
+        }
+        return { authenticated: false, uid: null, code };
+      }
+    }
+
     async function handleLogin(e) {
       e.preventDefault();
       const waitSec = checkLoginRateLimit();
@@ -5808,16 +5845,26 @@ service cloud.firestore {
       if (user.status === 'inactive') return showAuthError('Esta conta está INATIVA. Procure a administração da igreja.');
 
       const passHash = await hashPassword(username, pass);
-      if (passHash !== user.passHash) {
+      const legacyMatched = passHash === user.passHash;
+      const authRes = await ensureFirebaseAuthOnLogin(username, pass, legacyMatched);
+      if (!authRes.authenticated && !legacyMatched) {
         recordLoginAttempt(false);
         return showAuthError('Senha incorreta. Tente novamente.');
       }
       recordLoginAttempt(true);
+      if (authRes.uid && user.authUid !== authRes.uid) {
+        user.authUid = authRes.uid;
+        if (typeof saveUsersMap === 'function') saveUsersMap(users);
+      }
       if (!privUser && typeof cloudWriteMemberPrivate === 'function') cloudWriteMemberPrivate(user);
 
       startUserSession(user);
       document.getElementById('login-form').reset();
-      showToast(`Bem-vindo(a) de volta, ${user.name}!`);
+      if (legacyMatched && !authRes.authenticated && pass.length < 6) {
+        showToast(`Bem-vindo(a), ${user.name}! Atualize sua senha para 6+ caracteres em Meus Dados para ativar o Firebase Auth.`);
+      } else {
+        showToast(`Bem-vindo(a) de volta, ${user.name}!`);
+      }
     }
 
     let pendingRegPhotoDataUrl = '';
@@ -6310,6 +6357,10 @@ service cloud.firestore {
       u.serviceAreas = getSelectedServiceAreas('my-prof-service-areas');
       if (newPass && newPass.length >= 4) {
         u.passHash = await hashPassword(u.username, newPass);
+        const auth = cloudAuth || (window.firebase && typeof firebase.auth === 'function' ? firebase.auth() : null);
+        if (auth && auth.currentUser && newPass.length >= 6) {
+          try { await auth.currentUser.updatePassword(newPass); } catch (err) { console.warn('Auth updatePassword:', err?.code || err?.message); }
+        }
       }
 
       saveUsersMap(users);
@@ -6329,6 +6380,8 @@ service cloud.firestore {
       stopSpeech();
       currentUser = null;
       localStorage.removeItem(SESSION_KEY);
+      const auth = cloudAuth || (window.firebase && typeof firebase.auth === 'function' ? firebase.auth() : null);
+      if (auth) { auth.signOut().catch(() => {}); }
       state = defaultState();
       const compModal = document.getElementById('complete-profile-modal'); if (compModal) compModal.classList.add('hidden');
       updateIncompleteProfileReminderBanner([]);
@@ -9018,7 +9071,7 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
           { ok: true, label: 'Rate Limit no Login', detail: 'Bloqueio 60s após 5 falhas' },
           { ok: true, label: 'PII Isolada (members/{uid})', detail: 'CPF/RG/hash fora de users' },
           { ok: !admDefaultPwd, label: 'Senha da conta adm', detail: admDefaultPwd ? '⚠️ Ainda padrão — altere em Meus Dados' : 'Personalizada com segurança' },
-          { ok: false, label: 'Firebase Auth + Rules', detail: 'Configurar no Firebase Console' }
+          { ok: fbAuthActive, label: 'Firebase Auth + Rules', detail: fbAuthActive ? 'Sessão Firebase Auth ativa (publicar Rules no Console)' : 'Ativar Email/Password no Firebase Console' }
         ];
         secEl.innerHTML = checks.map(c => `
           <div class="p-2.5 rounded-xl border ${c.ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-amber-50/80 border-amber-200'} flex items-start justify-between gap-2">
@@ -9086,8 +9139,16 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
         }).join('');
       }
 
+      const fbAuthActive = !!(cloudAuth?.currentUser || (window.firebase && typeof firebase.auth === 'function' && firebase.auth().currentUser));
       const risks = [
-        { level: 'high', tag: 'ALTO', title: 'Autenticação client-side & regras Firestore', body: 'Apesar de passHash e PII já estarem isolados em painel_biblico_acf_members/{username}, o login ainda é validado no cliente sem Firebase Auth nativo. Migrar para Firebase Authentication + Firestore Security Rules é a prioridade #1.' },
+        {
+          level: fbAuthActive ? 'medium' : 'high',
+          tag: fbAuthActive ? 'EM MIGRAÇÃO' : 'ALTO',
+          title: 'Autenticação Firebase Auth & regras Firestore',
+          body: fbAuthActive
+            ? 'Firebase Authentication ativo nesta sessão com migração automática no login. Publique as Firestore Security Rules (request.auth != null) no Firebase Console após os membros entrarem.'
+            : 'Firebase Auth SDK integrado com migração automática no login. Entre novamente (senha 6+ caracteres) e ative Email/Password + Security Rules no Firebase Console.'
+        },
         { level: 'low', tag: 'OTIMIZADO', title: `Privacidade + Limite 1 MiB (${usersDocPct.toFixed(1)}% do índice)`, body: 'Dados sensíveis (CPF, RG, endereço, filiação, e-mail e hash) foram isolados na coleção painel_biblico_acf_members/{username}. O documento users mantém apenas o índice leve.' },
         { level: 'medium', tag: 'MÉDIO', title: 'Monólito Single-File (~11.4k linhas)', body: 'Todo HTML/CSS/JS reside em index.html (~830 KB; ótimo para deploy simples no GitHub Pages, porém exige cuidado e validação de sintaxe em edições).' },
         { level: 'low', tag: 'PROTEGIDO', title: 'Dependências via CDN com SRI (SHA-384)', body: 'Lucide, Chart.js, html2canvas, jsPDF e Firebase SDKs possuem versões fixas e hashes integrity="sha384-...". Apenas Tailwind JIT permanece dinâmico.' }
@@ -9150,7 +9211,7 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
           { ok: true, label: 'Rate Limit no Login', detail: 'Bloqueio 60s após 5 falhas' },
           { ok: true, label: 'PII Isolada (members/{uid})', detail: 'CPF/RG/hash fora de users' },
           { ok: !admDefaultPwd, label: 'Senha da conta adm', detail: admDefaultPwd ? '⚠️ Ainda padrão — altere em Meus Dados' : 'Personalizada com segurança' },
-          { ok: false, label: 'Firebase Auth + Rules', detail: 'Configurar no Firebase Console' }
+          { ok: fbAuthActive, label: 'Firebase Auth + Rules', detail: fbAuthActive ? 'Sessão Firebase Auth ativa (publicar Rules no Console)' : 'Ativar Email/Password no Firebase Console' }
         ];
         secEl.innerHTML = checks.map(c => `
           <div class="p-2.5 rounded-xl border ${c.ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-amber-50/80 border-amber-200'} flex items-start justify-between gap-2">
