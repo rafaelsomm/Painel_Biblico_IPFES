@@ -2332,28 +2332,62 @@ service cloud.firestore {
             <button type="button" onclick="saveCustomWaTemplate()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shrink-0">💾 Salvar Modelo</button>
           </div>
 
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
-            <div class="font-bold text-slate-700">💡 Dica rápida</div>
-            <p>Ao clicar em <strong>Enviar WhatsApp</strong> em qualquer membro ao lado, o nome dele entra no lugar de <code>{nome}</code> e o contato é marcado como <strong>✓ Enviado</strong> nesta sessão.</p>
-          </div>
+          <label class="flex items-start gap-2 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-[11px] text-emerald-900 cursor-pointer">
+            <input id="wa-include-church-sig" type="checkbox" checked onchange="renderAdminWhatsAppTab()" class="mt-0.5 rounded border-emerald-400 text-emerald-600" />
+            <span><strong>Incluir apresentação oficial da igreja</strong> ao final de todas as mensagens:<br/><span class="text-emerald-700">IPFES - Ministério Restauração da Família • Expansão do St. O QNO 18 19 Conj. C lote 1</span></span>
+          </label>
         </div>
 
-        <!-- Lista de Membros + Filtros -->
-        <div class="card p-5 space-y-4 lg:col-span-7 border-t-4 border-t-indigo-600">
+        <!-- Lista de Membros + Filtros + Seleção em Lote -->
+        <div class="card p-5 space-y-3.5 lg:col-span-7 border-t-4 border-t-indigo-600">
           <div class="flex flex-col sm:flex-row gap-2">
             <input id="wa-adm-search" type="text" oninput="renderAdminWhatsAppTab()" placeholder="Buscar membro por nome, cargo ou telefone..."
               class="flex-1 px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-emerald-600" />
             <select id="wa-adm-filter" onchange="renderAdminWhatsAppTab()" class="px-3 py-2 text-xs font-semibold border border-slate-200 rounded-xl bg-white text-slate-700">
-              <option value="with_phone">Apenas com WhatsApp</option>
-              <option value="all">Todos os Membros Ativos</option>
+              <option value="with_phone">Todos com WhatsApp</option>
+              <option value="group_pastores">Grupo: Pastores / Bispos</option>
+              <option value="group_obreiros">Grupo: Obreiros / Diáconos / Presbíteros</option>
+              <option value="group_membros">Grupo: Membros</option>
+              <option value="group_visitantes">Grupo: Visitantes</option>
               <option value="birthdays">Aniversariantes do Mês</option>
               <option value="incomplete">Ficha Incompleta</option>
               <option value="care">Atenção Pastoral (Conselheiro)</option>
+              <option value="all">Todos os Ativos (incl. sem tel.)</option>
               <option value="no_phone">Sem Telefone Cadastrado</option>
+            </select>
+            <select id="wa-adm-cargo-filter" onchange="renderAdminWhatsAppTab()" class="px-3 py-2 text-xs font-semibold border border-slate-200 rounded-xl bg-white text-slate-700">
+              <option value="">Todos os Cargos</option>
             </select>
           </div>
 
-          <div id="wa-adm-members-list" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+          <!-- Barra de Seleção e Envio em Lote -->
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="selectAllVisibleWa()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer">☑️ Marcar visíveis</button>
+              <button type="button" onclick="clearWaSelection()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-semibold text-slate-600 cursor-pointer">Limpar</button>
+              <span id="wa-selected-count" class="text-[11px] font-bold text-slate-600 px-1">0 selecionado(s)</span>
+            </div>
+            <button type="button" id="btn-wa-batch-send" onclick="startWaBatchQueue()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer disabled:opacity-40" disabled>
+              🚀 Enviar em Fila (0)
+            </button>
+          </div>
+
+          <div id="wa-adm-members-list" class="space-y-2.5 max-h-[500px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Modal Fila de Envio WhatsApp -->
+      <div id="wa-batch-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeWaBatchModal()">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden flex flex-col">
+          <div class="p-4 border-b border-slate-200 bg-emerald-50/70 flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-emerald-900">🚀 Fila de Envio WhatsApp</h3>
+              <p id="wa-batch-progress" class="text-xs text-emerald-700 font-semibold mt-0.5">1 de 1</p>
+            </div>
+            <button type="button" onclick="closeWaBatchModal()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">✕ Fechar</button>
+          </div>
+          <div id="wa-batch-body" class="p-4 space-y-3 text-xs"></div>
+          <div id="wa-batch-footer" class="p-3.5 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2"></div>
         </div>
       </div>
     </section>
@@ -7143,6 +7177,109 @@ service cloud.firestore {
       return digits.startsWith('55') ? digits : '55' + digits;
     }
 
+    const WA_CHURCH_SIGNATURE = '\n\n—\n🏛️ *IPFES - Ministério Restauração da Família*\n📍 Expansão do St. O QNO 18 19 Conj. C lote 1';
+    const waSelectedMembers = new Set();
+    let waLastVisibleWithPhone = [];
+    let waBatchQueue = [];
+    let waBatchIndex = 0;
+
+    function buildWaFinalMessage(rawTemplate, memberName) {
+      const firstName = String(memberName || '').trim().split(/\s+/)[0] || 'Irmão(ã)';
+      let msg = String(rawTemplate || '').replace(/\{nome\}/gi, firstName).trim();
+      const incSig = document.getElementById('wa-include-church-sig');
+      if ((!incSig || incSig.checked) && !msg.includes('IPFES - Ministério Restauração da Família')) {
+        msg += WA_CHURCH_SIGNATURE;
+      }
+      return msg;
+    }
+
+    function toggleWaSelect(username, checked) {
+      if (checked) waSelectedMembers.add(username);
+      else waSelectedMembers.delete(username);
+      updateWaSelectionBadge();
+    }
+
+    function selectAllVisibleWa() {
+      waLastVisibleWithPhone.forEach(u => waSelectedMembers.add(u.username));
+      renderAdminWhatsAppTab();
+    }
+
+    function clearWaSelection() {
+      waSelectedMembers.clear();
+      renderAdminWhatsAppTab();
+    }
+
+    function updateWaSelectionBadge() {
+      const cnt = waSelectedMembers.size;
+      const lbl = document.getElementById('wa-selected-count');
+      const btn = document.getElementById('btn-wa-batch-send');
+      if (lbl) lbl.textContent = `${cnt} selecionado(s)`;
+      if (btn) {
+        btn.disabled = cnt === 0;
+        btn.textContent = `🚀 Enviar em Fila (${cnt})`;
+      }
+    }
+
+    function startWaBatchQueue() {
+      if (waSelectedMembers.size === 0) {
+        showToast('Selecione ao menos um membro com WhatsApp.');
+        return;
+      }
+      const users = getUsersMap();
+      waBatchQueue = Array.from(waSelectedMembers)
+        .map(un => users[un])
+        .filter(u => u && formatBrWaDigits(u.phone));
+      if (waBatchQueue.length === 0) {
+        showToast('Nenhum dos selecionados possui telefone cadastrado.');
+        return;
+      }
+      waBatchIndex = 0;
+      renderWaBatchStep();
+      document.getElementById('wa-batch-modal')?.classList.remove('hidden');
+    }
+
+    function closeWaBatchModal() {
+      document.getElementById('wa-batch-modal')?.classList.add('hidden');
+    }
+
+    function renderWaBatchStep() {
+      const progEl = document.getElementById('wa-batch-progress');
+      const bodyEl = document.getElementById('wa-batch-body');
+      const footEl = document.getElementById('wa-batch-footer');
+      if (!bodyEl || !footEl) return;
+
+      if (waBatchIndex >= waBatchQueue.length) {
+        if (progEl) progEl.textContent = `Concluído (${waBatchQueue.length}/${waBatchQueue.length})`;
+        bodyEl.innerHTML = `<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-center font-semibold">✅ Todos os ${waBatchQueue.length} envios da fila foram abertos!</div>`;
+        footEl.innerHTML = `<button type="button" onclick="closeWaBatchModal()" class="ml-auto px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold cursor-pointer">Concluir</button>`;
+        return;
+      }
+
+      const u = waBatchQueue[waBatchIndex];
+      const msgTpl = document.getElementById('wa-adm-message')?.value || 'Paz do Senhor, {nome}!';
+      const finalMsg = buildWaFinalMessage(msgTpl, u.name || u.username);
+      const digits = formatBrWaDigits(u.phone);
+      const waUrl = `https://wa.me/${digits}?text=${encodeURIComponent(finalMsg)}`;
+
+      if (progEl) progEl.textContent = `Contato ${waBatchIndex + 1} de ${waBatchQueue.length}`;
+      bodyEl.innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <strong class="text-sm text-slate-900">${escapeHtml(u.name || u.username)}</strong>
+            <div class="text-[11px] text-slate-500">${escapeHtml(u.cargo || 'Membro')} • 📱 ${escapeHtml(u.phone || '')}</div>
+          </div>
+          ${waSentThisSession.has(u.username) ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">✓ Já enviado</span>' : ''}
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-slate-200 whitespace-pre-wrap text-slate-700 max-h-44 overflow-y-auto">${escapeHtml(finalMsg)}</div>
+      `;
+      footEl.innerHTML = `
+        <button type="button" onclick="waBatchIndex++; renderWaBatchStep();" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold cursor-pointer">Pular →</button>
+        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="markWaSent('${escapeHtml(u.username)}'); setTimeout(() => { waBatchIndex++; renderWaBatchStep(); }, 350);" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5">
+          💬 Abrir WhatsApp &amp; Próximo →
+        </a>
+      `;
+    }
+
     function sendMemberDocViaWhatsApp(username, docKind) {
       if (!isAdmin()) return;
       const users = getUsersMap();
@@ -7167,15 +7304,16 @@ service cloud.firestore {
       if (docKind === 'cert') docLabel = 'Certificado de Membro/Obreiro';
       else if (docKind === 'pres') docLabel = 'Certificado de Apresentação';
 
-      const waText = [
+      const baseDocText = [
         `Paz do Senhor, ${firstName}! 🙏`,
-        `Sua *${docLabel}* da IPFES já está disponível!`,
+        `Sua *${docLabel}* da *IPFES - Ministério Restauração da Família* já está disponível!`,
         ``,
         `Você pode visualizar e baixar em PDF diretamente no Portal do Membro na aba *Documentos*:`,
         `🔗 ${portalUrl}`,
         `👤 Usuário: *${u.username}*`,
         code ? `🪪 Código de validação: *${code}*` : ''
       ].filter(Boolean).join('\n');
+      const waText = buildWaFinalMessage(baseDocText, u.name || u.username);
 
       const waUrl = `https://wa.me/${digits}?text=${encodeURIComponent(waText)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -7196,7 +7334,7 @@ service cloud.firestore {
       const u = getUsersMap()[username];
       if (!u) return;
       const tpl = document.getElementById('wa-adm-message')?.value || '';
-      const msg = tpl.replace(/\{nome\}/gi, (u.name || u.username).split(' ')[0]);
+      const msg = buildWaFinalMessage(tpl, u.name || u.username);
       if (navigator.clipboard) {
         navigator.clipboard.writeText(msg).then(() => showToast(`Mensagem copiada para ${u.name}!`));
       }
@@ -7211,6 +7349,16 @@ service cloud.firestore {
 
       const q = (document.getElementById('wa-adm-search')?.value || '').trim().toLowerCase();
       const filter = document.getElementById('wa-adm-filter')?.value || 'with_phone';
+      const cargoSel = document.getElementById('wa-adm-cargo-filter');
+      if (cargoSel && cargoSel.options.length <= 1 && typeof getChurchCargos === 'function') {
+        getChurchCargos().forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          cargoSel.appendChild(opt);
+        });
+      }
+      const cargoFilter = cargoSel ? cargoSel.value : '';
       const msgTpl = document.getElementById('wa-adm-message')?.value || 'Paz do Senhor, {nome}!';
       const currentMonth = String(new Date().getMonth() + 1).padStart(2, '0');
 
@@ -7220,8 +7368,13 @@ service cloud.firestore {
 
       const filtered = allActive.filter(u => {
         const digits = formatBrWaDigits(u.phone);
+        const cargoLow = String(u.cargo || '').toLowerCase();
         if (filter === 'with_phone' && !digits) return false;
         if (filter === 'no_phone' && digits) return false;
+        if (filter === 'group_pastores' && (!digits || (!cargoLow.includes('pastor') && !cargoLow.includes('bispo')))) return false;
+        if (filter === 'group_obreiros' && (!digits || (!cargoLow.includes('obreiro') && !cargoLow.includes('diác') && !cargoLow.includes('diac') && !cargoLow.includes('presb') && !cargoLow.includes('evang') && !cargoLow.includes('miss')))) return false;
+        if (filter === 'group_membros' && (!digits || isVisitorAccount(u))) return false;
+        if (filter === 'group_visitantes' && (!digits || !isVisitorAccount(u))) return false;
         if (filter === 'birthdays') {
           const bd = String(u.birthDate || '');
           if (!bd.includes('-') || bd.split('-')[1] !== currentMonth) return false;
@@ -7233,12 +7386,16 @@ service cloud.firestore {
           const hasCare = Object.keys(fh).some(l => typeof PASTORAL_CARE_LABELS !== 'undefined' && PASTORAL_CARE_LABELS.has(l) && fh[l] > 0);
           if (!hasCare) return false;
         }
+        if (cargoFilter && (u.cargo || 'Membro') !== cargoFilter) return false;
         if (q) {
           const hay = `${u.name || ''} ${u.username || ''} ${u.cargo || ''} ${u.phone || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       }).sort((a, b) => (a.name || a.username).localeCompare(b.name || b.username, 'pt-BR'));
+
+      waLastVisibleWithPhone = filtered.filter(u => formatBrWaDigits(u.phone));
+      updateWaSelectionBadge();
 
       if (filtered.length === 0) {
         listEl.innerHTML = '<div class="p-6 text-center text-xs text-slate-500 italic">Nenhum membro encontrado para este filtro.</div>';
@@ -7247,22 +7404,25 @@ service cloud.firestore {
 
       listEl.innerHTML = filtered.map(u => {
         const fullName = u.name || u.username;
-        const firstName = fullName.trim().split(/\s+/)[0] || fullName;
         const digits = formatBrWaDigits(u.phone);
-        const finalMsg = msgTpl.replace(/\{nome\}/gi, firstName);
+        const finalMsg = buildWaFinalMessage(msgTpl, fullName);
         const waUrl = digits ? `https://wa.me/${digits}?text=${encodeURIComponent(finalMsg)}` : '';
         const sent = waSentThisSession.has(u.username);
+        const checked = waSelectedMembers.has(u.username);
 
         return `
           <div class="p-3 rounded-xl border ${sent ? 'bg-emerald-50/50 border-emerald-200' : 'bg-white border-slate-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <strong class="text-xs sm:text-sm text-slate-800 truncate">${escapeHtml(fullName)}</strong>
-                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">${escapeHtml(u.cargo || 'Membro')}</span>
-                ${sent ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">✓ Enviado</span>' : ''}
-              </div>
-              <div class="text-[11px] text-slate-500 mt-0.5">
-                ${u.phone ? `📱 ${escapeHtml(u.phone)}` : '<span class="text-amber-700 font-semibold">⚠️ Sem telefone cadastrado</span>'}
+            <div class="flex items-start gap-2.5 min-w-0">
+              ${digits ? `<input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleWaSelect('${escapeHtml(u.username)}', this.checked)" class="mt-1 rounded border-slate-300 text-emerald-600 cursor-pointer" title="Selecionar para envio em fila" />` : ''}
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <strong class="text-xs sm:text-sm text-slate-800 truncate">${escapeHtml(fullName)}</strong>
+                  <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">${escapeHtml(u.cargo || 'Membro')}</span>
+                  ${sent ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">✓ Enviado</span>' : ''}
+                </div>
+                <div class="text-[11px] text-slate-500 mt-0.5">
+                  ${u.phone ? `📱 ${escapeHtml(u.phone)}` : '<span class="text-amber-700 font-semibold">⚠️ Sem telefone cadastrado</span>'}
+                </div>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
