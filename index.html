@@ -7221,7 +7221,7 @@ service cloud.firestore {
       if (tabId === 'cert-templates' && isAdmin()) renderCertTemplatesAdmin();
       if (tabId === 'dashboard' && isAdmin()) {
         renderAdminDashboard();
-        const shouldForce = (Date.now() - lastAdminUserSyncAt) > 15000;
+        const shouldForce = (Date.now() - lastAdminUserSyncAt) > 5000;
         syncAllUsersDataForAdmin(shouldForce);
       }
       if (tabId === 'admin' && isAdmin()) {
@@ -10223,11 +10223,11 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
         const rsvpCount = Object.values(rsvpMap).filter(arr => arr.some(x => x.username === u.username)).length;
         return { ...u, cargo: u.cargo || (u.username === 'adm' ? cargos[0] : cargos[cargos.length - 1]), stats, rsvpCount };
       });
-      renderAdminMemberInsights(enriched);
-      renderAdminFeelingsStats(enriched);
-      renderAdminUsageStats(enriched);
-      renderAdminAgeStats(enriched);
-      renderAdminInactiveStats(enriched);
+      try { renderAdminFeelingsStats(enriched); } catch (e) { console.warn('renderAdminFeelingsStats:', e); }
+      try { renderAdminMemberInsights(enriched); } catch (e) { console.warn('renderAdminMemberInsights:', e); }
+      try { renderAdminUsageStats(enriched); } catch (e) { console.warn('renderAdminUsageStats:', e); }
+      try { renderAdminAgeStats(enriched); } catch (e) { console.warn('renderAdminAgeStats:', e); }
+      try { renderAdminInactiveStats(enriched); } catch (e) { console.warn('renderAdminInactiveStats:', e); }
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
