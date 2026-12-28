@@ -746,32 +746,13 @@
         <span>Conselheiro</span>
         <span id="badge-counselor" class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-orange-100 text-[#EA580C]">30+</span>
       </button>
-      <button id="nav-tab-members" data-tab="members" onclick="switchTab('members')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-[#EA580C] hover:text-[#C2410C] whitespace-nowrap transition cursor-pointer">
-        <i data-lucide="users" class="w-3.5 h-3.5"></i>
-        <span>Membros</span>
-        <span id="badge-members-dir" class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-orange-100 text-[#EA580C]">0</span>
-      </button>
-      <button id="nav-tab-adm-docs" data-tab="adm-docs" onclick="switchTab('adm-docs')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-indigo-700 hover:text-indigo-900 whitespace-nowrap transition cursor-pointer">
-        <i data-lucide="folder-check" class="w-3.5 h-3.5"></i>
-        <span>Docs ADM</span>
-        <span id="badge-adm-docs" class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-indigo-100 text-indigo-700">0</span>
-      </button>
-      <button id="nav-tab-arch" data-tab="arch" onclick="switchTab('arch')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-indigo-700 hover:text-indigo-900 whitespace-nowrap transition cursor-pointer">
-        <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
-        <span>Arquitetura</span>
-      </button>
-      <button id="nav-tab-dashboard" data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-indigo-700 hover:text-indigo-900 whitespace-nowrap transition cursor-pointer">
-        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
-        <span>Indicadores</span>
-      </button>
-      <button id="nav-tab-admin" data-tab="admin" onclick="switchTab('admin')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-indigo-700 hover:text-indigo-900 whitespace-nowrap transition cursor-pointer">
+      <button id="nav-tab-gestao-adm" data-tab="gestao-adm" onclick="switchTab('gestao-adm')" class="tab-btn hidden flex items-center gap-1.5 px-2.5 py-2.5 text-xs font-semibold text-indigo-700 hover:text-indigo-900 whitespace-nowrap transition cursor-pointer">
         <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-        <span>Administração</span>
-        <span id="badge-admin-members" class="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-indigo-100 text-indigo-700">0</span>
+        <span>Gestão Administrativa</span>
       </button>
-      <button id="nav-tab-cert-templates" data-tab="cert-templates" onclick="switchTab('cert-templates')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-indigo-700 hover:text-indigo-900 whitespace-nowrap transition cursor-pointer">
-        <i data-lucide="file-cog" class="w-3.5 h-3.5"></i>
-        <span>Modelos Docs</span>
+      <button id="nav-tab-whatsapp" data-tab="whatsapp" onclick="switchTab('whatsapp')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-emerald-700 hover:text-emerald-900 whitespace-nowrap transition cursor-pointer">
+        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+        <span>WhatsApp</span>
       </button>
     </div>
   </nav>
@@ -1837,6 +1818,35 @@
       </div>
     </section>
 
+    <!-- ==================== SUB-NAVEGAÇÃO: GESTÃO ADMINISTRATIVA (ADM) ==================== -->
+    <div id="gestao-adm-subnav" class="hidden card p-2.5 sm:p-3 border border-indigo-200 bg-indigo-50/50 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="subnav-tab-admin" data-gestao-sub="admin" onclick="switchTab('admin')" class="gestao-sub-btn px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition bg-white text-indigo-700 border border-indigo-200">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Administração</span>
+          <span id="badge-admin-members" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-indigo-100 text-indigo-700">0</span>
+        </button>
+        <button id="subnav-tab-dashboard" data-gestao-sub="dashboard" onclick="switchTab('dashboard')" class="gestao-sub-btn px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition bg-white text-indigo-700 border border-indigo-200">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i>
+          <span>Indicadores</span>
+        </button>
+        <button id="subnav-tab-members" data-gestao-sub="members" onclick="switchTab('members')" class="gestao-sub-btn px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition bg-white text-[#EA580C] border border-orange-200">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i>
+          <span>Membros</span>
+          <span id="badge-members-dir" class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-orange-100 text-[#EA580C]">0</span>
+        </button>
+        <button id="subnav-tab-cert-templates" data-gestao-sub="cert-templates" onclick="switchTab('cert-templates')" class="gestao-sub-btn px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition bg-white text-indigo-700 border border-indigo-200">
+          <i data-lucide="file-cog" class="w-3.5 h-3.5"></i>
+          <span>Modelos Docs</span>
+        </button>
+        <button id="subnav-tab-arch" data-gestao-sub="arch" onclick="switchTab('arch')" class="gestao-sub-btn hidden px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition bg-white text-indigo-700 border border-indigo-200">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+          <span>Arquitetura</span>
+        </button>
+      </div>
+      <span class="text-[11px] font-semibold text-indigo-700 px-2 hidden sm:inline">Área Administrativa</span>
+    </div>
+
     <!-- ==================== TAB 5.8: MEMBROS & CARGOS (SOMENTE ADM) ==================== -->
     <section id="tab-members" class="tab-panel hidden space-y-6">
       <!-- KPIs -->
@@ -2266,6 +2276,85 @@ service cloud.firestore {
         </div>
       </div>
         </p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6D: WHATSAPP DIRETO AOS MEMBROS (ADM) ==================== -->
+    <section id="tab-whatsapp" class="tab-panel hidden space-y-6">
+      <div class="card p-5 sm:p-6 border-l-4 border-l-emerald-600 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-emerald-700 flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp Direto aos Membros (ADM)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Monte uma mensagem personalizada (use <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800">{nome}</code>) e envie com 1 clique diretamente para o WhatsApp de cada membro.
+          </p>
+        </div>
+        <span id="wa-adm-count-badge" class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold shrink-0">0 com WhatsApp</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Compositor de Mensagem -->
+        <div class="card p-5 space-y-4 lg:col-span-5 border-t-4 border-t-emerald-600">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">1. Mensagem Padrão</h3>
+            <p class="text-[11px] text-slate-500">Modelos prontos com 1 clique (você pode editar livremente):</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-[11px]">
+            <button type="button" onclick="setWaTemplatePreset('pastoral')" class="px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold cursor-pointer">🙏 Saudação Pastoral</button>
+            <button type="button" onclick="setWaTemplatePreset('culto')" class="px-2.5 py-1 rounded-full bg-orange-50 hover:bg-orange-100 border border-orange-200 text-[#EA580C] font-semibold cursor-pointer">⛪ Convite / Culto</button>
+            <button type="button" onclick="setWaTemplatePreset('aniversario')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-semibold cursor-pointer">🎂 Aniversário</button>
+            <button type="button" onclick="setWaTemplatePreset('cadastro')" class="px-2.5 py-1 rounded-full bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 font-semibold cursor-pointer">🪪 Completar Ficha</button>
+            <button type="button" onclick="setWaTemplatePreset('apoio')" class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-semibold cursor-pointer">❤️ Oração / Apoio</button>
+            <button type="button" onclick="setWaTemplatePreset('boasvindas')" class="px-2.5 py-1 rounded-full bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 font-semibold cursor-pointer">👋 Boas-vindas</button>
+            <button type="button" onclick="setWaTemplatePreset('ausencia')" class="px-2.5 py-1 rounded-full bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-800 font-semibold cursor-pointer">🤗 Sentimos sua Falta</button>
+            <button type="button" onclick="setWaTemplatePreset('reuniao')" class="px-2.5 py-1 rounded-full bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-semibold cursor-pointer">📅 Reunião / Obreiros</button>
+            <button type="button" onclick="setWaTemplatePreset('leitura')" class="px-2.5 py-1 rounded-full bg-lime-50 hover:bg-lime-100 border border-lime-200 text-lime-800 font-semibold cursor-pointer">📖 Plano de Leitura</button>
+            <button type="button" onclick="setWaTemplatePreset('docpronto')" class="px-2.5 py-1 rounded-full bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-800 font-semibold cursor-pointer">📜 Doc / Carteirinha</button>
+            <button type="button" onclick="setWaTemplatePreset('palavra')" class="px-2.5 py-1 rounded-full bg-yellow-50 hover:bg-yellow-100 border border-yellow-200 text-yellow-800 font-semibold cursor-pointer">🌟 Palavra do Dia</button>
+          </div>
+
+          <div id="wa-custom-presets-wrap" class="hidden space-y-1.5 pt-1 border-t border-slate-200">
+            <div class="text-[11px] font-bold text-emerald-800">⭐ Meus Modelos Salvos:</div>
+            <div id="wa-custom-presets-list" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-xs font-semibold text-slate-700">Texto da mensagem (use <code>{nome}</code>)</label>
+              <button type="button" onclick="clearWaMessageForCustom()" class="text-[11px] font-semibold text-indigo-700 hover:underline cursor-pointer">✍️ Nova Personalizada</button>
+            </div>
+            <textarea id="wa-adm-message" rows="5" oninput="renderAdminWhatsAppTab()" class="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-600">Paz do Senhor, {nome}! 🙏 Tudo bem com você? Passando para deixar um abraço da igreja e perguntar como você está.</textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2 pt-1">
+            <input id="wa-custom-title" type="text" placeholder="Nome do modelo (ex: Culto Jovens)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-600" />
+            <button type="button" onclick="saveCustomWaTemplate()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shrink-0">💾 Salvar Modelo</button>
+          </div>
+
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
+            <div class="font-bold text-slate-700">💡 Dica rápida</div>
+            <p>Ao clicar em <strong>Enviar WhatsApp</strong> em qualquer membro ao lado, o nome dele entra no lugar de <code>{nome}</code> e o contato é marcado como <strong>✓ Enviado</strong> nesta sessão.</p>
+          </div>
+        </div>
+
+        <!-- Lista de Membros + Filtros -->
+        <div class="card p-5 space-y-4 lg:col-span-7 border-t-4 border-t-indigo-600">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="wa-adm-search" type="text" oninput="renderAdminWhatsAppTab()" placeholder="Buscar membro por nome, cargo ou telefone..."
+              class="flex-1 px-3 py-2 text-xs sm:text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:border-emerald-600" />
+            <select id="wa-adm-filter" onchange="renderAdminWhatsAppTab()" class="px-3 py-2 text-xs font-semibold border border-slate-200 rounded-xl bg-white text-slate-700">
+              <option value="with_phone">Apenas com WhatsApp</option>
+              <option value="all">Todos os Membros Ativos</option>
+              <option value="birthdays">Aniversariantes do Mês</option>
+              <option value="incomplete">Ficha Incompleta</option>
+              <option value="care">Atenção Pastoral (Conselheiro)</option>
+              <option value="no_phone">Sem Telefone Cadastrado</option>
+            </select>
+          </div>
+
+          <div id="wa-adm-members-list" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+        </div>
       </div>
     </section>
 
@@ -2810,19 +2899,55 @@ service cloud.firestore {
             <h3 class="text-base font-bold text-rose-700 flex items-center gap-2">
               <i data-lucide="heart-pulse" class="w-4 h-4"></i> Termômetro Emocional dos Membros ("Como está se sentindo?")
             </h3>
-            <p class="text-xs text-slate-500">Acompanhe os sentimentos e temas mais buscados pelos membros para cuidado pastoral e intercessão.</p>
+            <p class="text-xs text-slate-500">Clique em um sentimento para filtrar ou em um membro para ver histórico completo e enviar mensagem pastoral.</p>
           </div>
-          <span id="dash-feelings-total-badge" class="px-3 py-1 text-xs font-bold rounded-full bg-rose-50 text-rose-700 border border-rose-200">0 consultas</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="dash-feelings-live-pill" class="hidden px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 inline-flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Ao vivo
+            </span>
+            <span id="dash-feelings-total-badge" class="px-3 py-1 text-xs font-bold rounded-full bg-rose-50 text-rose-700 border border-rose-200">0 consultas</span>
+          </div>
         </div>
+
+        <!-- Filtros rápidos -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <input id="dash-feelings-search" type="text" oninput="renderAdminDashboard()" placeholder="Filtrar membro ou sentimento..."
+            class="flex-1 px-3 py-1.5 text-xs border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-rose-500" />
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button type="button" onclick="setFeelingsFilterMode('all')" id="feel-filter-all" class="px-2.5 py-1 rounded-full font-semibold bg-rose-600 text-white cursor-pointer">Todos</button>
+            <button type="button" onclick="setFeelingsFilterMode('care')" id="feel-filter-care" class="px-2.5 py-1 rounded-full font-semibold bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 cursor-pointer">Atenção Pastoral</button>
+            <button type="button" onclick="setFeelingsFilterMode('today')" id="feel-filter-today" class="px-2.5 py-1 rounded-full font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer">Hoje</button>
+            <button type="button" id="feel-clear-selected" onclick="setSelectedFeelingFilter('')" class="hidden px-2.5 py-1 rounded-full font-semibold bg-amber-100 text-amber-900 border border-amber-300 cursor-pointer">✕ Limpar tema</button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-5 space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Sentimentos Mais Buscados</h4>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Sentimentos Mais Buscados (clique para filtrar)</h4>
             <div id="dash-feelings-summary" class="space-y-2"></div>
           </div>
           <div class="lg:col-span-7 space-y-2">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Registros por Membro</h4>
-            <div id="dash-feelings-members" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1"></div>
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-600">Registros por Membro (clique para detalhes)</h4>
+              <span id="dash-feelings-filtered-label" class="text-[11px] font-semibold text-rose-700"></span>
+            </div>
+            <div id="dash-feelings-members" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1"></div>
           </div>
+        </div>
+      </div>
+
+      <!-- Modal Detalhes Emocionais do Membro -->
+      <div id="member-feelings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeMemberFeelingsModal()">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200 flex items-start justify-between gap-3 bg-rose-50/60">
+            <div>
+              <h3 id="mfm-title" class="text-base font-bold text-slate-900">Detalhes do Membro</h3>
+              <p id="mfm-subtitle" class="text-xs text-slate-600 mt-0.5"></p>
+            </div>
+            <button type="button" onclick="closeMemberFeelingsModal()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">✕ Fechar</button>
+          </div>
+          <div id="mfm-body" class="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs"></div>
+          <div id="mfm-footer" class="p-3.5 sm:p-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-end gap-2"></div>
         </div>
       </div>
 
@@ -4464,6 +4589,7 @@ service cloud.firestore {
     let cloudConnected = false;
     const CLOUD_SHARED_COL = 'painel_biblico_acf';
     const CERT_TEMPLATES_KEY = 'ipfes_cert_templates_v1';
+    const WA_CUSTOM_TEMPLATES_KEY = 'ipfes_wa_custom_templates_v1';
     const CLOUD_USERS_DATA_COL = 'painel_biblico_acf_user_data';
     const CLOUD_MEMBERS_COL = 'painel_biblico_acf_members';
     const MEMBER_PRIVATE_FIELDS = ['cpf', 'rg', 'address', 'fatherName', 'motherName', 'nationality', 'email', 'passHash'];
@@ -4645,7 +4771,8 @@ service cloud.firestore {
         recurring: CHURCH_RECURRING_KEY,
         rsvp: CHURCH_RSVP_KEY,
         feed: CHURCH_FEED_KEY,
-        cert_templates: CERT_TEMPLATES_KEY
+        cert_templates: CERT_TEMPLATES_KEY,
+        wa_templates: WA_CUSTOM_TEMPLATES_KEY
       };
       const storageKey = keyMap[docId];
       if (!storageKey) return false;
@@ -6477,12 +6604,10 @@ service cloud.firestore {
       document.getElementById('header-settings-btn').classList.toggle('hidden', !isAdmin());
       document.getElementById('counselor-settings-btn').classList.toggle('hidden', !isAdmin());
       document.getElementById('admin-church-event-toggle').classList.toggle('hidden', !isAdmin());
-      document.getElementById('nav-tab-members').classList.toggle('hidden', !isAdmin());
-      document.getElementById('nav-tab-admin').classList.toggle('hidden', !isAdmin());
-      const certTplBtn = document.getElementById('nav-tab-cert-templates'); if (certTplBtn) certTplBtn.classList.toggle('hidden', !isAdmin());
+      const gestaoBtn = document.getElementById('nav-tab-gestao-adm'); if (gestaoBtn) gestaoBtn.classList.toggle('hidden', !isAdmin());
+      const waNavBtn = document.getElementById('nav-tab-whatsapp'); if (waNavBtn) waNavBtn.classList.toggle('hidden', !isAdmin());
       if (typeof syncDocumentsNavVisibility === 'function') syncDocumentsNavVisibility();
-      const archBtn = document.getElementById('nav-tab-arch'); if (archBtn) archBtn.classList.toggle('hidden', !isMainAdmAccount());
-      const dashBtn = document.getElementById('nav-tab-dashboard'); if (dashBtn) dashBtn.classList.toggle('hidden', !isAdmin());
+      const subArchBtn = document.getElementById('subnav-tab-arch'); if (subArchBtn) subArchBtn.classList.toggle('hidden', !isMainAdmAccount());
       const mobAdm = document.getElementById('mob-drawer-admin-group'); if (mobAdm) mobAdm.classList.toggle('hidden', !isAdmin());
       refreshAllUI();
       maybeShowWelcomeTour();
@@ -6811,6 +6936,7 @@ service cloud.firestore {
       stopSpeech();
       currentUser = null;
       localStorage.removeItem(SESSION_KEY);
+      if (typeof stopAdminDashboardRealtime === 'function') stopAdminDashboardRealtime();
       const auth = cloudAuth || (window.firebase && typeof firebase.auth === 'function' ? firebase.auth() : null);
       if (auth) { auth.signOut().catch(() => {}); }
       state = defaultState();
@@ -6821,13 +6947,12 @@ service cloud.firestore {
       document.getElementById('header-settings-btn').classList.add('hidden');
       const cb = document.getElementById('cloud-sync-badge'); if (cb) cb.className = 'hidden';
       document.getElementById('counselor-settings-btn').classList.add('hidden');
-      document.getElementById('nav-tab-members').classList.add('hidden');
-      document.getElementById('nav-tab-admin').classList.add('hidden');
-      const certTplBtn = document.getElementById('nav-tab-cert-templates'); if (certTplBtn) certTplBtn.classList.add('hidden');
+      const gestaoBtn = document.getElementById('nav-tab-gestao-adm'); if (gestaoBtn) gestaoBtn.classList.add('hidden');
+      const gestaoSub = document.getElementById('gestao-adm-subnav'); if (gestaoSub) gestaoSub.classList.add('hidden');
+      const waNavBtn = document.getElementById('nav-tab-whatsapp'); if (waNavBtn) waNavBtn.classList.add('hidden');
       const docNavBtn = document.getElementById('nav-tab-documents'); if (docNavBtn) docNavBtn.classList.add('hidden');
       const mobDocBtn = document.getElementById('mob-drawer-docs'); if (mobDocBtn) mobDocBtn.classList.add('hidden');
-      const admDocsBtn = document.getElementById('nav-tab-adm-docs'); if (admDocsBtn) admDocsBtn.classList.add('hidden');
-      const archBtn = document.getElementById('nav-tab-arch'); if (archBtn) archBtn.classList.add('hidden');
+      const subArchBtn = document.getElementById('subnav-tab-arch'); if (subArchBtn) subArchBtn.classList.add('hidden');
       const mobAdm = document.getElementById('mob-drawer-admin-group'); if (mobAdm) mobAdm.classList.add('hidden');
       switchTab('overview');
       document.getElementById('auth-overlay').classList.remove('hidden');
@@ -6900,6 +7025,264 @@ service cloud.firestore {
       const d = document.getElementById('mobile-more-drawer');
       if (d) d.classList.toggle('hidden', !show);
       if (show && typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    const waSentThisSession = new Set();
+
+    function getCustomWaTemplates() {
+      try {
+        const raw = localStorage.getItem(WA_CUSTOM_TEMPLATES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch {}
+      return [];
+    }
+
+    function saveCustomWaTemplatesList(list) {
+      try {
+        localStorage.setItem(WA_CUSTOM_TEMPLATES_KEY, JSON.stringify(list));
+      } catch {}
+      if (typeof cloudWriteShared === 'function') {
+        cloudWriteShared('wa_templates', list);
+      }
+    }
+
+    function clearWaMessageForCustom() {
+      const msgEl = document.getElementById('wa-adm-message');
+      const titleEl = document.getElementById('wa-custom-title');
+      if (msgEl) {
+        msgEl.value = 'Paz do Senhor, {nome}! 🙏 ';
+        msgEl.focus();
+      }
+      if (titleEl) titleEl.value = '';
+      renderAdminWhatsAppTab();
+    }
+
+    function saveCustomWaTemplate() {
+      const titleEl = document.getElementById('wa-custom-title');
+      const msgEl = document.getElementById('wa-adm-message');
+      const title = (titleEl?.value || '').trim();
+      const text = (msgEl?.value || '').trim();
+      if (!title) {
+        showToast('Digite um nome para salvar o modelo.');
+        titleEl?.focus();
+        return;
+      }
+      if (!text) {
+        showToast('Digite o texto da mensagem antes de salvar.');
+        msgEl?.focus();
+        return;
+      }
+      const list = getCustomWaTemplates();
+      const existingIdx = list.findIndex(t => t.title.toLowerCase() === title.toLowerCase());
+      if (existingIdx >= 0) {
+        list[existingIdx].text = text;
+      } else {
+        list.push({ id: 'wa_' + Date.now(), title, text });
+      }
+      saveCustomWaTemplatesList(list);
+      if (titleEl) titleEl.value = '';
+      renderCustomWaPresets();
+      showToast(`Modelo "${title}" salvo!`);
+    }
+
+    function useCustomWaTemplate(id) {
+      const item = getCustomWaTemplates().find(t => t.id === id);
+      const msgEl = document.getElementById('wa-adm-message');
+      if (!item || !msgEl) return;
+      msgEl.value = item.text;
+      renderAdminWhatsAppTab();
+    }
+
+    function deleteCustomWaTemplate(id) {
+      const list = getCustomWaTemplates().filter(t => t.id !== id);
+      saveCustomWaTemplatesList(list);
+      renderCustomWaPresets();
+      showToast('Modelo removido.');
+    }
+
+    function renderCustomWaPresets() {
+      const wrap = document.getElementById('wa-custom-presets-wrap');
+      const box = document.getElementById('wa-custom-presets-list');
+      if (!wrap || !box) return;
+      const list = getCustomWaTemplates();
+      wrap.classList.toggle('hidden', list.length === 0);
+      box.innerHTML = list.map(t => `
+        <span class="inline-flex items-center rounded-full bg-emerald-50 border border-emerald-300 text-emerald-900 overflow-hidden">
+          <button type="button" onclick="useCustomWaTemplate('${escapeHtml(t.id)}')" class="px-2.5 py-1 font-semibold hover:bg-emerald-100 cursor-pointer">${escapeHtml(t.title)}</button>
+          <button type="button" onclick="deleteCustomWaTemplate('${escapeHtml(t.id)}')" class="px-1.5 py-1 text-rose-600 hover:bg-rose-100 font-bold cursor-pointer" title="Excluir modelo">✕</button>
+        </span>
+      `).join('');
+    }
+
+    function setWaTemplatePreset(key) {
+      const el = document.getElementById('wa-adm-message');
+      if (!el) return;
+      const presets = {
+        pastoral: 'Paz do Senhor, {nome}! 🙏 Tudo bem com você? Passando para deixar um abraço da igreja e perguntar como você está.',
+        culto: 'Paz do Senhor, {nome}! ⛪ Esperamos por você no nosso próximo culto! Sua presença é muito especial para nós.',
+        aniversario: 'Feliz aniversário, {nome}! 🎂🙏 Que o Senhor abençoe grandemente sua vida, saúde e família neste novo ano!',
+        cadastro: 'Paz do Senhor, {nome}! 🪪 Notamos que ainda faltam alguns dados na sua ficha no Portal IPFES para emissão da sua carteirinha/certificados. Quando puder, acesse Meus Dados para completar!',
+        apoio: 'Paz do Senhor, {nome}! ❤️ Estamos orando por você e sua família. Se precisar conversar ou de um pedido de oração especial, pode contar conosco!',
+        boasvindas: 'Paz do Senhor, {nome}! 👋 Seja muito bem-vindo(a) à família IPFES! Já liberamos seu acesso ao Portal do Membro para você acompanhar a Bíblia, agenda e eventos da igreja.',
+        ausencia: 'Paz do Senhor, {nome}! 🤗 Sentimos sua falta nos últimos cultos! Esperamos que esteja tudo bem com você e sua família. Estamos orando por você!',
+        reuniao: 'Paz do Senhor, {nome}! 📅 Lembrando da nossa reunião de alinhamento / obreiros. Sua presença é muito importante para organizarmos a obra do Senhor.',
+        leitura: 'Paz do Senhor, {nome}! 📖 Passando para te incentivar a continuar firme no Plano Diário de leitura bíblica no Portal IPFES. A Palavra renova nossas forças todos os dias!',
+        docpronto: 'Paz do Senhor, {nome}! 📜 Sua carteirinha / certificado já está disponível no Portal IPFES na aba Documentos. Qualquer dúvida, estamos à disposição!',
+        palavra: 'Paz do Senhor, {nome}! 🌟 "O Senhor é o meu pastor, nada me faltará." (Salmos 23:1). Que Deus abençoe e guarde o seu dia!'
+      };
+      el.value = presets[key] || presets.pastoral;
+      renderAdminWhatsAppTab();
+    }
+
+    function formatBrWaDigits(phone) {
+      const digits = String(phone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      return digits.startsWith('55') ? digits : '55' + digits;
+    }
+
+    function sendMemberDocViaWhatsApp(username, docKind) {
+      if (!isAdmin()) return;
+      const users = getUsersMap();
+      const u = users[username];
+      if (!u) return;
+      const digits = formatBrWaDigits(u.phone);
+      if (!digits) {
+        showToast('Este membro não possui telefone cadastrado.');
+        return;
+      }
+
+      if (typeof ensureMemberDocumentRecord === 'function') {
+        const changed = ensureMemberDocumentRecord(u, users, false);
+        if (changed && typeof saveUsersMap === 'function') saveUsersMap(users);
+      }
+
+      const firstName = (u.name || u.username).trim().split(/\s+/)[0];
+      const portalUrl = window.location.href.split('#')[0];
+      const code = (u.documents && u.documents.validationCode) ? u.documents.validationCode : '';
+
+      let docLabel = 'Carteirinha de Membro';
+      if (docKind === 'cert') docLabel = 'Certificado de Membro/Obreiro';
+      else if (docKind === 'pres') docLabel = 'Certificado de Apresentação';
+
+      const waText = [
+        `Paz do Senhor, ${firstName}! 🙏`,
+        `Sua *${docLabel}* da IPFES já está disponível!`,
+        ``,
+        `Você pode visualizar e baixar em PDF diretamente no Portal do Membro na aba *Documentos*:`,
+        `🔗 ${portalUrl}`,
+        `👤 Usuário: *${u.username}*`,
+        code ? `🪪 Código de validação: *${code}*` : ''
+      ].filter(Boolean).join('\n');
+
+      const waUrl = `https://wa.me/${digits}?text=${encodeURIComponent(waText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      markWaSent(u.username);
+      showToast(`WhatsApp aberto para enviar aviso de ${docLabel} para ${firstName}!`);
+    }
+
+    function markWaSent(username) {
+      waSentThisSession.add(username);
+      setTimeout(() => {
+        if (!document.getElementById('tab-whatsapp')?.classList.contains('hidden')) {
+          renderAdminWhatsAppTab();
+        }
+      }, 200);
+    }
+
+    function copyWaMessageFor(username) {
+      const u = getUsersMap()[username];
+      if (!u) return;
+      const tpl = document.getElementById('wa-adm-message')?.value || '';
+      const msg = tpl.replace(/\{nome\}/gi, (u.name || u.username).split(' ')[0]);
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg).then(() => showToast(`Mensagem copiada para ${u.name}!`));
+      }
+    }
+
+    function renderAdminWhatsAppTab() {
+      if (!isAdmin()) return;
+      renderCustomWaPresets();
+      const listEl = document.getElementById('wa-adm-members-list');
+      const badgeEl = document.getElementById('wa-adm-count-badge');
+      if (!listEl) return;
+
+      const q = (document.getElementById('wa-adm-search')?.value || '').trim().toLowerCase();
+      const filter = document.getElementById('wa-adm-filter')?.value || 'with_phone';
+      const msgTpl = document.getElementById('wa-adm-message')?.value || 'Paz do Senhor, {nome}!';
+      const currentMonth = String(new Date().getMonth() + 1).padStart(2, '0');
+
+      const allActive = Object.values(getUsersMap()).filter(u => u.status !== 'pending' && u.status !== 'inactive');
+      const withPhoneCount = allActive.filter(u => formatBrWaDigits(u.phone)).length;
+      if (badgeEl) badgeEl.textContent = `${withPhoneCount} com WhatsApp`;
+
+      const filtered = allActive.filter(u => {
+        const digits = formatBrWaDigits(u.phone);
+        if (filter === 'with_phone' && !digits) return false;
+        if (filter === 'no_phone' && digits) return false;
+        if (filter === 'birthdays') {
+          const bd = String(u.birthDate || '');
+          if (!bd.includes('-') || bd.split('-')[1] !== currentMonth) return false;
+        }
+        if (filter === 'incomplete' && getMissingMandatoryFields(u).length === 0) return false;
+        if (filter === 'care') {
+          const st = getMemberStats(u.username);
+          const fh = st.feelingsHistory || {};
+          const hasCare = Object.keys(fh).some(l => typeof PASTORAL_CARE_LABELS !== 'undefined' && PASTORAL_CARE_LABELS.has(l) && fh[l] > 0);
+          if (!hasCare) return false;
+        }
+        if (q) {
+          const hay = `${u.name || ''} ${u.username || ''} ${u.cargo || ''} ${u.phone || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (a.name || a.username).localeCompare(b.name || b.username, 'pt-BR'));
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="p-6 text-center text-xs text-slate-500 italic">Nenhum membro encontrado para este filtro.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(u => {
+        const fullName = u.name || u.username;
+        const firstName = fullName.trim().split(/\s+/)[0] || fullName;
+        const digits = formatBrWaDigits(u.phone);
+        const finalMsg = msgTpl.replace(/\{nome\}/gi, firstName);
+        const waUrl = digits ? `https://wa.me/${digits}?text=${encodeURIComponent(finalMsg)}` : '';
+        const sent = waSentThisSession.has(u.username);
+
+        return `
+          <div class="p-3 rounded-xl border ${sent ? 'bg-emerald-50/50 border-emerald-200' : 'bg-white border-slate-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <strong class="text-xs sm:text-sm text-slate-800 truncate">${escapeHtml(fullName)}</strong>
+                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">${escapeHtml(u.cargo || 'Membro')}</span>
+                ${sent ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">✓ Enviado</span>' : ''}
+              </div>
+              <div class="text-[11px] text-slate-500 mt-0.5">
+                ${u.phone ? `📱 ${escapeHtml(u.phone)}` : '<span class="text-amber-700 font-semibold">⚠️ Sem telefone cadastrado</span>'}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              ${waUrl ? `
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="markWaSent('${escapeHtml(u.username)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5">
+                  💬 Enviar Mensagem
+                </a>
+                ${isEligibleForDocuments(u) ? `
+                  <button type="button" onclick="sendMemberDocViaWhatsApp('${escapeHtml(u.username)}', 'card')" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 text-[11px] font-semibold cursor-pointer" title="Enviar aviso da Carteirinha no WhatsApp">🪪 Enviar Carteirinha</button>
+                  ${!isChildMember(u) ? `<button type="button" onclick="sendMemberDocViaWhatsApp('${escapeHtml(u.username)}', 'cert')" class="px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-[11px] font-semibold cursor-pointer" title="Enviar aviso do Certificado no WhatsApp">📜 Enviar Certificado</button>` : ''}
+                  ${u.presentedInChurch ? `<button type="button" onclick="sendMemberDocViaWhatsApp('${escapeHtml(u.username)}', 'pres')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-[11px] font-semibold cursor-pointer" title="Enviar aviso do Cert. de Apresentação no WhatsApp">👶 Enviar Cert. Apres.</button>` : ''}
+                ` : ''}
+                <button type="button" onclick="copyWaMessageFor('${escapeHtml(u.username)}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer" title="Copiar mensagem">📋</button>
+              ` : `
+                <button type="button" onclick="openEditMemberModal('${escapeHtml(u.username)}')" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-semibold cursor-pointer">Cadastrar Telefone</button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderCertTemplatesAdmin() {
@@ -7180,15 +7563,34 @@ service cloud.firestore {
       showToast('Modelos padrão restaurados para todos!');
     }
 
+    let lastGestaoSubTab = 'admin';
+    const GESTAO_SUB_TABS = new Set(['admin', 'dashboard', 'members', 'cert-templates', 'arch']);
+
     function switchTab(tabId) {
-      if ((tabId === 'admin' || tabId === 'members' || tabId === 'adm-docs' || tabId === 'arch' || tabId === 'cert-templates') && !isAdmin()) {
+      if ((tabId === 'gestao-adm' || tabId === 'admin' || tabId === 'members' || tabId === 'adm-docs' || tabId === 'arch' || tabId === 'cert-templates' || tabId === 'whatsapp' || tabId === 'dashboard') && !isAdmin()) {
         showToast('Acesso restrito ao administrador.');
         return;
       }
+      if (tabId === 'gestao-adm') {
+        tabId = lastGestaoSubTab || 'admin';
+      }
+      const isGestaoSub = GESTAO_SUB_TABS.has(tabId);
+      if (isGestaoSub) lastGestaoSubTab = tabId;
+
+      const subnav = document.getElementById('gestao-adm-subnav');
+      if (subnav) subnav.classList.toggle('hidden', !isGestaoSub);
+      document.querySelectorAll('.gestao-sub-btn').forEach(b => {
+        const active = b.dataset.gestaoSub === tabId;
+        b.className = active
+          ? 'gestao-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition bg-indigo-600 text-white border border-indigo-600 shadow-sm'
+          : 'gestao-sub-btn px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition bg-white text-slate-700 border border-slate-200 hover:border-indigo-300 hover:text-indigo-700';
+      });
+
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      const navMatch = isGestaoSub ? 'gestao-adm' : tabId;
       document.querySelectorAll('.tab-btn').forEach(b => {
-        const isActive = b.dataset.tab === tabId;
+        const isActive = b.dataset.tab === navMatch;
         b.classList.toggle('active', isActive);
         if (isActive && b.scrollIntoView) {
           try { b.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch {}
@@ -7219,10 +7621,15 @@ service cloud.firestore {
       }
       if (tabId === 'arch' && isMainAdmAccount()) renderAdminArchitectureConsole();
       if (tabId === 'cert-templates' && isAdmin()) renderCertTemplatesAdmin();
+      if (tabId === 'whatsapp' && isAdmin()) renderAdminWhatsAppTab();
+      if (tabId !== 'dashboard' && typeof stopAdminDashboardRealtime === 'function') {
+        stopAdminDashboardRealtime();
+      }
       if (tabId === 'dashboard' && isAdmin()) {
         renderAdminDashboard();
         const shouldForce = (Date.now() - lastAdminUserSyncAt) > 5000;
         syncAllUsersDataForAdmin(shouldForce);
+        if (typeof startAdminDashboardRealtime === 'function') startAdminDashboardRealtime();
       }
       if (tabId === 'admin' && isAdmin()) {
         renderAdminPanel();
@@ -10135,12 +10542,163 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       }
     }
 
+    let feelingsFilterMode = 'all';
+    let selectedFeelingFilter = '';
+    let adminDashboardRealtimeUnsub = null;
+    let lastDashboardEnriched = [];
+    const PASTORAL_CARE_LABELS = new Set([
+      'Ansiedade', 'Medo', 'Tristeza', 'Raiva / Ira', 'Dúvida',
+      'Solidão', 'Culpa', 'Cansaço / Exaustão', 'Desânimo',
+      'Conflito Familiar', 'Vencer Tentação', 'Finanças & Provisão'
+    ]);
+
+    function startAdminDashboardRealtime() {
+      if (!cloudDb || !isAdmin() || adminDashboardRealtimeUnsub) return;
+      const pill = document.getElementById('dash-feelings-live-pill');
+      try {
+        adminDashboardRealtimeUnsub = cloudDb
+          .collection(CLOUD_USERS_DATA_COL)
+          .limit(ADMIN_USERS_LIMIT)
+          .onSnapshot(snap => {
+            let changed = false;
+            snap.forEach(doc => {
+              const d = doc.data();
+              if (d && d.data) {
+                const key = getUserStorageKey(doc.id);
+                if (localStorage.getItem(key) !== d.data) {
+                  localStorage.setItem(key, d.data);
+                  changed = true;
+                }
+              }
+            });
+            lastAdminUserSyncAt = Date.now();
+            if (pill) pill.classList.remove('hidden');
+            if (changed && !document.getElementById('tab-dashboard').classList.contains('hidden')) {
+              renderAdminDashboard();
+            }
+          }, err => {
+            console.warn('Realtime Indicadores:', err?.code || err?.message);
+            if (pill) pill.classList.add('hidden');
+          });
+      } catch {}
+    }
+
+    function stopAdminDashboardRealtime() {
+      if (adminDashboardRealtimeUnsub) {
+        try { adminDashboardRealtimeUnsub(); } catch {}
+        adminDashboardRealtimeUnsub = null;
+      }
+      const pill = document.getElementById('dash-feelings-live-pill');
+      if (pill) pill.classList.add('hidden');
+    }
+
+    function setFeelingsFilterMode(mode) {
+      feelingsFilterMode = mode || 'all';
+      ['all', 'care', 'today'].forEach(m => {
+        const btn = document.getElementById(`feel-filter-${m}`);
+        if (!btn) return;
+        const active = m === feelingsFilterMode;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-full font-semibold bg-rose-600 text-white cursor-pointer'
+          : (m === 'care'
+              ? 'px-2.5 py-1 rounded-full font-semibold bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 cursor-pointer'
+              : 'px-2.5 py-1 rounded-full font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 cursor-pointer');
+      });
+      renderAdminDashboard();
+    }
+
+    function setSelectedFeelingFilter(label) {
+      selectedFeelingFilter = (selectedFeelingFilter === label) ? '' : (label || '');
+      const clr = document.getElementById('feel-clear-selected');
+      if (clr) {
+        clr.classList.toggle('hidden', !selectedFeelingFilter);
+        if (selectedFeelingFilter) clr.textContent = `✕ ${selectedFeelingFilter}`;
+      }
+      renderAdminDashboard();
+    }
+
+    function openMemberFeelingsModal(username) {
+      const m = lastDashboardEnriched.find(u => u.username === username);
+      const modal = document.getElementById('member-feelings-modal');
+      if (!m || !modal) return;
+      const fh = (m.stats && m.stats.feelingsHistory) || {};
+      const fl = (m.stats && m.stats.feelingsLog) || [];
+      const entries = Object.entries(fh).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+      const total = entries.reduce((acc, [, v]) => acc + v, 0);
+      const careHits = entries.filter(([l]) => PASTORAL_CARE_LABELS.has(l)).reduce((a, [, v]) => a + v, 0);
+
+      document.getElementById('mfm-title').textContent = m.name || m.username;
+      document.getElementById('mfm-subtitle').textContent = `${m.cargo || 'Membro'} • ${total} consulta(s) registrada(s)`;
+
+      const barsHtml = entries.length === 0
+        ? '<p class="text-slate-500 italic">Sem consultas registradas.</p>'
+        : entries.map(([label, cnt]) => {
+            const isCare = PASTORAL_CARE_LABELS.has(label);
+            const pct = Math.max(8, Math.round((cnt / (entries[0][1] || 1)) * 100));
+            return `
+              <div class="space-y-1">
+                <div class="flex justify-between">
+                  <span class="font-semibold ${isCare ? 'text-rose-800' : 'text-slate-700'}">${escapeHtml(label)} ${isCare ? '• Atenção' : ''}</span>
+                  <strong class="${isCare ? 'text-rose-700' : 'text-slate-700'}">${cnt}x</strong>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full rounded-full ${isCare ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      const timelineHtml = fl.length === 0
+        ? '<p class="text-slate-500 italic">Sem histórico com horário ainda (novos cliques aparecerão aqui em tempo real).</p>'
+        : fl.slice(0, 20).map(item => {
+            const dt = item.at ? new Date(item.at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : (item.date || '');
+            return `
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                <span class="font-semibold text-slate-800">${escapeHtml(item.label || '')}</span>
+                <span class="text-[11px] text-slate-500 font-mono">${escapeHtml(dt)}</span>
+              </div>
+            `;
+          }).join('');
+
+      document.getElementById('mfm-body').innerHTML = `
+        ${careHits >= 3 ? `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900"><strong>🔔 Sinal de atenção pastoral:</strong> ${escapeHtml(m.name || m.username)} realizou <strong>${careHits}</strong> buscas em temas de cuidado emocional/espiritual.</div>` : ''}
+        <div class="space-y-2">
+          <h4 class="font-bold uppercase tracking-wider text-slate-600">Resumo de Sentimentos</h4>
+          ${barsHtml}
+        </div>
+        <div class="space-y-2 pt-2 border-t border-slate-200">
+          <h4 class="font-bold uppercase tracking-wider text-slate-600">Linha do Tempo Recente</h4>
+          <div class="space-y-1.5 max-h-52 overflow-y-auto pr-1">${timelineHtml}</div>
+        </div>
+      `;
+
+      const digits = String(m.phone || '').replace(/\D/g, '');
+      const fullPhone = digits.startsWith('55') ? digits : (digits ? '55' + digits : '');
+      const waMsg = `Paz do Senhor, ${m.name || ''}! 🙏 Tudo bem com você? Passando para saber como você está e me colocar à disposição para orar e conversar.`;
+      const waHref = fullPhone
+        ? `https://wa.me/${fullPhone}?text=${encodeURIComponent(waMsg)}`
+        : `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById('mfm-footer').innerHTML = `
+        <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5">💬 Enviar Mensagem Pastoral (WhatsApp)</a>
+        <button type="button" onclick="closeMemberFeelingsModal()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer">Fechar</button>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function closeMemberFeelingsModal() {
+      document.getElementById('member-feelings-modal')?.classList.add('hidden');
+    }
+
     function renderAdminFeelingsStats(enriched) {
+      lastDashboardEnriched = enriched;
       const badgeEl = document.getElementById('dash-feelings-total-badge');
       const sumEl = document.getElementById('dash-feelings-summary');
       const memEl = document.getElementById('dash-feelings-members');
+      const filtLabelEl = document.getElementById('dash-feelings-filtered-label');
+      const searchQ = (document.getElementById('dash-feelings-search')?.value || '').trim().toLowerCase();
       if (!sumEl || !memEl) return;
 
+      const today = todayISO();
       const totals = {};
       let totalQueries = 0;
       const memberRows = [];
@@ -10156,12 +10714,18 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
             totals[label] = (totals[label] || 0) + cnt;
           });
           const latest = fl[0] || null;
+          const hasCare = entries.some(([l]) => PASTORAL_CARE_LABELS.has(l));
+          const hasToday = fl.some(x => x.date === today);
           memberRows.push({
             name: u.name || u.username,
             username: u.username,
             total: userTotal,
+            entries,
+            hasCare,
+            hasToday,
             topLabel: latest ? latest.label : entries[0][0],
             latestDate: latest && latest.date ? latest.date.split('-').reverse().join('/') : '',
+            latestTime: latest && latest.at ? new Date(latest.at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '',
             latestAt: latest ? (latest.at || 0) : 0,
             summary: entries.slice(0, 3).map(([l, c]) => `${l} (${c})`).join(', ')
           });
@@ -10173,36 +10737,61 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
       const sortedTotals = Object.entries(totals).sort((a, b) => b[1] - a[1]);
       if (sortedTotals.length === 0) {
         sumEl.innerHTML = '<p class="text-xs text-slate-500 italic">Nenhum membro consultou sentimentos ainda.</p>';
-        memEl.innerHTML = '<p class="text-xs text-slate-500 italic sm:col-span-2">Os registros aparecerão aqui conforme os membros usarem "Como você está se sentindo hoje?".</p>';
+        memEl.innerHTML = '<p class="text-xs text-slate-500 italic sm:col-span-2">Os registros aparecerão aqui em tempo real conforme os membros usarem "Como você está se sentindo hoje?".</p>';
         return;
       }
 
       const maxVal = sortedTotals[0][1] || 1;
-      sumEl.innerHTML = sortedTotals.slice(0, 8).map(([label, cnt]) => {
+      sumEl.innerHTML = sortedTotals.slice(0, 10).map(([label, cnt]) => {
         const pct = Math.max(8, Math.round((cnt / maxVal) * 100));
+        const isSel = selectedFeelingFilter === label;
+        const isCare = PASTORAL_CARE_LABELS.has(label);
         return `
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs">
-              <span class="font-semibold text-slate-700">${escapeHtml(label)}</span>
+          <button type="button" onclick="setSelectedFeelingFilter('${escapeHtml(label)}')" class="w-full text-left p-1.5 rounded-lg transition cursor-pointer ${isSel ? 'bg-rose-100 ring-1 ring-rose-400' : 'hover:bg-slate-50'}">
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-semibold ${isCare ? 'text-rose-900' : 'text-slate-700'}">${escapeHtml(label)}</span>
               <span class="font-bold text-rose-700">${cnt}</span>
             </div>
             <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
-              <div class="h-full bg-rose-500 rounded-full" style="width:${pct}%"></div>
+              <div class="h-full ${isCare ? 'bg-rose-500' : 'bg-amber-500'} rounded-full transition-all" style="width:${pct}%"></div>
             </div>
-          </div>
+          </button>
         `;
       }).join('');
 
-      memberRows.sort((a, b) => (b.latestAt - a.latestAt) || (b.total - a.total));
-      memEl.innerHTML = memberRows.map(m => `
-        <div class="p-2.5 rounded-xl bg-rose-50/60 border border-rose-200 text-xs space-y-1">
-          <div class="flex items-center justify-between gap-2">
-            <strong class="text-slate-800 truncate">${escapeHtml(m.name)}</strong>
-            <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold shrink-0">${escapeHtml(m.topLabel)}</span>
-          </div>
-          <div class="text-[11px] text-slate-600">${escapeHtml(m.summary)}${m.latestDate ? ` • Último: ${escapeHtml(m.latestDate)}` : ''}</div>
-        </div>
-      `).join('');
+      let filteredMembers = memberRows.filter(m => {
+        if (feelingsFilterMode === 'care' && !m.hasCare) return false;
+        if (feelingsFilterMode === 'today' && !m.hasToday) return false;
+        if (selectedFeelingFilter && !m.entries.some(([l]) => l === selectedFeelingFilter)) return false;
+        if (searchQ) {
+          const hay = `${m.name} ${m.username} ${m.entries.map(x => x[0]).join(' ')}`.toLowerCase();
+          if (!hay.includes(searchQ)) return false;
+        }
+        return true;
+      });
+
+      if (filtLabelEl) {
+        filtLabelEl.textContent = selectedFeelingFilter
+          ? `Tema: ${selectedFeelingFilter} (${filteredMembers.length})`
+          : `${filteredMembers.length} membro(s)`;
+      }
+
+      filteredMembers.sort((a, b) => (b.latestAt - a.latestAt) || (b.total - a.total));
+      memEl.innerHTML = filteredMembers.length === 0
+        ? '<p class="text-xs text-slate-500 italic sm:col-span-2">Nenhum registro corresponde a este filtro.</p>'
+        : filteredMembers.map(m => `
+          <button type="button" onclick="openMemberFeelingsModal('${escapeHtml(m.username)}')" class="text-left p-2.5 rounded-xl bg-rose-50/60 hover:bg-rose-100/80 border ${m.hasCare ? 'border-rose-300' : 'border-slate-200'} text-xs space-y-1 transition cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <strong class="text-slate-800 truncate">${escapeHtml(m.name)}</strong>
+              <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold shrink-0">${escapeHtml(m.topLabel)}</span>
+            </div>
+            <div class="text-[11px] text-slate-600">${escapeHtml(m.summary)}</div>
+            <div class="flex items-center justify-between text-[10px] text-slate-500 pt-0.5">
+              <span>${m.latestDate ? `Último: ${escapeHtml(m.latestDate)} ${escapeHtml(m.latestTime)}` : `${m.total} consulta(s)`}</span>
+              <span class="font-semibold text-rose-700">Ver detalhes →</span>
+            </div>
+          </button>
+        `).join('');
     }
 
     async function refreshAdminDashboardNow() {
