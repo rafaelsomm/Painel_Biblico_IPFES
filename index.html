@@ -764,7 +764,7 @@
       </button>
       <button id="nav-tab-whatsapp" data-tab="whatsapp" onclick="switchTab('whatsapp')" class="tab-btn hidden flex items-center gap-1 px-2.5 py-2.5 text-xs font-medium text-emerald-700 hover:text-emerald-900 whitespace-nowrap transition cursor-pointer">
         <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-        <span>WhatsApp</span>
+        <span>Central Pastoral • WhatsApp</span>
       </button>
     </div>
   </nav>
@@ -2296,7 +2296,7 @@ service cloud.firestore {
       <div class="card p-5 sm:p-6 border-l-4 border-l-emerald-600 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-bold text-emerald-700 flex items-center gap-2">
-            <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp Direto aos Membros (ADM)
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Central Pastoral • WhatsApp
           </h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
             Monte uma mensagem personalizada (use <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800">{nome}</code>) e envie com 1 clique diretamente para o WhatsApp de cada membro.
@@ -2312,7 +2312,7 @@ service cloud.firestore {
             <h3 class="text-sm font-bold text-slate-800">1. Mensagem Padrão</h3>
             <p class="text-[11px] text-slate-500">Modelos prontos com 1 clique (você pode editar livremente):</p>
           </div>
-          <div class="flex flex-wrap gap-1.5 text-[11px]">
+          <div id="wa-default-presets-list" class="flex flex-wrap gap-1.5 text-[11px]">
             <button type="button" onclick="setWaTemplatePreset('pastoral')" class="px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-semibold cursor-pointer"><i data-lucide="heart-handshake" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Saudação Pastoral</button>
             <button type="button" onclick="setWaTemplatePreset('culto')" class="px-2.5 py-1 rounded-full bg-orange-50 hover:bg-orange-100 border border-orange-200 text-[#EA580C] font-semibold cursor-pointer"><i data-lucide="landmark" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Convite / Culto</button>
             <button type="button" onclick="setWaTemplatePreset('aniversario')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-semibold cursor-pointer"><i data-lucide="cake" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Aniversário</button>
@@ -2324,6 +2324,8 @@ service cloud.firestore {
             <button type="button" onclick="setWaTemplatePreset('leitura')" class="px-2.5 py-1 rounded-full bg-lime-50 hover:bg-lime-100 border border-lime-200 text-lime-800 font-semibold cursor-pointer"><i data-lucide="book-open" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Plano de Leitura</button>
             <button type="button" onclick="setWaTemplatePreset('docpronto')" class="px-2.5 py-1 rounded-full bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-800 font-semibold cursor-pointer"><i data-lucide="file-text" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Doc / Carteirinha</button>
             <button type="button" onclick="setWaTemplatePreset('palavra')" class="px-2.5 py-1 rounded-full bg-yellow-50 hover:bg-yellow-100 border border-yellow-200 text-yellow-800 font-semibold cursor-pointer"><i data-lucide="sparkles" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Palavra do Dia</button>
+            <button type="button" onclick="setWaTemplatePreset('aceitar_jesus')" class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-semibold cursor-pointer"><i data-lucide="sun" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Aceitar a Jesus</button>
+            <button type="button" onclick="setWaTemplatePreset('reconciliacao')" class="px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 font-semibold cursor-pointer"><i data-lucide="feather" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Reconciliação</button>
           </div>
 
           <div id="wa-custom-presets-wrap" class="hidden space-y-1.5 pt-1 border-t border-slate-200">
@@ -2339,15 +2341,42 @@ service cloud.firestore {
             <textarea id="wa-adm-message" rows="5" oninput="renderAdminWhatsAppTab()" class="w-full px-3 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-600">Paz do Senhor, {nome}! 🙏 Tudo bem com você? Passando para deixar um abraço da igreja e perguntar como você está.</textarea>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-2 pt-1">
-            <input id="wa-custom-title" type="text" placeholder="Nome do modelo (ex: Culto Jovens)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-600" />
-            <button type="button" onclick="saveCustomWaTemplate()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shrink-0"><i data-lucide="save" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Salvar Modelo</button>
+          <div id="wa-edit-preset-bar" class="hidden p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2 text-[11px]">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <label for="wa-edit-preset-title" class="text-indigo-900 font-semibold shrink-0">Título do modelo:</label>
+              <input id="wa-edit-preset-title" type="text" class="flex-1 px-2.5 py-1 text-xs rounded-lg border border-indigo-300 bg-white text-slate-800 font-semibold focus:outline-none focus:border-indigo-600" />
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <button type="button" id="wa-restore-deleted-btn" onclick="restoreAllDeletedWaPresets()" class="hidden text-[11px] font-semibold text-indigo-700 hover:underline cursor-pointer">↺ Restaurar excluídos</button>
+              <div class="flex flex-wrap items-center gap-1.5 ml-auto">
+                <button type="button" onclick="saveCurrentWaPresetOverride()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold cursor-pointer">Salvar alteração neste padrão</button>
+                <button type="button" onclick="resetCurrentWaPresetOverride()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 cursor-pointer" title="Voltar para o título e texto originais">Restaurar</button>
+                <button type="button" onclick="deleteCurrentWaPreset()" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-semibold cursor-pointer" title="Excluir este modelo padrão">Excluir</button>
+              </div>
+            </div>
           </div>
 
-          <label class="flex items-start gap-2 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-[11px] text-emerald-900 cursor-pointer">
-            <input id="wa-include-church-sig" type="checkbox" checked onchange="renderAdminWhatsAppTab()" class="mt-0.5 rounded border-emerald-400 text-emerald-600" />
-            <span><strong>Incluir apresentação oficial da igreja</strong> ao final de todas as mensagens:<br/><span class="text-emerald-700">IPFES - Ministério Restauração da Família • QNO 18/19 Conj. C Lote 1 • Horários de Culto • Instagram • Mapa</span></span>
-          </label>
+          <div class="flex flex-col sm:flex-row gap-2 pt-1">
+            <input id="wa-custom-title" type="text" placeholder="Nome do novo modelo (ex: Culto Jovens)" class="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-600" />
+            <button type="button" onclick="saveCustomWaTemplate()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shrink-0"><i data-lucide="save" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Salvar como Novo</button>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-[11px] text-emerald-900 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-start gap-2 cursor-pointer">
+                <input id="wa-include-church-sig" type="checkbox" checked onchange="renderAdminWhatsAppTab()" class="mt-0.5 rounded border-emerald-400 text-emerald-600" />
+                <span><strong>Incluir apresentação oficial da igreja</strong> ao final de todas as mensagens:<br/><span id="wa-church-sig-preview-line" class="text-emerald-700">IPFES - Igreja Pentecostal Fogo do Espírito Santo • EQNO 18/19, Conj. C, Lote 1 • Horários • Instagram • Mapa</span></span>
+              </label>
+              <button type="button" onclick="toggleWaChurchSigEditor()" class="px-2 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 font-semibold hover:bg-emerald-100 cursor-pointer shrink-0">Editar</button>
+            </div>
+            <div id="wa-church-sig-editor" class="hidden space-y-2 pt-2 border-t border-emerald-200">
+              <textarea id="wa-church-sig-input" rows="6" class="w-full px-2.5 py-2 text-xs rounded-lg border border-emerald-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-600"></textarea>
+              <div class="flex flex-wrap justify-end gap-1.5">
+                <button type="button" onclick="resetWaChurchSignature()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 font-semibold hover:bg-slate-100 cursor-pointer">Restaurar padrão</button>
+                <button type="button" onclick="saveWaChurchSignature()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">Salvar apresentação</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Lista de Membros + Filtros + Seleção em Lote -->
@@ -2375,7 +2404,7 @@ service cloud.firestore {
           <!-- Barra de Seleção e Envio em Lote -->
           <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" onclick="selectAllVisibleWa()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer"><i data-lucide="check-square" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Marcar visíveis</button>
+              <button type="button" onclick="selectAllVisibleWa()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer"><i data-lucide="check-square" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Marcar todos</button>
               <button type="button" onclick="clearWaSelection()" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-semibold text-slate-600 cursor-pointer">Limpar</button>
               <span id="wa-selected-count" class="text-[11px] font-bold text-slate-600 px-1">0 selecionado(s)</span>
             </div>
@@ -4636,6 +4665,8 @@ service cloud.firestore {
     const CLOUD_SHARED_COL = 'painel_biblico_acf';
     const CERT_TEMPLATES_KEY = 'ipfes_cert_templates_v1';
     const WA_CUSTOM_TEMPLATES_KEY = 'ipfes_wa_custom_templates_v1';
+    const WA_PRESET_OVERRIDES_KEY = 'ipfes_wa_preset_overrides_v1';
+    const WA_CHURCH_SIG_KEY = 'ipfes_wa_church_sig_v1';
     const CLOUD_USERS_DATA_COL = 'painel_biblico_acf_user_data';
     const CLOUD_MEMBERS_COL = 'painel_biblico_acf_members';
     const MEMBER_PRIVATE_FIELDS = ['cpf', 'rg', 'address', 'fatherName', 'motherName', 'nationality', 'email', 'passHash'];
@@ -4818,7 +4849,9 @@ service cloud.firestore {
         rsvp: CHURCH_RSVP_KEY,
         feed: CHURCH_FEED_KEY,
         cert_templates: CERT_TEMPLATES_KEY,
-        wa_templates: WA_CUSTOM_TEMPLATES_KEY
+        wa_templates: WA_CUSTOM_TEMPLATES_KEY,
+        wa_preset_overrides: WA_PRESET_OVERRIDES_KEY,
+        wa_church_sig: WA_CHURCH_SIG_KEY
       };
       const storageKey = keyMap[docId];
       if (!storageKey) return false;
@@ -6267,18 +6300,8 @@ service cloud.firestore {
     const LOGIN_GUARD_KEY = 'ipfes_login_guard_v1';
 
     async function ensureDefaultAdmin() {
-      const users = getUsersMap();
-      if (!users['adm']) {
-        const passHash = DEFAULT_ADM_FALLBACK_HASH;
-        users['adm'] = {
-          username: 'adm',
-          name: 'Administrador',
-          role: 'admin',
-          passHash,
-          createdAt: todayISO()
-        };
-        saveUsersMap(users);
-      }
+      // Segurança: não cria usuário adm offline/localmente sem conexão ao Firebase
+      return;
     }
 
     function getUserStorageKey(username) {
@@ -6427,16 +6450,22 @@ service cloud.firestore {
 
     async function handleLogin(e) {
       e.preventDefault();
+      if (location.protocol === 'file:') {
+        return showAuthError('Acesso local (file://) bloqueado por segurança. Acesse o portal oficial online.');
+      }
+      if (navigator.onLine === false || !cloudDb || !(window.firebase && typeof firebase.auth === 'function')) {
+        return showAuthError('Conexão com o Firebase obrigatória para entrar. Verifique sua internet e recarregue a página.');
+      }
       const waitSec = checkLoginRateLimit();
       if (waitSec > 0) return showAuthError(`Muitas tentativas incorretas. Aguarde ${waitSec}s para tentar novamente.`);
       const username = document.getElementById('login-username').value.trim().toLowerCase().replace(/\s+/g, '');
       const pass = document.getElementById('login-password').value;
 
       let privUser = null;
-      if (navigator.onLine !== false && typeof pullMemberPrivateDoc === 'function') {
+      if (typeof pullMemberPrivateDoc === 'function') {
         try { privUser = await pullMemberPrivateDoc(username, true); } catch {}
       }
-      if (!privUser && navigator.onLine !== false && typeof pullSharedUsersOnly === 'function') {
+      if (!privUser && typeof pullSharedUsersOnly === 'function') {
         try { await pullSharedUsersOnly(true); } catch {}
       }
       const users = getUsersMap();
@@ -6448,9 +6477,12 @@ service cloud.firestore {
       const passHash = await hashPassword(username, pass);
       const legacyMatched = passHash === user.passHash;
       const authRes = await ensureFirebaseAuthOnLogin(username, pass, legacyMatched);
-      if (!authRes.authenticated && !legacyMatched) {
+      if (!authRes.authenticated) {
         recordLoginAttempt(false);
-        return showAuthError('Senha incorreta. Tente novamente.');
+        if (legacyMatched && pass.length < 6) {
+          return showAuthError('Sua senha antiga tem menos de 6 caracteres. Peça ao administrador para redefinir uma senha com 6+ caracteres.');
+        }
+        return showAuthError('Senha incorreta ou falha na autenticação com o Firebase.');
       }
       recordLoginAttempt(true);
       if (authRes.uid && user.authUid !== authRes.uid) {
@@ -6461,11 +6493,7 @@ service cloud.firestore {
 
       startUserSession(user);
       document.getElementById('login-form').reset();
-      if (legacyMatched && !authRes.authenticated && pass.length < 6) {
-        showToast(`Bem-vindo(a), ${user.name}! Atualize sua senha para 6+ caracteres em Meus Dados para ativar o Firebase Auth.`);
-      } else {
-        showToast(`Bem-vindo(a) de volta, ${user.name}!`);
-      }
+      showToast(`Bem-vindo(a) de volta, ${user.name}!`);
     }
 
     let pendingRegPhotoDataUrl = '';
@@ -7164,24 +7192,148 @@ service cloud.firestore {
       `).join('');
     }
 
+    let currentWaPresetKey = '';
+    const WA_DEFAULT_PRESETS = {
+      pastoral: { label: 'Saudação Pastoral', text: 'Paz do Senhor, {nome}! 🙏 Tudo bem com você? Passando para deixar um abraço da igreja e perguntar como você está.' },
+      culto: { label: 'Convite / Culto', text: 'Paz do Senhor, {nome}! ⛪ Esperamos por você no nosso próximo culto! Sua presença é muito especial para nós.' },
+      aniversario: { label: 'Aniversário', text: 'Feliz aniversário, {nome}! 🎂🙏 Que o Senhor abençoe grandemente sua vida, saúde e família neste novo ano!' },
+      cadastro: { label: 'Completar Ficha', text: 'Paz do Senhor, {nome}! 🪪 Notamos que ainda faltam alguns dados na sua ficha no Portal IPFES para emissão da sua carteirinha/certificados. Quando puder, acesse Meus Dados para completar!' },
+      apoio: { label: 'Oração / Apoio', text: 'Paz do Senhor, {nome}! ❤️ Estamos orando por você e sua família. Se precisar conversar ou de um pedido de oração especial, pode contar conosco!' },
+      boasvindas: { label: 'Boas-vindas', text: 'A paz do Senhor Jesus Cristo, {nome}!\n\n✨ Seja muito bem-vindo(a) à nossa família em Cristo! ✨\nCelebramos com alegria a sua chegada como membro desta igreja. Cremos que Deus tem propósitos grandiosos para sua vida e que este é um novo tempo de crescimento, comunhão e fortalecimento espiritual.\nMais do que fazer parte de uma congregação, você agora caminha conosco como família, unidos pela fé, pelo amor e pelo propósito de servir ao Senhor Jesus.\nDesejamos que aqui você encontre apoio, cuidado, amizades sinceras e, acima de tudo, a presença de Deus em cada etapa da sua caminhada.\n📖 “Assim nós, que somos muitos, somos um só corpo em Cristo, mas individualmente membros uns dos outros.”\nRomanos 12:5\nReceba nosso carinho, nossas orações e nossas boas-vindas!\nQue Deus abençoe abundantemente sua vida e sua família. 🙌❤️' },
+      ausencia: { label: 'Sentimos sua Falta', text: 'A paz do Senhor Jesus, {nome}!\n\nQueremos deixar registrado que temos sentido sua falta! Sua ausência tem sido percebida, e como igreja, sentimos saudades de ter você conosco, de compartilhar os momentos de comunhão, adoração e crescimento na presença de Deus.\n\nEntendemos que existem momentos e situações em nossa caminhada que nos levam a ficar mais distantes, mas queremos que saiba que você não foi esquecido(a). Você é importante para nós e tem um lugar especial em nossa família da fé.\n\nNosso desejo é que seu coração seja fortalecido, que Deus renove suas forças e que, em breve, possamos ter a alegria de sua presença novamente. As portas da nossa igreja e, principalmente, os nossos corações continuam abertos para você!\n\n"Porque onde estiverem dois ou três reunidos em meu nome, aí estou eu no meio deles."\n📖 Mateus 18:20\n\nCom carinho,\nSua família em Cristo. ❤️' },
+      reuniao: { label: 'Reunião / Obreiros', text: 'Paz do Senhor, {nome}! 📅 Lembrando da nossa reunião de alinhamento / obreiros. Sua presença é muito importante para organizarmos a obra do Senhor.' },
+      leitura: { label: 'Plano de Leitura', text: 'Paz do Senhor, {nome}! 📖 Passando para te incentivar a continuar firme no Plano Diário de leitura bíblica no Portal IPFES. A Palavra renova nossas forças todos os dias!' },
+      docpronto: { label: 'Doc / Carteirinha', text: 'Paz do Senhor, {nome}! 📜 Sua carteirinha / certificado já está disponível no Portal IPFES na aba Documentos. Qualquer dúvida, estamos à disposição!' },
+      palavra: { label: 'Palavra do Dia', text: 'Paz do Senhor, {nome}! 🌟 "O Senhor é o meu pastor, nada me faltará." (Salmos 23:1). Que Deus abençoe e guarde o seu dia!' },
+      aceitar_jesus: { label: 'Aceitar a Jesus', text: 'Paz do Senhor, {nome}! ✝️ Que alegria imensa saber da sua decisão de entregar sua vida a Jesus! "Se com a tua boca confessares ao Senhor Jesus, e em teu coração creres que Deus o ressuscitou dentre os mortos, serás salvo." (Romanos 10:9). Estamos de braços abertos para orar com você e caminhar juntos nessa nova vida em Cristo!' },
+      reconciliacao: { label: 'Reconciliação', text: 'A paz do Senhor Jesus Cristo, {nome}!\n\nO céu e nós também estamos em festa! ✨🙌\n\nSeja muito bem-vindo(a) de volta aos braços do Senhor Jesus. O amor d’Ele nunca mudou, e a graça d’Ele continua te alcançando com misericórdia e cuidado.\n\nA reconciliação não é apenas um recomeço, é a prova de que Deus nunca desistiu de você. Há um novo tempo sendo escrito pela mão do Pai, cheio de esperança, restauração e propósito.\n\nQue o Espírito Santo fortaleça sua caminhada, cure suas feridas e renove sua fé a cada dia. Você não está sozinho(a), somos uma família em Cristo e caminharemos juntos nessa jornada.\n\n📖 “Porque este meu filho estava morto e reviveu, tinha-se perdido e foi achado.” Lucas 15:24\n\nBem-vindo(a) de volta ao lar! ❤️' }
+    };
+
+    function getWaPresetOverrides() {
+      try {
+        const raw = localStorage.getItem(WA_PRESET_OVERRIDES_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') return parsed;
+        }
+      } catch {}
+      return {};
+    }
+
+    function saveWaPresetOverridesMap(map) {
+      try {
+        localStorage.setItem(WA_PRESET_OVERRIDES_KEY, JSON.stringify(map));
+      } catch {}
+      if (typeof cloudWriteShared === 'function') {
+        cloudWriteShared('wa_preset_overrides', map);
+      }
+    }
+
+    function getResolvedWaPreset(key) {
+      const def = WA_DEFAULT_PRESETS[key] || WA_DEFAULT_PRESETS.pastoral;
+      const ov = getWaPresetOverrides()[key];
+      if (ov && typeof ov === 'object') {
+        return { label: (ov.title || def.label).trim(), text: ov.text || def.text };
+      }
+      if (typeof ov === 'string' && ov) {
+        return { label: def.label, text: ov };
+      }
+      return { label: def.label, text: def.text };
+    }
+
+    function syncWaPresetButtonLabels() {
+      const box = document.getElementById('wa-default-presets-list');
+      if (!box) return;
+      const overrides = getWaPresetOverrides();
+      let deletedCount = 0;
+      box.querySelectorAll('button[onclick*="setWaTemplatePreset"]').forEach(btn => {
+        const m = (btn.getAttribute('onclick') || '').match(/setWaTemplatePreset\('([^']+)'\)/);
+        if (!m) return;
+        const key = m[1];
+        const isDeleted = !!(overrides[key] && typeof overrides[key] === 'object' && overrides[key].deleted);
+        if (isDeleted) deletedCount++;
+        btn.classList.toggle('hidden', isDeleted);
+        const resolved = getResolvedWaPreset(key);
+        const iconEl = btn.querySelector('i, svg');
+        if (iconEl) {
+          const iconClone = iconEl.cloneNode(true);
+          btn.innerHTML = '';
+          btn.appendChild(iconClone);
+          btn.appendChild(document.createTextNode(' ' + resolved.label));
+        }
+      });
+      const restBtn = document.getElementById('wa-restore-deleted-btn');
+      if (restBtn) restBtn.classList.toggle('hidden', deletedCount === 0);
+    }
+
+    function deleteCurrentWaPreset() {
+      if (!currentWaPresetKey || !WA_DEFAULT_PRESETS[currentWaPresetKey]) return;
+      const resolved = getResolvedWaPreset(currentWaPresetKey);
+      if (!confirm(`Excluir o modelo "${resolved.label}"?`)) return;
+      const map = getWaPresetOverrides();
+      const prev = (map[currentWaPresetKey] && typeof map[currentWaPresetKey] === 'object') ? map[currentWaPresetKey] : {};
+      map[currentWaPresetKey] = { ...prev, deleted: true };
+      saveWaPresetOverridesMap(map);
+      currentWaPresetKey = '';
+      document.getElementById('wa-edit-preset-bar')?.classList.add('hidden');
+      syncWaPresetButtonLabels();
+      showToast(`Modelo "${resolved.label}" excluído.`);
+    }
+
+    function restoreAllDeletedWaPresets() {
+      const map = getWaPresetOverrides();
+      Object.keys(map).forEach(k => {
+        if (map[k] && typeof map[k] === 'object' && map[k].deleted) {
+          delete map[k].deleted;
+          if (!map[k].title && !map[k].text) delete map[k];
+        }
+      });
+      saveWaPresetOverridesMap(map);
+      syncWaPresetButtonLabels();
+      showToast('Modelos excluídos restaurados!');
+    }
+
     function setWaTemplatePreset(key) {
       const el = document.getElementById('wa-adm-message');
       if (!el) return;
-      const presets = {
-        pastoral: 'Paz do Senhor, {nome}! 🙏 Tudo bem com você? Passando para deixar um abraço da igreja e perguntar como você está.',
-        culto: 'Paz do Senhor, {nome}! ⛪ Esperamos por você no nosso próximo culto! Sua presença é muito especial para nós.',
-        aniversario: 'Feliz aniversário, {nome}! 🎂🙏 Que o Senhor abençoe grandemente sua vida, saúde e família neste novo ano!',
-        cadastro: 'Paz do Senhor, {nome}! 🪪 Notamos que ainda faltam alguns dados na sua ficha no Portal IPFES para emissão da sua carteirinha/certificados. Quando puder, acesse Meus Dados para completar!',
-        apoio: 'Paz do Senhor, {nome}! ❤️ Estamos orando por você e sua família. Se precisar conversar ou de um pedido de oração especial, pode contar conosco!',
-        boasvindas: 'Paz do Senhor, {nome}! 👋 Seja muito bem-vindo(a) à família IPFES! Já liberamos seu acesso ao Portal do Membro para você acompanhar a Bíblia, agenda e eventos da igreja.',
-        ausencia: 'Paz do Senhor, {nome}! 🤗 Sentimos sua falta nos últimos cultos! Esperamos que esteja tudo bem com você e sua família. Estamos orando por você!',
-        reuniao: 'Paz do Senhor, {nome}! 📅 Lembrando da nossa reunião de alinhamento / obreiros. Sua presença é muito importante para organizarmos a obra do Senhor.',
-        leitura: 'Paz do Senhor, {nome}! 📖 Passando para te incentivar a continuar firme no Plano Diário de leitura bíblica no Portal IPFES. A Palavra renova nossas forças todos os dias!',
-        docpronto: 'Paz do Senhor, {nome}! 📜 Sua carteirinha / certificado já está disponível no Portal IPFES na aba Documentos. Qualquer dúvida, estamos à disposição!',
-        palavra: 'Paz do Senhor, {nome}! 🌟 "O Senhor é o meu pastor, nada me faltará." (Salmos 23:1). Que Deus abençoe e guarde o seu dia!'
-      };
-      el.value = presets[key] || presets.pastoral;
+      currentWaPresetKey = key;
+      const resolved = getResolvedWaPreset(key);
+      el.value = resolved.text;
+      const bar = document.getElementById('wa-edit-preset-bar');
+      const titleInput = document.getElementById('wa-edit-preset-title');
+      if (bar) bar.classList.remove('hidden');
+      if (titleInput) titleInput.value = resolved.label;
       renderAdminWhatsAppTab();
+    }
+
+    function saveCurrentWaPresetOverride() {
+      if (!currentWaPresetKey || !WA_DEFAULT_PRESETS[currentWaPresetKey]) return;
+      const msg = (document.getElementById('wa-adm-message')?.value || '').trim();
+      const title = (document.getElementById('wa-edit-preset-title')?.value || '').trim() || WA_DEFAULT_PRESETS[currentWaPresetKey].label;
+      if (!msg) {
+        showToast('Digite um texto antes de salvar.');
+        return;
+      }
+      const map = getWaPresetOverrides();
+      map[currentWaPresetKey] = { title, text: msg };
+      saveWaPresetOverridesMap(map);
+      syncWaPresetButtonLabels();
+      showToast(`Modelo "${title}" atualizado para todos os administradores!`);
+    }
+
+    function resetCurrentWaPresetOverride() {
+      if (!currentWaPresetKey || !WA_DEFAULT_PRESETS[currentWaPresetKey]) return;
+      const map = getWaPresetOverrides();
+      delete map[currentWaPresetKey];
+      saveWaPresetOverridesMap(map);
+      const def = WA_DEFAULT_PRESETS[currentWaPresetKey];
+      const el = document.getElementById('wa-adm-message');
+      const titleInput = document.getElementById('wa-edit-preset-title');
+      if (el) el.value = def.text;
+      if (titleInput) titleInput.value = def.label;
+      syncWaPresetButtonLabels();
+      renderAdminWhatsAppTab();
+      showToast(`Modelo "${def.label}" restaurado ao original.`);
     }
 
     function formatBrWaDigits(phone) {
@@ -7190,18 +7342,63 @@ service cloud.firestore {
       return digits.startsWith('55') ? digits : '55' + digits;
     }
 
-    const WA_CHURCH_SIGNATURE = '\n\n—\n🏛️ *IPFES - Ministério Restauração da Família*\n📍 Expansão do St. O QNO 18 19 Conj. C lote 1\n🗓️ Quinta: Culto às 19:30\n🗓️ Sábado: Consagração às 08:30 | Culto às 19:30\n🗓️ Domingo: EBD às 09:00 | Culto às 19:00\n📸 Instagram: https://www.instagram.com/ipfes.rest.familia/\n🗺️ Localização: https://maps.google.com/?q=-15.794768,-48.140385';
+    const WA_DEFAULT_CHURCH_SIGNATURE = '—\n🏛️ *IPFES - Igreja Pentecostal Fogo do Espírito Santo*\n📍 *Endereço:* EQNO 18/19, Conj. C, Lote 1\n🗓️ *Quinta:* Culto às 19:30\n🗓️ *Sábado:* Consagração às 08:30 | Culto às 19:30\n🗓️ *Domingo:* EBD às 09:00 | Culto às 19:00\n📸 *Instagram:* https://www.instagram.com/ipfes.rest.familia/\n🗺️ *Localização:* https://maps.google.com/?q=-15.794768,-48.140385';
     const waSelectedMembers = new Set();
     let waLastVisibleWithPhone = [];
     let waBatchQueue = [];
     let waBatchIndex = 0;
 
+    function getWaChurchSignature() {
+      try {
+        let saved = localStorage.getItem(WA_CHURCH_SIG_KEY);
+        if (saved && saved.startsWith('"')) { try { saved = JSON.parse(saved); } catch {} }
+        if (saved && String(saved).trim()) return String(saved).trim();
+      } catch {}
+      return WA_DEFAULT_CHURCH_SIGNATURE;
+    }
+
+    function toggleWaChurchSigEditor() {
+      const box = document.getElementById('wa-church-sig-editor');
+      const inp = document.getElementById('wa-church-sig-input');
+      if (!box) return;
+      const opening = box.classList.contains('hidden');
+      box.classList.toggle('hidden', !opening);
+      if (opening && inp) {
+        inp.value = getWaChurchSignature();
+        inp.focus();
+      }
+    }
+
+    function saveWaChurchSignature() {
+      const inp = document.getElementById('wa-church-sig-input');
+      const val = (inp?.value || '').trim();
+      if (!val) {
+        showToast('Digite o texto da apresentação antes de salvar.');
+        return;
+      }
+      try { localStorage.setItem(WA_CHURCH_SIG_KEY, val); } catch {}
+      if (typeof cloudWriteShared === 'function') cloudWriteShared('wa_church_sig', val);
+      document.getElementById('wa-church-sig-editor')?.classList.add('hidden');
+      renderAdminWhatsAppTab();
+      showToast('Apresentação oficial da igreja atualizada para todos!');
+    }
+
+    function resetWaChurchSignature() {
+      try { localStorage.removeItem(WA_CHURCH_SIG_KEY); } catch {}
+      if (typeof cloudWriteShared === 'function') cloudWriteShared('wa_church_sig', WA_DEFAULT_CHURCH_SIGNATURE);
+      const inp = document.getElementById('wa-church-sig-input');
+      if (inp) inp.value = WA_DEFAULT_CHURCH_SIGNATURE;
+      renderAdminWhatsAppTab();
+      showToast('Apresentação restaurada para o padrão!');
+    }
+
     function buildWaFinalMessage(rawTemplate, memberName) {
       const firstName = String(memberName || '').trim().split(/\s+/)[0] || 'Irmão(ã)';
       let msg = String(rawTemplate || '').replace(/\{nome\}/gi, firstName).trim();
       const incSig = document.getElementById('wa-include-church-sig');
-      if ((!incSig || incSig.checked) && !msg.includes('IPFES - Ministério Restauração da Família')) {
-        msg += WA_CHURCH_SIGNATURE;
+      const sig = getWaChurchSignature();
+      if ((!incSig || incSig.checked) && sig && !msg.includes(sig)) {
+        msg += '\n\n' + sig;
       }
       return msg;
     }
@@ -7230,7 +7427,8 @@ service cloud.firestore {
       if (lbl) lbl.textContent = `${cnt} selecionado(s)`;
       if (btn) {
         btn.disabled = cnt === 0;
-        btn.textContent = `<i data-lucide="send" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Enviar em Fila (${cnt})`;
+        btn.innerHTML = `<i data-lucide="send" class="w-3.5 h-3.5 inline-block align-text-bottom shrink-0"></i> Enviar em Fila (${cnt})`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
       }
     }
 
@@ -7356,6 +7554,7 @@ service cloud.firestore {
 
     function renderAdminWhatsAppTab() {
       if (!isAdmin()) return;
+      syncWaPresetButtonLabels();
       renderCustomWaPresets();
       const listEl = document.getElementById('wa-adm-members-list');
       const badgeEl = document.getElementById('wa-adm-count-badge');
@@ -13143,15 +13342,42 @@ return required.filter(([k]) => !String(u[k] || '').trim()).map(([, label]) => l
     }
     window.addEventListener('DOMContentLoaded', async () => {
       applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+      if (location.protocol === 'file:') {
+        switchAuthMode('login');
+        const loginForm = document.getElementById('login-form');
+        if (loginForm) {
+          loginForm.querySelectorAll('input, button').forEach(el => { el.disabled = true; });
+        }
+        if (typeof showAuthError === 'function') {
+          showAuthError('Acesso local (file://) bloqueado por segurança. Acesse o portal oficial online.');
+        }
+        lucide.createIcons();
+        return;
+      }
       await initCloudSync();
-      await ensureDefaultAdmin();
       initCounselorChips();
       initReaderSelectors();
+
+      const auth = cloudAuth || (window.firebase && typeof firebase.auth === 'function' ? firebase.auth() : null);
+      let fbUser = auth ? auth.currentUser : null;
+      if (auth && !fbUser) {
+        fbUser = await new Promise(resolve => {
+          let settled = false;
+          const unsub = auth.onAuthStateChanged(u => {
+            if (!settled) { settled = true; unsub(); resolve(u); }
+          });
+          setTimeout(() => {
+            if (!settled) { settled = true; try { unsub(); } catch {} resolve(auth.currentUser); }
+          }, 2500);
+        });
+      }
+
       const savedUsername = localStorage.getItem(SESSION_KEY);
       const users = getUsersMap();
-      if (savedUsername && users[savedUsername]) {
+      if (fbUser && navigator.onLine !== false && cloudDb && savedUsername && users[savedUsername]) {
         startUserSession(users[savedUsername]);
       } else {
+        localStorage.removeItem(SESSION_KEY);
         switchAuthMode('login');
         lucide.createIcons();
       }
